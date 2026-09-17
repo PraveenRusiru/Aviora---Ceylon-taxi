@@ -1,0 +1,541 @@
+import { useState, useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { Calendar, Clock, Users, MapPin, MessageSquare, Car, ArrowRight, AlertCircle, Phone, Loader2 } from 'lucide-react';
+import { Button, Input, Select } from '../../components/ui';
+import { useGoogleFormSubmit } from '../../hooks';
+import { validateBookingForm, getDefaultFormData } from './validation';
+import { vehicleTypes } from '../../data/siteConfig';
+import { useToast } from '../../components/ui';
+
+const today = new Date().toISOString().split('T')[0];
+
+const timeOptions = Array.from({ length: 24 }, (_, i) =>
+  `${String(i).padStart(2, '0')}:00`
+).concat(
+  Array.from({ length: 24 }, (_, i) =>
+    `${String(i).padStart(2, '0')}:30`
+  )
+).sort();
+
+const passengerOptions = Array.from({ length: 10 }, (_, i) => ({
+  value: String(i + 1),
+  label: `${i + 1} ${i === 0 ? 'Passenger' : 'Passengers'}`,
+}));
+
+const vehicleOptions = vehicleTypes.map(v => ({
+  value: v.id,
+  label: `${v.name} — ${v.capacity}`,
+}));
+
+const countryCodeOptions = [
+  { value: '+94', label: '+94 (SL)' },
+  { value: '+1', label: '+1 (US/CA)' },
+  { value: '+44', label: '+44 (UK)' },
+  { value: '+61', label: '+61 (AU)' },
+  { value: '+65', label: '+65 (SG)' },
+  { value: '+971', label: '+971 (AE)' },
+  { value: '+91', label: '+91 (IN)' },
+  { value: '+86', label: '+86 (CN)' },
+  { value: '+81', label: '+81 (JP)' },
+  { value: '+82', label: '+82 (KR)' },
+  { value: '+49', label: '+49 (DE)' },
+  { value: '+33', label: '+33 (FR)' },
+  { value: '+39', label: '+39 (IT)' },
+  { value: '+31', label: '+31 (NL)' },
+  { value: '+41', label: '+41 (CH)' },
+  { value: '+46', label: '+46 (SE)' },
+  { value: '+47', label: '+47 (NO)' },
+  { value: '+45', label: '+45 (DK)' },
+  { value: '+358', label: '+358 (FI)' },
+];
+
+const destinationOptions = [
+  { value: '', label: 'Select location' },
+  { value: 'Bandaranaike International Airport (CMB)', label: 'Bandaranaike International Airport (CMB)' },
+  { value: 'Colombo Fort', label: 'Colombo Fort' },
+  { value: 'Colombo City Center', label: 'Colombo City Center' },
+  { value: 'Mount Lavinia', label: 'Mount Lavinia' },
+  { value: 'Dehiwala', label: 'Dehiwala' },
+  { value: 'Moratuwa', label: 'Moratuwa' },
+  { value: 'Panadura', label: 'Panadura' },
+  { value: 'Kalutara', label: 'Kalutara' },
+  { value: 'Bentota', label: 'Bentota' },
+  { value: 'Hikkaduwa', label: 'Hikkaduwa' },
+  { value: 'Galle', label: 'Galle' },
+  { value: 'Unawatuna', label: 'Unawatuna' },
+  { value: 'Mirissa', label: 'Mirissa' },
+  { value: 'Weligama', label: 'Weligama' },
+  { value: 'Matara', label: 'Matara' },
+  { value: 'Tangalle', label: 'Tangalle' },
+  { value: 'Hambantota', label: 'Hambantota' },
+  { value: 'Kataragama', label: 'Kataragama' },
+  { value: 'Yala National Park', label: 'Yala National Park' },
+  { value: 'Ella', label: 'Ella' },
+  { value: 'Haputale', label: 'Haputale' },
+  { value: 'Bandarawela', label: 'Bandarawela' },
+  { value: 'Nuwara Eliya', label: 'Nuwara Eliya' },
+  { value: 'Kandy', label: 'Kandy' },
+  { value: 'Peradeniya', label: 'Peradeniya' },
+  { value: 'Matale', label: 'Matale' },
+  { value: 'Dambulla', label: 'Dambulla' },
+  { value: 'Sigiriya', label: 'Sigiriya' },
+  { value: 'Habarana', label: 'Habarana' },
+  { value: 'Polonnaruwa', label: 'Polonnaruwa' },
+  { value: 'Anuradhapura', label: 'Anuradhapura' },
+  { value: 'Mihintale', label: 'Mihintale' },
+  { value: 'Jaffna', label: 'Jaffna' },
+  { value: 'Trincomalee', label: 'Trincomalee' },
+  { value: 'Nilaveli', label: 'Nilaveli' },
+  { value: 'Uppuveli', label: 'Uppuveli' },
+  { value: 'Batticaloa', label: 'Batticaloa' },
+  { value: 'Pasikuda', label: 'Pasikuda' },
+  { value: 'Kalpitiya', label: 'Kalpitiya' },
+  { value: 'Puttalam', label: 'Puttalam' },
+  { value: 'Chilaw', label: 'Chilaw' },
+  { value: 'Negombo', label: 'Negombo' },
+  { value: 'Katunayake', label: 'Katunayake' },
+  { value: 'Kurunegala', label: 'Kurunegala' },
+  { value: 'Ratnapura', label: 'Ratnapura' },
+  { value: 'Balangoda', label: 'Balangoda' },
+  { value: 'Embilipitiya', label: 'Embilipitiya' },
+  { value: 'Udawalawe', label: 'Udawalawe' },
+  { value: 'Monaragala', label: 'Monaragala' },
+  { value: 'Ampara', label: 'Ampara' },
+  { value: 'Arugam Bay', label: 'Arugam Bay' },
+  { value: 'Other (specify in notes)', label: 'Other (specify in notes)' },
+];
+
+const BookingFormLight = ({ onSuccess }) => {
+  const formRef = useRef(null);
+  const [formData, setFormData] = useState(() => getDefaultFormData());
+  const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
+  const [whatsappUrl, setWhatsappUrl] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const { submitBooking } = useGoogleFormSubmit();
+  const { toast } = useToast();
+
+  const handleChange = (field, value) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+    if (touched[field]) {
+      const validation = validateBookingForm({ ...formData, [field]: value });
+      setErrors(prev => ({ ...prev, ...validation.errors }));
+    }
+  };
+
+  const handleBlur = (field) => {
+    setTouched(prev => ({ ...prev, [field]: true }));
+    const validation = validateBookingForm(formData);
+    setErrors(prev => ({ ...prev, ...validation.errors }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const validation = validateBookingForm(formData);
+    setErrors(validation.errors);
+    setTouched(Object.keys(formData).reduce((acc, key) => ({ ...acc, [key]: true }), {}));
+
+    if (!validation.isValid) {
+      const firstErrorField = formRef.current?.querySelector('[aria-invalid="true"]');
+      firstErrorField?.focus();
+      return;
+    }
+
+    const submitData = {
+      ...formData,
+      contactNumber: (formData.countryCode || '+94') + formData.contactNumber,
+    };
+
+    console.log('Submitting form data:', submitData);
+
+    setIsSubmitting(true);
+    const result = await submitBooking(submitData);
+
+    if (result.success) {
+      toast.success('Booking saved to Google Sheets! Redirecting to WhatsApp...');
+      onSuccess?.(formData);
+      setTimeout(() => {
+        if (whatsappUrl) window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      }, 1500);
+    } else {
+      toast.error('Failed to save booking. Please try again or use WhatsApp.');
+    }
+    setIsSubmitting(false);
+  };
+
+  const handleWhatsAppFallback = () => {
+    if (whatsappUrl) {
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  useEffect(() => {
+    setTimeout(() => formRef.current?.querySelector('input, select')?.focus(), 100);
+  }, []);
+
+  const fields = [
+    {
+      name: 'pickupLocation',
+      label: 'Pickup Location',
+      type: 'select',
+      options: destinationOptions,
+      placeholder: 'Select pickup location',
+      icon: MapPin,
+      required: true,
+    },
+    {
+      name: 'dropoffLocation',
+      label: 'Drop-off Location',
+      type: 'select',
+      options: destinationOptions,
+      placeholder: 'Select drop-off location',
+      icon: MapPin,
+      required: true,
+    },
+    {
+      name: 'pickupDate',
+      label: 'Date',
+      type: 'date',
+      min: today,
+      icon: Calendar,
+      required: true,
+    },
+    {
+      name: 'pickupTime',
+      label: 'Time',
+      type: 'select',
+      options: timeOptions.map(t => ({ value: t, label: t })),
+      placeholder: 'Select time',
+      icon: Clock,
+      required: true,
+    },
+    {
+      name: 'adults',
+      label: 'Passengers',
+      type: 'select',
+      options: passengerOptions,
+      icon: Users,
+      required: true,
+    },
+    {
+      name: 'contactNumber',
+      label: 'Contact Number',
+      type: 'tel',
+      placeholder: '7X XXX XXXX',
+      icon: Phone,
+      required: true,
+      autoComplete: 'tel',
+    },
+    {
+      name: 'vehicleType',
+      label: 'Vehicle Type',
+      type: 'select',
+      options: vehicleOptions,
+      placeholder: 'Select vehicle',
+      icon: Car,
+      required: true,
+    },
+  ];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="bg-white rounded-2xl shadow-2xl overflow-hidden mx-auto max-w-5xl"
+    >
+      {/* Header Section */}
+      <div className="bg-linear-to-r from-brand-600 to-brand-700 px-6 md:px-8 lg:px-10 py-8 md:py-10">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/20 text-white rounded-full text-xs font-semibold mb-4 backdrop-blur-sm">
+            <Car className="h-4 w-4" aria-hidden="true" />
+            <span>Easy Booking</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-display font-bold text-white mb-2 leading-tight">
+            Book Your Ride in Seconds
+          </h2>
+          <p className="text-base text-white/90">
+            Enter your travel details below and we'll find the perfect ride for you
+          </p>
+        </div>
+      </div>
+
+      {/* Form Section */}
+      <form ref={formRef} onSubmit={handleSubmit} className="p-6 md:p-8 lg:p-10" noValidate>
+        {/* Step 1: Location & Date */}
+        <div className="mb-8">
+          <h3 className="text-lg font-semibold text-brand-900 mb-6 flex items-center gap-2">
+            <div className="flex items-center justify-center h-8 w-8 rounded-full bg-brand-100 text-brand-700 font-bold text-sm">1</div>
+            Trip Details
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+            {/* Pickup Location */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.05 }}
+            >
+              <label htmlFor="pickupLocation" className="block text-sm font-semibold text-brand-900 mb-2.5">
+                <MapPin className="h-4 w-4 inline mr-1.5 text-brand-600" />
+                Pickup Location <span className="text-red-500">*</span>
+              </label>
+              <div className="relative group">
+                <Select
+                  label=""
+                  error={touched.pickupLocation ? errors.pickupLocation : undefined}
+                  options={destinationOptions}
+                  placeholder="Select pickup location"
+                  value={formData.pickupLocation}
+                  onChange={(e) => handleChange('pickupLocation', e.target.value)}
+                  onBlur={() => handleBlur('pickupLocation')}
+                  required
+                  id="pickupLocation"
+                  aria-invalid={touched.pickupLocation && !!errors.pickupLocation}
+                  className="bg-slate-50 border-2 border-slate-200 text-brand-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 transition-all duration-200 font-medium"
+                />
+              </div>
+            </motion.div>
+
+            {/* Drop-off Location */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.1 }}
+            >
+              <label htmlFor="dropoffLocation" className="block text-sm font-semibold text-brand-900 mb-2.5">
+                <MapPin className="h-4 w-4 inline mr-1.5 text-brand-600" />
+                Drop-off Location <span className="text-red-500">*</span>
+              </label>
+              <div className="relative group">
+                <Select
+                  label=""
+                  error={touched.dropoffLocation ? errors.dropoffLocation : undefined}
+                  options={destinationOptions}
+                  placeholder="Select drop-off location"
+                  value={formData.dropoffLocation}
+                  onChange={(e) => handleChange('dropoffLocation', e.target.value)}
+                  onBlur={() => handleBlur('dropoffLocation')}
+                  required
+                  id="dropoffLocation"
+                  aria-invalid={touched.dropoffLocation && !!errors.dropoffLocation}
+                  className="bg-slate-50 border-2 border-slate-200 text-brand-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 transition-all duration-200 font-medium"
+                />
+              </div>
+            </motion.div>
+
+            {/* Date */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.15 }}
+            >
+              <label htmlFor="pickupDate" className="block text-sm font-semibold text-brand-900 mb-2.5">
+                <Calendar className="h-4 w-4 inline mr-1.5 text-brand-600" />
+                Date <span className="text-red-500">*</span>
+              </label>
+              <Input
+                error={touched.pickupDate ? errors.pickupDate : undefined}
+                type="date"
+                placeholder="Select date"
+                value={formData.pickupDate}
+                onChange={(e) => handleChange('pickupDate', e.target.value)}
+                onBlur={() => handleBlur('pickupDate')}
+                required
+                id="pickupDate"
+                min={today}
+                aria-invalid={touched.pickupDate && !!errors.pickupDate}
+                inputClassName="bg-slate-50 border-2 border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 font-medium"
+              />
+            </motion.div>
+
+            {/* Time */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.2 }}
+            >
+              <label htmlFor="pickupTime" className="block text-sm font-semibold text-brand-900 mb-2.5">
+                <Clock className="h-4 w-4 inline mr-1.5 text-brand-600" />
+                Time <span className="text-red-500">*</span>
+              </label>
+              <Select
+                label=""
+                error={touched.pickupTime ? errors.pickupTime : undefined}
+                options={timeOptions.map(t => ({ value: t, label: t }))}
+                placeholder="Select time"
+                value={formData.pickupTime}
+                onChange={(e) => handleChange('pickupTime', e.target.value)}
+                onBlur={() => handleBlur('pickupTime')}
+                required
+                id="pickupTime"
+                aria-invalid={touched.pickupTime && !!errors.pickupTime}
+                className="bg-slate-50 border-2 border-slate-200 text-brand-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 transition-all duration-200 font-medium"
+              />
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Step 2: Passengers & Vehicle */}
+        <div className="mb-8 pb-8 border-b border-slate-200">
+          <h3 className="text-lg font-semibold text-brand-900 mb-6 flex items-center gap-2">
+            <div className="flex items-center justify-center h-8 w-8 rounded-full bg-brand-100 text-brand-700 font-bold text-sm">2</div>
+            Passengers & Vehicle
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+            {/* Passengers */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.25 }}
+            >
+              <label htmlFor="adults" className="block text-sm font-semibold text-brand-900 mb-2.5">
+                <Users className="h-4 w-4 inline mr-1.5 text-brand-600" />
+                Passengers <span className="text-red-500">*</span>
+              </label>
+              <Select
+                label=""
+                error={touched.adults ? errors.adults : undefined}
+                options={passengerOptions}
+                value={formData.adults}
+                onChange={(e) => handleChange('adults', e.target.value)}
+                onBlur={() => handleBlur('adults')}
+                required
+                id="adults"
+                aria-invalid={touched.adults && !!errors.adults}
+                className="bg-slate-50 border-2 border-slate-200 text-brand-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 transition-all duration-200 font-medium"
+              />
+            </motion.div>
+
+            {/* Vehicle Type */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.3 }}
+            >
+              <label htmlFor="vehicleType" className="block text-sm font-semibold text-brand-900 mb-2.5">
+                <Car className="h-4 w-4 inline mr-1.5 text-brand-600" />
+                Vehicle Type <span className="text-red-500">*</span>
+              </label>
+              <Select
+                label=""
+                error={touched.vehicleType ? errors.vehicleType : undefined}
+                options={vehicleOptions}
+                placeholder="Select vehicle"
+                value={formData.vehicleType}
+                onChange={(e) => handleChange('vehicleType', e.target.value)}
+                onBlur={() => handleBlur('vehicleType')}
+                required
+                id="vehicleType"
+                aria-invalid={touched.vehicleType && !!errors.vehicleType}
+                className="bg-slate-50 border-2 border-slate-200 text-brand-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 transition-all duration-200 font-medium"
+              />
+            </motion.div>
+
+            {/* Contact Number */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.35 }}
+            >
+              <label htmlFor="contactNumber" className="block text-sm font-semibold text-brand-900 mb-2.5">
+                <Phone className="h-4 w-4 inline mr-1.5 text-brand-600" />
+                Phone <span className="text-red-500">*</span>
+              </label>
+              <Input
+                error={touched.contactNumber ? errors.contactNumber : undefined}
+                type="tel"
+                placeholder="7X XXX XXXX"
+                value={formData.contactNumber}
+                onChange={(e) => handleChange('contactNumber', e.target.value)}
+                onBlur={() => handleBlur('contactNumber')}
+                required
+                id="contactNumber"
+                autoComplete="tel"
+                aria-invalid={touched.contactNumber && !!errors.contactNumber}
+                inputClassName="bg-slate-50 border-2 border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 font-medium"
+              />
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Step 3: Confirm */}
+        <div className="mb-8">
+          <h3 className="text-lg font-semibold text-brand-900 mb-4 flex items-center gap-2">
+            <div className="flex items-center justify-center h-8 w-8 rounded-full bg-brand-100 text-brand-700 font-bold text-sm">3</div>
+            Review Your Booking
+          </h3>
+          <div className="bg-brand-50 rounded-xl p-4 border-2 border-brand-100 mb-6">
+            <p className="text-sm text-slate-600">
+              <span className="font-semibold text-brand-900">
+                {formData.pickupLocation || 'Pickup'} → {formData.dropoffLocation || 'Drop-off'}
+              </span>
+              {formData.pickupDate && (
+                <span className="block text-xs text-slate-500 mt-1">
+                  {new Date(formData.pickupDate).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} at {formData.pickupTime || 'Select time'}
+                </span>
+              )}
+            </p>
+          </div>
+        </div>
+
+        {/* Submit Button */}
+        <motion.button
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.4 }}
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full py-4 px-6 bg-linear-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 text-white font-bold text-lg rounded-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl flex items-center justify-center gap-2 group"
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 className="h-5 w-5 animate-spin" />
+              <span>Processing...</span>
+            </>
+          ) : (
+            <>
+              <span>Confirm Booking</span>
+              <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </>
+          )}
+        </motion.button>
+
+        {/* WhatsApp Alternative */}
+        <div className="mt-6 text-center">
+          <p className="text-sm text-slate-600 mb-4">Prefer to book via WhatsApp?</p>
+          <button
+            type="button"
+            onClick={handleWhatsAppFallback}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold rounded-lg transition-all duration-300 border-2 border-emerald-200 hover:border-emerald-300"
+          >
+            <MessageSquare className="h-5 w-5" />
+            Chat on WhatsApp
+          </button>
+        </div>
+
+        {/* Terms & Privacy */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.45 }}
+          className="text-center mt-8 pt-6 border-t border-slate-200"
+        >
+          <p className="text-xs text-slate-500">
+            By submitting, you agree to our{' '}
+            <a href="/terms" className="text-brand-600 hover:text-brand-700 font-semibold underline">
+              Terms
+            </a>{' '}
+            and{' '}
+            <a href="/privacy" className="text-brand-600 hover:text-brand-700 font-semibold underline">
+              Privacy Policy
+            </a>
+          </p>
+        </motion.div>
+      </form>
+    </motion.div>
+  );
+};
+
+export default BookingFormLight;

@@ -1,0 +1,106 @@
+import { useState, useCallback } from 'react';
+import { siteConfig } from '../data/siteConfig';
+
+const buildWhatsAppMessage = (formData) => {
+  const lines = [
+    '🚗 *New Booking Request - Ceylon Taxi*',
+    '',
+    `📍 *Pickup:* ${formData.pickupLocation}`,
+    `📍 *Drop-off:* ${formData.dropoffLocation}`,
+  ];
+
+  if (formData.waypoint) {
+    lines.push(`📍 *Waypoint:* ${formData.waypoint}`);
+  }
+
+  lines.push(
+    '',
+    `📅 *Date:* ${formData.pickupDate}`,
+    `🕐 *Time:* ${formData.pickupTime}`,
+    `👥 *Passengers:* ${formData.adults} Adult${formData.adults > 1 ? 's' : ''}${formData.children > 0 ? `, ${formData.children} Child${formData.children > 1 ? 'ren' : ''}` : ''}`,
+    `🚙 *Vehicle:* ${formData.vehicleType}`,
+    '',
+    `📱 *WhatsApp:* ${formData.whatsappNumber}`,
+    `📧 *Email:* ${formData.email}`,
+  );
+
+  if (formData.specialRequests) {
+    lines.push('', `📝 *Notes:* ${formData.specialRequests}`);
+  }
+
+  lines.push('', 'Please confirm availability and pricing. Thank you!');
+
+  return encodeURIComponent(lines.join('\n'));
+};
+
+export const useGoogleFormSubmit = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const submitBooking = useCallback(async (formData) => {
+    setIsSubmitting(true);
+    setSubmitStatus('idle');
+    setErrorMessage('');
+
+    try {
+      const webAppUrl = import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL;
+      
+      if (!webAppUrl) {
+        throw new Error('Google Apps Script URL not configured. Set VITE_GOOGLE_APPS_SCRIPT_URL in .env');
+      }
+
+      console.log('Sending to Apps Script:', webAppUrl, formData);
+
+      const response = await fetch(webAppUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      console.log('Response status:', response.status);
+
+      const result = await response.json();
+      console.log('Response data:', result);
+
+      if (result.success) {
+        setSubmitStatus('success');
+        return { 
+          success: true, 
+          whatsappUrl: `https://wa.me/${siteConfig.contact.whatsapp}?text=${buildWhatsAppMessage(formData)}` 
+        };
+      } else {
+        throw new Error(result.error || 'Submission failed');
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      setSubmitStatus('error');
+      setErrorMessage('Unable to submit form. Please use WhatsApp to complete your booking.');
+      return {
+        success: false,
+        whatsappUrl: `https://wa.me/${siteConfig.contact.whatsapp}?text=${buildWhatsAppMessage(formData)}`,
+        error: error.message,
+      };
+    } finally {
+      setIsSubmitting(false);
+    }
+  }, []);
+
+  const resetStatus = useCallback(() => {
+    setSubmitStatus('idle');
+    setErrorMessage('');
+  }, []);
+
+  return {
+    submitBooking,
+    isSubmitting,
+    submitStatus,
+    errorMessage,
+    resetStatus,
+    buildWhatsAppMessage,
+  };
+};
+
+export default useGoogleFormSubmit;

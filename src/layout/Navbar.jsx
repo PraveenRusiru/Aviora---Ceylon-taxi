@@ -1,0 +1,169 @@
+import { useState, useEffect } from 'react';
+import { Menu, X, Phone, MessageSquare } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Link, useLocation } from 'react-router-dom';
+import { siteConfig, vehicleTypes } from '../data/siteConfig';
+import { Button } from '../components/ui';
+import { useNavbarVisibility } from '../hooks';
+import logo from '../assets/logo transparent .png';
+
+const Navbar = () => {
+  const location = useLocation();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const isVisible = useNavbarVisibility(100);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location.pathname]);
+
+  const handleNavClick = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  };
+
+  const navLinks = siteConfig.navLinks;
+
+  return (
+    <>
+      <motion.header
+        className={`
+          fixed top-0 left-0 right-0 z-40 transition-all duration-300
+          ${isScrolled ? 'bg-white/95 backdrop-blur-sm shadow-sm' : 'bg-transparent'}
+          ${isVisible ? 'translate-y-0' : '-translate-y-full'}
+        `}
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
+      >
+        <nav className="container-custom" aria-label="Main navigation">
+          <div className="flex items-center justify-between h-16 lg:h-20">
+            <Link
+              to="/"
+              className="flex items-center gap-2 text-xl font-display font-bold text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 rounded-lg"
+              aria-label={`${siteConfig.company.name} - Home`}
+            >
+              <img
+                src={logo}
+                alt={siteConfig.company.name}
+                className="h-9 w-auto"
+              />
+              <span className="hidden sm:block">{siteConfig.company.name}</span>
+            </Link>
+
+            <div className="hidden lg:flex items-center gap-6">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  onClick={handleNavClick}
+                  className={`
+                    text-sm font-medium transition-colors duration-200
+                    relative py-2
+                    ${location.pathname === link.href || (link.href !== '/' && location.pathname.startsWith(link.href))
+                      ? 'text-brand-400'
+                      : 'text-brand-700 hover:text-brand-400'
+                    }
+                    focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 rounded
+                  `}
+                  aria-current={location.pathname === link.href ? 'page' : undefined}
+                >
+                  {link.label}
+                  {location.pathname === link.href || (link.href !== '/' && location.pathname.startsWith(link.href)) && (
+                    <motion.div
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-400"
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                  )}
+                </Link>
+              ))}
+            </div>
+
+            <div className="hidden lg:flex items-center gap-3">
+              <a
+                href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
+                className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-brand-700 hover:text-brand-400 transition-colors"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>{siteConfig.contact.phone}</span>
+              </a>
+              <Button
+                variant="gold"
+                size="sm"
+                leftIcon={<MessageSquare className="h-4 w-4" />}
+                asChild
+              >
+                <Link to="/book-now" className="text-brand-950">Book Now</Link>
+              </Button>
+            </div>
+
+            <button
+              className="lg:hidden p-2 text-brand-700 hover:text-brand-400 rounded-lg hover:bg-brand-100 transition-colors"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
+              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            >
+              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+
+          <AnimatePresence>
+            {isMobileMenuOpen && (
+              <motion.div
+                id="mobile-menu"
+                className="lg:hidden overflow-hidden bg-white border-t border-brand-100"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: 'easeInOut' }}
+              >
+                <div className="px-4 py-4 space-y-3">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      to={link.href}
+                      onClick={handleNavClick}
+                      className={`
+                        block px-3 py-2.5 rounded-lg text-base font-medium transition-colors
+                        ${location.pathname === link.href ? 'bg-brand-100 text-brand-700' : 'text-brand-700 hover:bg-brand-50 hover:text-brand-400'}
+                      `}
+                      aria-current={location.pathname === link.href ? 'page' : undefined}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                  <div className="pt-4 border-t border-brand-100 flex flex-col gap-3">
+                    <a
+                      href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
+                      className="flex items-center gap-3 px-3 py-2.5 text-brand-700 hover:text-brand-400"
+                    >
+                      <Phone className="h-5 w-5" aria-hidden="true" />
+                      <span>{siteConfig.contact.phone}</span>
+                    </a>
+                    <Button variant="gold" fullWidth leftIcon={<MessageSquare className="h-4 w-4" />} asChild>
+                      <Link to="/book-now" className="text-brand-950">Book Now</Link>
+                    </Button>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </nav>
+      </motion.header>
+
+      <div className="h-16 lg:h-20" aria-hidden="true" />
+    </>
+  );
+};
+
+export default Navbar;
