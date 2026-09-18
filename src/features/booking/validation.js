@@ -1,5 +1,5 @@
 export const validateRequired = (value, fieldName) => {
-  if (!value || (typeof value === 'string' && value.trim() === '')) {
+  if (value === undefined || value === null || (typeof value === 'string' && value.trim() === '')) {
     return `${fieldName} is required`;
   }
   return null;
@@ -8,7 +8,7 @@ export const validateRequired = (value, fieldName) => {
 export const validateEmail = (email) => {
   if (!email) return null;
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
+  if (!emailRegex.test(String(email).trim())) {
     return 'Please enter a valid email address';
   }
   return null;
@@ -16,39 +16,68 @@ export const validateEmail = (email) => {
 
 export const validatePhone = (phone) => {
   if (!phone) return null;
-  const phoneRegex = /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\.]?[(]?[0-9]{1,4}[)]?[-\s\.]?[0-9]{4,6}$/;
-  const cleaned = phone.replace(/\D/g, '');
-  if (cleaned.length < 9 || cleaned.length > 15) {
+  const trimmed = String(phone).trim();
+  // Allow international and local formats with +, spaces, dashes, dots, brackets
+  const allowedChars = /^[+]?[\d\s().-]{7,25}$/;
+  if (!allowedChars.test(trimmed)) {
     return 'Please enter a valid phone number';
   }
-  if (!phoneRegex.test(phone)) {
+  const digits = trimmed.replace(/\D/g, '');
+  if (digits.length < 7 || digits.length > 15) {
     return 'Please enter a valid phone number';
   }
   return null;
 };
 
+export const normalizePhoneNumber = (number, countryCode = '+94') => {
+  if (!number) return '';
+  const trimmed = String(number).trim();
+  if (trimmed.startsWith('+')) return trimmed;
+  if (trimmed.startsWith('00')) return `+${trimmed.slice(2)}`;
+
+  const cleanCode = countryCode.startsWith('+') ? countryCode : `+${countryCode}`;
+  const codeDigits = cleanCode.replace(/\D/g, '');
+  const digitsOnly = trimmed.replace(/\D/g, '');
+
+  if (digitsOnly.startsWith(codeDigits)) {
+    return `+${digitsOnly}`;
+  }
+
+  const localNumber = trimmed.startsWith('0') ? trimmed.slice(1) : trimmed;
+  return `${cleanCode} ${localNumber}`;
+};
+
 export const validateDateNotPast = (dateString) => {
   if (!dateString) return null;
-  const selectedDate = new Date(dateString);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  if (selectedDate < today) {
-    return 'Pickup date cannot be in the past';
+  // Parse YYYY-MM-DD components directly to avoid UTC vs local timezone mismatches
+  const parts = String(dateString).trim().split('-');
+  if (parts.length === 3) {
+    const year = parseInt(parts[0], 10);
+    const month = parseInt(parts[1], 10) - 1;
+    const day = parseInt(parts[2], 10);
+    const selectedDate = new Date(year, month, day, 0, 0, 0, 0);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (selectedDate.getTime() < today.getTime()) {
+      return 'Pickup date cannot be in the past';
+    }
   }
   return null;
 };
 
 export const validateTime = (time) => {
   if (!time) return null;
-  const timeRegex = /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/;
-  if (!timeRegex.test(time)) {
+  const trimmed = String(time).trim();
+  // Support HH:MM, HH:MM:SS, and 12-hour AM/PM formats
+  const timeRegex = /^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?(\s?[APap][Mm])?$/;
+  if (!timeRegex.test(trimmed)) {
     return 'Please enter a valid time (HH:MM)';
   }
   return null;
 };
 
 export const validateNumber = (value, fieldName, min = 0, max = 100) => {
-  if (!value && value !== 0) return `${fieldName} is required`;
+  if (value === undefined || value === null || value === '') return `${fieldName} is required`;
   const num = Number(value);
   if (isNaN(num)) return `${fieldName} must be a number`;
   if (num < min) return `${fieldName} must be at least ${min}`;
@@ -66,43 +95,48 @@ export const validateBookingForm = (formData) => {
   if (dropoffError) errors.dropoffLocation = dropoffError;
 
   const dateError = validateRequired(formData.pickupDate, 'Pickup Date');
-  if (dateError) errors.pickupDate = dateError;
-  else {
+  if (dateError) {
+    errors.pickupDate = dateError;
+  } else {
     const pastError = validateDateNotPast(formData.pickupDate);
     if (pastError) errors.pickupDate = pastError;
   }
 
   const timeError = validateRequired(formData.pickupTime, 'Pickup Time');
-  if (timeError) errors.pickupTime = timeError;
-  else {
+  if (timeError) {
+    errors.pickupTime = timeError;
+  } else {
     const timeFormatError = validateTime(formData.pickupTime);
     if (timeFormatError) errors.pickupTime = timeFormatError;
   }
 
-  const adultsError = validateNumber(formData.adults, 'Adults', 1, 20);
+  const adultsError = validateNumber(formData.adults, 'Passengers', 1, 20);
   if (adultsError) errors.adults = adultsError;
 
   const vehicleError = validateRequired(formData.vehicleType, 'Vehicle Type');
   if (vehicleError) errors.vehicleType = vehicleError;
 
-  // Optional fields - only validate if provided
-  if (formData.contactNumber) {
-    const fullNumber = (formData.countryCode || '+94') + formData.contactNumber;
-    const contactError = validatePhone(fullNumber);
+  // Contact number
+  if (formData.contactNumber && String(formData.contactNumber).trim()) {
+    const normalized = normalizePhoneNumber(formData.contactNumber, formData.countryCode || '+94');
+    const contactError = validatePhone(normalized);
     if (contactError) errors.contactNumber = contactError;
   }
 
-  if (formData.whatsappNumber) {
-    const whatsappError = validatePhone(formData.whatsappNumber);
+  // WhatsApp number (if present in form)
+  if (formData.whatsappNumber && String(formData.whatsappNumber).trim()) {
+    const normalizedWA = normalizePhoneNumber(formData.whatsappNumber, '+94');
+    const whatsappError = validatePhone(normalizedWA);
     if (whatsappError) errors.whatsappNumber = whatsappError;
   }
 
-  if (formData.email) {
+  // Email (if present in form)
+  if (formData.email && String(formData.email).trim()) {
     const emailError = validateEmail(formData.email);
     if (emailError) errors.email = emailError;
   }
 
-  if (formData.children !== undefined && formData.children !== '') {
+  if (formData.children !== undefined && formData.children !== '' && formData.children !== null) {
     const childrenError = validateNumber(formData.children, 'Children', 0, 20);
     if (childrenError) errors.children = childrenError;
   }

@@ -20,8 +20,8 @@ const buildWhatsAppMessage = (formData) => {
     `👥 *Passengers:* ${formData.adults} Adult${formData.adults > 1 ? 's' : ''}${formData.children > 0 ? `, ${formData.children} Child${formData.children > 1 ? 'ren' : ''}` : ''}`,
     `🚙 *Vehicle:* ${formData.vehicleType}`,
     '',
-    `📱 *WhatsApp:* ${formData.whatsappNumber}`,
-    `📧 *Email:* ${formData.email}`,
+    `📱 *Phone/WhatsApp:* ${formData.whatsappNumber || formData.contactNumber || 'Not provided'}`,
+    ...(formData.email ? [`📧 *Email:* ${formData.email}`] : []),
   );
 
   if (formData.specialRequests) {

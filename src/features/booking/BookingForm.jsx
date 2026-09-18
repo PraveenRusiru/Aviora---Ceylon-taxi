@@ -314,27 +314,66 @@ const BookingForm = ({ isOpen, onClose, onSuccess, inline = false }) => {
   const { submitBooking, isSubmitting } = useGoogleFormSubmit();
 
   const handleChange = (field, value) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-    if (touched[field]) {
-      const validation = validateBookingForm({ ...formData, [field]: value });
-      setErrors(prev => ({ ...prev, ...validation.errors }));
+    const updated = { ...formData, [field]: value };
+    setFormData(updated);
+
+    const validation = validateBookingForm(updated);
+    if (field === 'whatsappNumber' && !String(value).trim()) {
+      validation.errors.whatsappNumber = 'WhatsApp number is required';
     }
+    if (field === 'email' && !String(value).trim()) {
+      validation.errors.email = 'Email is required';
+    }
+
+    setErrors(prev => {
+      const next = { ...prev };
+      if (validation.errors[field]) {
+        next[field] = validation.errors[field];
+      } else {
+        delete next[field];
+      }
+      return next;
+    });
   };
 
   const handleBlur = (field) => {
     setTouched(prev => ({ ...prev, [field]: true }));
     const validation = validateBookingForm(formData);
-    setErrors(prev => ({ ...prev, ...validation.errors }));
+    if (field === 'whatsappNumber' && !String(formData.whatsappNumber).trim()) {
+      validation.errors.whatsappNumber = 'WhatsApp number is required';
+    }
+    if (field === 'email' && !String(formData.email).trim()) {
+      validation.errors.email = 'Email is required';
+    }
+
+    setErrors(prev => {
+      const next = { ...prev };
+      if (validation.errors[field]) {
+        next[field] = validation.errors[field];
+      } else {
+        delete next[field];
+      }
+      return next;
+    });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     
     const validation = validateBookingForm(formData);
+    if (!formData.whatsappNumber || !String(formData.whatsappNumber).trim()) {
+      validation.errors.whatsappNumber = 'WhatsApp number is required';
+      validation.isValid = false;
+    }
+    if (!formData.email || !String(formData.email).trim()) {
+      validation.errors.email = 'Email is required';
+      validation.isValid = false;
+    }
+
     setErrors(validation.errors);
     setTouched(Object.keys(formData).reduce((acc, key) => ({ ...acc, [key]: true }), {}));
 
-    if (!validation.isValid) {
+    if (!validation.isValid || Object.keys(validation.errors).length > 0) {
       const firstErrorField = formRef.current?.querySelector('[aria-invalid="true"]');
       firstErrorField?.focus();
       return;

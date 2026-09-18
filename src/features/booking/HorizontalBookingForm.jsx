@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Calendar, Clock, Users, MapPin, MessageSquare, Car, ArrowRight, AlertCircle, Phone } from 'lucide-react';
 import { Button, Input, Select } from '../../components/ui';
 import { useGoogleFormSubmit } from '../../hooks';
-import { validateBookingForm, getDefaultFormData } from './validation';
+import { validateBookingForm, getDefaultFormData, normalizePhoneNumber } from './validation';
 import { vehicleTypes } from '../../data/siteConfig';
 import { useToast } from '../../components/ui';
 
@@ -50,7 +50,6 @@ const countryCodeOptions = [
 ];
 
 const destinationOptions = [
-  { value: '', label: 'Select location' },
   { value: 'Bandaranaike International Airport (CMB)', label: 'Bandaranaike International Airport (CMB)' },
   { value: 'Colombo Fort', label: 'Colombo Fort' },
   { value: 'Colombo City Center', label: 'Colombo City Center' },
@@ -117,27 +116,56 @@ const HorizontalBookingForm = ({ onSuccess }) => {
   const { toast } = useToast();
 
   const handleChange = (field, value) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-    if (touched[field]) {
-      const validation = validateBookingForm({ ...formData, [field]: value });
-      setErrors(prev => ({ ...prev, ...validation.errors }));
+    const updated = { ...formData, [field]: value };
+    setFormData(updated);
+
+    const validation = validateBookingForm(updated);
+    if (field === 'contactNumber' && !String(value).trim()) {
+      validation.errors.contactNumber = 'Phone number is required';
     }
+
+    setErrors(prev => {
+      const next = { ...prev };
+      if (validation.errors[field]) {
+        next[field] = validation.errors[field];
+      } else {
+        delete next[field];
+      }
+      return next;
+    });
   };
 
   const handleBlur = (field) => {
     setTouched(prev => ({ ...prev, [field]: true }));
     const validation = validateBookingForm(formData);
-    setErrors(prev => ({ ...prev, ...validation.errors }));
+    if (field === 'contactNumber' && !String(formData.contactNumber).trim()) {
+      validation.errors.contactNumber = 'Phone number is required';
+    }
+
+    setErrors(prev => {
+      const next = { ...prev };
+      if (validation.errors[field]) {
+        next[field] = validation.errors[field];
+      } else {
+        delete next[field];
+      }
+      return next;
+    });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     const validation = validateBookingForm(formData);
+    if (!formData.contactNumber || !String(formData.contactNumber).trim()) {
+      validation.errors.contactNumber = 'Phone number is required';
+      validation.isValid = false;
+    }
+
     setErrors(validation.errors);
     setTouched(Object.keys(formData).reduce((acc, key) => ({ ...acc, [key]: true }), {}));
 
-    if (!validation.isValid) {
+    if (!validation.isValid || Object.keys(validation.errors).length > 0) {
       const firstErrorField = formRef.current?.querySelector('[aria-invalid="true"]');
       firstErrorField?.focus();
       return;
@@ -145,7 +173,7 @@ const HorizontalBookingForm = ({ onSuccess }) => {
 
     const submitData = {
       ...formData,
-      contactNumber: (formData.countryCode || '+94') + formData.contactNumber,
+      contactNumber: normalizePhoneNumber(formData.contactNumber, formData.countryCode || '+94'),
     };
 
     console.log('Submitting form data:', submitData);
@@ -156,8 +184,9 @@ const HorizontalBookingForm = ({ onSuccess }) => {
     if (result.success) {
       toast.success('Booking saved to Google Sheets! Redirecting to WhatsApp...');
       onSuccess?.(formData);
+      setWhatsappUrl(result.whatsappUrl);
       setTimeout(() => {
-        if (whatsappUrl) window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        if (result.whatsappUrl) window.open(result.whatsappUrl, '_blank', 'noopener,noreferrer');
       }, 1500);
     } else {
       toast.error('Failed to save booking. Please try again or use WhatsApp.');
