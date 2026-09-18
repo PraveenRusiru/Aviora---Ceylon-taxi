@@ -1,0 +1,21 @@
+{
+  "name": "Ceylon Taxi — Sri Lanka Private Drivers & Airport Transfers",
+  "short_name": "Ceylon Taxi",
+  "description": "Book reliable airport transfers and private chauffeurs across Sri Lanka. Fixed pricing, English-speaking drivers, 24/7 WhatsApp support.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e271d",
+  "theme_color": "#0e271d",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["travel", "transportation"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

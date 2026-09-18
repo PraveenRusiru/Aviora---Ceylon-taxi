@@ -21,20 +21,20 @@ const Button = forwardRef(
   ) => {
     const baseStyles = `
       inline-flex items-center justify-center gap-2 font-medium rounded-lg
-      focus:outline-none focus:ring-2 focus:ring-offset-2
+      focus:outline-none focus:ring-0 focus-visible:outline-none
       transition-all duration-200 min-h-[48px]
       disabled:opacity-50 disabled:cursor-not-allowed
       ${fullWidth ? 'w-full' : ''}
     `;
 
     const variantStyles = {
-      primary: 'bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-600',
-      secondary: 'bg-brand-100 text-brand-900 hover:bg-brand-200 focus:ring-brand-400',
-      gold: 'bg-gold-500 text-brand-950 hover:bg-gold-400 focus:ring-gold-500',
-      whatsapp: 'bg-emerald-500 text-white hover:bg-emerald-600 focus:ring-emerald-500',
-      outline: 'border-2 border-brand-300 text-brand-700 hover:bg-brand-50 focus:ring-brand-400',
-      ghost: 'text-brand-700 hover:bg-brand-100 focus:ring-brand-400',
-      danger: 'bg-red-500 text-white hover:bg-red-600 focus:ring-red-500',
+      primary: 'bg-brand-600 text-white hover:bg-brand-700',
+      secondary: 'bg-brand-100 text-brand-900 hover:bg-brand-200',
+      gold: 'bg-gold-500 text-brand-950 hover:bg-gold-400',
+      whatsapp: 'bg-emerald-500 text-white hover:bg-emerald-600',
+      outline: 'border-2 border-brand-300 text-brand-700 hover:bg-brand-50',
+      ghost: 'text-brand-700 hover:bg-brand-100',
+      danger: 'bg-red-500 text-white hover:bg-red-600',
     };
 
     const sizeStyles = {

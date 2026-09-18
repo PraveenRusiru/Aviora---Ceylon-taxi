@@ -1,10 +1,19 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-User-agent: Googlebot
+# AI Crawlers - Allowed for citation visibility
+User-agent: GPTBot
 Allow: /
 
-User-agent: Bingbot
+User-agent: ClaudeBot
 Allow: /
 
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+Host: https://ceylontaxi.lk
 Sitemap: https://ceylontaxi.lk/sitemap.xml

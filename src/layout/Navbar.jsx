@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X, Phone, MessageSquare } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
-import { siteConfig, vehicleTypes } from '../data/siteConfig';
-import { Button } from '../components/ui';
+import { siteConfig } from '../data/siteConfig';
 import { useNavbarVisibility } from '../hooks';
 import logo from '../assets/logo transparent .png';
 
@@ -26,7 +25,13 @@ const Navbar = () => {
   }, [location.pathname]);
 
   const handleNavClick = () => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    setIsMobileMenuOpen(false);
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  };
+
+  const handleLogoClick = () => {
+    setIsMobileMenuOpen(false);
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   };
 
   const navLinks = siteConfig.navLinks;
@@ -47,7 +52,8 @@ const Navbar = () => {
           <div className="flex items-center justify-between h-16 lg:h-20">
             <Link
               to="/"
-              className="flex items-center gap-2 text-xl font-display font-bold text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 rounded-lg"
+              onClick={handleLogoClick}
+              className="flex items-center gap-2 text-xl font-display font-bold text-brand-900 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none rounded-lg select-none"
               aria-label={`${siteConfig.company.name} - Home`}
             >
               <img
@@ -66,12 +72,11 @@ const Navbar = () => {
                   onClick={handleNavClick}
                   className={`
                     text-sm font-medium transition-colors duration-200
-                    relative py-2
+                    relative py-2 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none select-none
                     ${location.pathname === link.href || (link.href !== '/' && location.pathname.startsWith(link.href))
                       ? 'text-brand-400'
                       : 'text-brand-700 hover:text-brand-400'
                     }
-                    focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 rounded
                   `}
                   aria-current={location.pathname === link.href ? 'page' : undefined}
                 >
@@ -91,23 +96,23 @@ const Navbar = () => {
             <div className="hidden lg:flex items-center gap-3">
               <a
                 href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
-                className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-brand-700 hover:text-brand-400 transition-colors"
+                className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-brand-700 hover:text-brand-400 transition-colors outline-none focus:outline-none focus:ring-0 focus-visible:outline-none"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>{siteConfig.contact.phone}</span>
               </a>
-              <Button
-                variant="gold"
-                size="sm"
-                leftIcon={<MessageSquare className="h-4 w-4" />}
-                asChild
+              <Link
+                to="/book-now"
+                onClick={handleNavClick}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg bg-gold-500 text-brand-950 hover:bg-gold-400 transition-all duration-200 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none active:scale-95 shadow-sm select-none"
               >
-                <Link to="/book-now" className="text-brand-950">Book Now</Link>
-              </Button>
+                <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                <span>Book Now</span>
+              </Link>
             </div>
 
             <button
-              className="lg:hidden p-2 text-brand-700 hover:text-brand-400 rounded-lg hover:bg-brand-100 transition-colors"
+              className="lg:hidden p-2 text-brand-700 hover:text-brand-400 rounded-lg hover:bg-brand-100 transition-colors outline-none focus:outline-none focus:ring-0 focus-visible:outline-none"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
@@ -134,7 +139,7 @@ const Navbar = () => {
                       to={link.href}
                       onClick={handleNavClick}
                       className={`
-                        block px-3 py-2.5 rounded-lg text-base font-medium transition-colors
+                        block px-3 py-2.5 rounded-lg text-base font-medium transition-colors outline-none focus:outline-none focus:ring-0 focus-visible:outline-none
                         ${location.pathname === link.href ? 'bg-brand-100 text-brand-700' : 'text-brand-700 hover:bg-brand-50 hover:text-brand-400'}
                       `}
                       aria-current={location.pathname === link.href ? 'page' : undefined}
@@ -145,14 +150,19 @@ const Navbar = () => {
                   <div className="pt-4 border-t border-brand-100 flex flex-col gap-3">
                     <a
                       href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
-                      className="flex items-center gap-3 px-3 py-2.5 text-brand-700 hover:text-brand-400"
+                      className="flex items-center gap-3 px-3 py-2.5 text-brand-700 hover:text-brand-400 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none"
                     >
                       <Phone className="h-5 w-5" aria-hidden="true" />
                       <span>{siteConfig.contact.phone}</span>
                     </a>
-                    <Button variant="gold" fullWidth leftIcon={<MessageSquare className="h-4 w-4" />} asChild>
-                      <Link to="/book-now" className="text-brand-950">Book Now</Link>
-                    </Button>
+                    <Link
+                      to="/book-now"
+                      onClick={handleNavClick}
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-base font-medium rounded-lg bg-gold-500 text-brand-950 hover:bg-gold-400 transition-all duration-200 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none active:scale-98 shadow-sm select-none"
+                    >
+                      <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                      <span>Book Now</span>
+                    </Link>
                   </div>
                 </div>
               </motion.div>

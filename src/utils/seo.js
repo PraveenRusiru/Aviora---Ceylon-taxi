@@ -1,5 +1,9 @@
 import { siteConfig } from '../data/siteConfig';
 
+const siteUrl = siteConfig.business?.url || 'https://ceylontaxi.lk';
+
+// ─── Business / Local Schema ────────────────────────────────────────────────
+
 export const buildLocalBusinessSchema = (overrides = {}) => {
   const business = siteConfig.business;
   return {
@@ -59,13 +63,15 @@ export const buildLocalBusinessSchema = (overrides = {}) => {
   };
 };
 
+// ─── Tour / Trip Schema ─────────────────────────────────────────────────────
+
 export const buildTourSchema = (tourData) => {
   return {
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
     name: tourData.title,
     description: tourData.overview || tourData.summary,
-    image: tourData.thumbnail || tourData.images?.[0],
+    image: tourData.image || tourData.thumbnail || tourData.images?.[0],
     offers: {
       '@type': 'Offer',
       price: tourData.priceCue?.match(/[\d,]+/)?.[0]?.replace(',', '') || '0',
@@ -89,6 +95,46 @@ export const buildTourSchema = (tourData) => {
   };
 };
 
+// ─── Tourist Attraction Schema (Things To Do) ───────────────────────────────
+
+export const buildAttractionSchema = (activity) => {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TouristAttraction',
+    '@id': `${siteUrl}/things-to-do/${activity.slug}#attraction`,
+    name: activity.title,
+    description: activity.overview || activity.summary,
+    image: activity.image || activity.thumbnail || activity.images?.[0],
+    url: `${siteUrl}/things-to-do/${activity.slug}`,
+    touristType: 'International Tourist',
+    isAccessibleForFree: false,
+    ...(activity.priceCue && {
+      offers: {
+        '@type': 'Offer',
+        price: activity.priceCue?.match(/[\d,]+/)?.[0]?.replace(',', '') || '0',
+        priceCurrency: 'LKR',
+        availability: 'https://schema.org/InStock',
+      },
+    }),
+    ...(activity.location && {
+      geo: {
+        '@type': 'GeoCoordinates',
+        name: activity.location,
+      },
+    }),
+    ...(activity.duration && {
+      maximumAttendeeCapacity: undefined,
+    }),
+    provider: {
+      '@type': 'TaxiService',
+      '@id': `${siteUrl}/#business`,
+      name: siteConfig.business.name,
+    },
+  };
+};
+
+// ─── Service / Product Schema ───────────────────────────────────────────────
+
 export const buildProductSchema = (serviceData) => {
   return {
     '@context': 'https://schema.org',
@@ -110,6 +156,8 @@ export const buildProductSchema = (serviceData) => {
   };
 };
 
+// ─── Breadcrumb Schema ──────────────────────────────────────────────────────
+
 export const buildBreadcrumbSchema = (breadcrumbs) => {
   return {
     '@context': 'https://schema.org',
@@ -118,10 +166,12 @@ export const buildBreadcrumbSchema = (breadcrumbs) => {
       '@type': 'ListItem',
       position: index + 1,
       name: crumb.label,
-      item: crumb.href,
+      item: crumb.href.startsWith('http') ? crumb.href : `${siteUrl}${crumb.href}`,
     })),
   };
 };
+
+// ─── FAQ Schema ─────────────────────────────────────────────────────────────
 
 export const buildFAQSchema = (faqs) => {
   return {
@@ -138,11 +188,13 @@ export const buildFAQSchema = (faqs) => {
   };
 };
 
+// ─── Airport Transfer Schema ────────────────────────────────────────────────
+
 export const buildAirportTransferSchema = (routes = []) => {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    '@id': 'https://ceylontaxi.lk/services/airport-transfers#service',
+    '@id': `${siteUrl}/services/airport-transfers#service`,
     name: 'Sri Lanka Airport Transfers & Colombo CMB Taxi Service',
     description: 'Private airport pickups and transfers from Bandaranaike International Airport (CMB) to Kandy, Sigiriya, Galle, Ella, Mirissa, and island-wide. Free 60-min wait time and real-time flight delay tracking.',
     provider: {
@@ -175,38 +227,140 @@ export const buildAirportTransferSchema = (routes = []) => {
   };
 };
 
+// ─── Review Schema (from testimonials) ──────────────────────────────────────
+
+export const buildReviewSchema = (testimonials) => {
+  return testimonials.map((t) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Review',
+    itemReviewed: {
+      '@type': 'TaxiService',
+      '@id': `${siteUrl}/#business`,
+      name: siteConfig.business.name,
+    },
+    reviewRating: {
+      '@type': 'Rating',
+      ratingValue: String(t.rating),
+      bestRating: '5',
+      worstRating: '1',
+    },
+    author: {
+      '@type': 'Person',
+      name: t.name,
+    },
+    datePublished: t.date,
+    reviewBody: t.review,
+    ...(t.tripType && { name: t.tripType }),
+  }));
+};
+
+// ─── WebSite Schema ─────────────────────────────────────────────────────────
+
+export const buildWebSiteSchema = () => {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    url: siteUrl,
+    name: siteConfig.company.name,
+    description: siteConfig.seo.defaultDescription,
+    publisher: {
+      '@id': `${siteUrl}/#organization`,
+    },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${siteUrl}/services?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+    inLanguage: 'en',
+  };
+};
+
+// ─── Organization Schema ────────────────────────────────────────────────────
+
+export const buildOrganizationSchema = () => {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${siteUrl}/#organization`,
+    name: siteConfig.company.name,
+    legalName: siteConfig.company.legalName,
+    url: siteUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteUrl}/favicon.svg`,
+      width: 512,
+      height: 512,
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: siteConfig.business.telephone,
+      contactType: 'customer service',
+      email: siteConfig.business.email,
+      availableLanguage: ['English', 'Sinhala', 'Tamil'],
+      areaServed: 'LK',
+    },
+    sameAs: Object.values(siteConfig.social),
+  };
+};
+
+// ─── Meta Tag Generation ────────────────────────────────────────────────────
+
 export const generateMetaTags = (pageData = {}) => {
   const { title, description, image, url, keywords, type = 'website' } = pageData;
   const siteTitle = siteConfig.seo.defaultTitle;
   const siteDescription = siteConfig.seo.defaultDescription;
   const siteKeywords = siteConfig.seo.keywords;
   const siteImage = siteConfig.seo.ogImage;
-  const siteUrl = siteConfig.business.url;
+  const brand = siteConfig.company.name;
   const searchDescription = (description || siteDescription).replace(/\s+/g, ' ').trim().slice(0, 160);
 
+  // Fix: Prevent double brand name in title (e.g. "... | Ceylon Taxi | Ceylon Taxi")
+  const makeTitle = (t) => {
+    if (!t) return siteTitle;
+    return t.includes(brand) ? t : `${t} | ${brand}`;
+  };
+
+  // Ensure OG image is always an absolute URL
+  const resolveImage = (img) => {
+    const resolved = img || siteImage;
+    if (resolved && resolved.startsWith('/')) {
+      return `${siteUrl}${resolved}`;
+    }
+    return resolved;
+  };
+
+  const fullTitle = makeTitle(title);
+  const absoluteImage = resolveImage(image);
+
   return {
-    title: title ? `${title} | ${siteConfig.company.name}` : siteTitle,
+    title: fullTitle,
     description: searchDescription,
     keywords: keywords || siteKeywords,
     canonical: url ? `${siteUrl}${url}` : siteUrl,
     openGraph: {
-      title: title ? `${title} | ${siteConfig.company.name}` : siteTitle,
+      title: fullTitle,
       description: searchDescription,
       type,
       url: url ? `${siteUrl}${url}` : siteUrl,
-      image: image || siteImage,
-      siteName: siteConfig.company.name,
+      image: absoluteImage,
+      siteName: brand,
       locale: 'en_US',
     },
     twitter: {
       card: 'summary_large_image',
       site: siteConfig.seo.twitterHandle,
-      title: title ? `${title} | ${siteConfig.company.name}` : siteTitle,
+      title: fullTitle,
       description: searchDescription,
-      image: image || siteImage,
+      image: absoluteImage,
     },
   };
 };
+
+// ─── Apply Meta Tags to Document ────────────────────────────────────────────
 
 export const applyMetaTags = (pageData = {}) => {
   if (typeof document === 'undefined') return;
@@ -225,11 +379,17 @@ export const applyMetaTags = (pageData = {}) => {
     element.setAttribute('content', content);
   };
 
-  const setLink = (rel, href) => {
-    let element = document.head.querySelector(`link[rel="${rel}"]`);
+  const setLink = (rel, href, extraAttrs = {}) => {
+    // For hreflang, match by both rel and hreflang attribute
+    const hreflangVal = extraAttrs.hreflang;
+    const selector = hreflangVal
+      ? `link[rel="${rel}"][hreflang="${hreflangVal}"]`
+      : `link[rel="${rel}"]:not([hreflang])`;
+    let element = document.head.querySelector(selector);
     if (!element) {
       element = document.createElement('link');
       element.setAttribute('rel', rel);
+      Object.entries(extraAttrs).forEach(([k, v]) => element.setAttribute(k, v));
       document.head.appendChild(element);
     }
     element.setAttribute('href', href);
@@ -249,25 +409,55 @@ export const applyMetaTags = (pageData = {}) => {
   setMeta('twitter:title', metaTags.twitter.title);
   setMeta('twitter:description', metaTags.twitter.description);
   setMeta('twitter:image', metaTags.twitter.image);
+
+  // Update canonical
   setLink('canonical', metaTags.canonical);
+
+  // Update hreflang tags to match current page
+  const pageUrl = metaTags.canonical;
+  setLink('alternate', pageUrl, { hreflang: 'x-default' });
+  setLink('alternate', pageUrl, { hreflang: 'en' });
 };
+
+// ─── JSON-LD Injection ──────────────────────────────────────────────────────
 
 export const injectJsonLd = (schema) => {
   if (typeof window === 'undefined') return;
-  const schemaId = schema['@id'] || `${schema['@type']}-${schema.name || 'site'}`;
+
+  // Normalize @type to string for comparison (handles array types like ['TaxiService', 'TravelAgency'])
+  const schemaType = Array.isArray(schema['@type'])
+    ? JSON.stringify(schema['@type'])
+    : schema['@type'];
+  const schemaId = schema['@id'] || `${schemaType}-${schema.name || 'site'}`;
+
+  // Remove existing scripts with same type but different id
   document.querySelectorAll('script[type="application/ld+json"][data-schema-type]').forEach((existingScript) => {
-    if (existingScript.dataset.schemaType === schema['@type'] && existingScript.dataset.schemaId !== schemaId) {
+    if (existingScript.dataset.schemaType === schemaType && existingScript.dataset.schemaId !== schemaId) {
       existingScript.remove();
     }
   });
-  document.querySelector(`script[data-schema-id="${schemaId}"]`)?.remove();
+
+  // Remove existing script with same id (for updates)
+  document.querySelector(`script[data-schema-id="${CSS.escape(schemaId)}"]`)?.remove();
+
   const script = document.createElement('script');
   script.type = 'application/ld+json';
   script.dataset.schemaId = schemaId;
-  script.dataset.schemaType = schema['@type'];
+  script.dataset.schemaType = schemaType;
   script.textContent = JSON.stringify(schema);
   document.head.appendChild(script);
 };
+
+// ─── Remove all dynamically injected JSON-LD (for SPA navigation cleanup) ──
+
+export const removeAllDynamicJsonLd = () => {
+  if (typeof window === 'undefined') return;
+  document.querySelectorAll('script[type="application/ld+json"][data-schema-type]').forEach((script) => {
+    script.remove();
+  });
+};
+
+// ─── Remove JSON-LD by type ─────────────────────────────────────────────────
 
 export const removeJsonLd = (type) => {
   if (typeof window === 'undefined') return;

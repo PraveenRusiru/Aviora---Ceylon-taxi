@@ -3,6 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Resource Hints -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://images.unsplash.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ceylon Taxi">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sri Lanka Airport Transfers &amp; Private Driver Hire | Ceylon Taxi</title>
     <meta name="description" content="Book reliable, English-speaking private drivers &amp; fixed-rate airport transfers across Sri Lanka. Colombo Airport (CMB) meet &amp; greet, day tours, and multi-day chauffeurs. Transparent all-inclusive pricing in USD &amp; LKR." />
@@ -42,7 +53,7 @@
     <meta name="twitter:image" content="https://ceylontaxi.lk/images/og-default.jpg" />
 
     <!-- Schema.org JSON-LD Pre-rendered for Instant Search Indexing -->
-    <script type="application/ld+json">
+    <script type="application/ld+json" data-schema-type="@graph" data-schema-id="prerendered-homepage">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -142,6 +153,52 @@
               }
             }
           ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://ceylontaxi.lk/#website",
+          "url": "https://ceylontaxi.lk",
+          "name": "Ceylon Taxi",
+          "description": "Book reliable, English-speaking private drivers & fixed-rate airport transfers across Sri Lanka.",
+          "publisher": {
+            "@id": "https://ceylontaxi.lk/#organization"
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://ceylontaxi.lk/services?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://ceylontaxi.lk/#organization",
+          "name": "Ceylon Taxi",
+          "legalName": "Aviora Travels (Pvt) Ltd",
+          "url": "https://ceylontaxi.lk",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://ceylontaxi.lk/favicon.svg",
+            "width": 512,
+            "height": 512
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+94-77-123-4567",
+            "contactType": "customer service",
+            "email": "bookings@ceylontaxi.lk",
+            "availableLanguage": ["English", "Sinhala", "Tamil"],
+            "areaServed": "LK"
+          },
+          "sameAs": [
+            "https://facebook.com/ceylontaxi",
+            "https://instagram.com/ceylontaxi",
+            "https://twitter.com/ceylontaxi",
+            "https://youtube.com/@ceylontaxi"
+          ]
         }
       ]
     }
@@ -149,6 +206,31 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="padding:2rem;max-width:800px;margin:0 auto;font-family:Inter,system-ui,sans-serif;color:#1c3533;">
+        <h1 style="color:#0e271d;font-size:1.5rem;margin-bottom:1rem;">Ceylon Taxi — Sri Lanka Private Drivers & Airport Transfers</h1>
+        <p>Book reliable, English-speaking private chauffeurs and fixed-rate airport transfers across Sri Lanka. Serving Colombo Airport (CMB) to Kandy, Sigiriya, Galle, Ella, Mirissa, Nuwara Eliya, and island-wide.</p>
+        <h2 style="font-size:1.2rem;margin-top:1.5rem;">Our Services</h2>
+        <ul>
+          <li><a href="/services/airport-transfers">Airport Transfers</a> — Meet & greet at CMB with 60-min free wait time</li>
+          <li><a href="/services/intercity-transfers">Intercity Transfers</a> — City-to-city private car service</li>
+          <li><a href="/services/day-tours">Day Tours</a> — Guided day trips to top destinations</li>
+          <li><a href="/services/chauffeur-hire">Chauffeur Hire</a> — Multi-day private driver for your entire trip</li>
+        </ul>
+        <h2 style="font-size:1.2rem;margin-top:1.5rem;">Popular Destinations</h2>
+        <ul>
+          <li><a href="/things-to-do/sigiriya-rock-fortress">Sigiriya Rock Fortress</a></li>
+          <li><a href="/things-to-do/kandy-temple-tooth-cultural-show">Kandy Temple of the Tooth</a></li>
+          <li><a href="/things-to-do/galle-fort-walking-tour">Galle Fort</a></li>
+          <li><a href="/things-to-do/ella-hike-nine-arches">Ella & Nine Arches Bridge</a></li>
+          <li><a href="/things-to-do/yala-national-park-safari">Yala National Park Safari</a></li>
+          <li><a href="/things-to-do/mirissa-whale-watching">Mirissa Whale Watching</a></li>
+        </ul>
+        <h2 style="font-size:1.2rem;margin-top:1.5rem;">Contact Us 24/7</h2>
+        <p>WhatsApp/Phone: <a href="tel:+94771234567">+94 77 123 4567</a> | Email: <a href="mailto:bookings@ceylontaxi.lk">bookings@ceylontaxi.lk</a></p>
+        <p style="margin-top:1rem;"><a href="/book-now">Book Online</a> | <a href="/travel-packages">Travel Packages</a> | <a href="/contact">Contact</a></p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
