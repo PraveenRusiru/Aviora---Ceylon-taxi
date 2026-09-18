@@ -4,7 +4,7 @@ import { Calendar, Clock, Users, MapPin, Mail, MessageSquare, Car, Loader2, Chec
 import { Button, Input, Select } from '../../components/ui';
 import VehicleSelector from './VehicleSelector';
 import { useGoogleFormSubmit } from '../../hooks';
-import { validateBookingForm, getDefaultFormData } from './validation';
+import { validateBookingForm, getDefaultFormData, countryCodeOptions, normalizePhoneNumber } from './validation';
 import { siteConfig, vehicleTypes } from '../../data/siteConfig';
 
 const today = new Date().toISOString().split('T')[0];
@@ -93,7 +93,7 @@ const BookingFormContent = ({ formRef, formData, errors, touched, submitStatus, 
       name: 'whatsappNumber',
       label: 'WhatsApp Number',
       type: 'tel',
-      placeholder: '+94 7X XXX XXXX',
+      placeholder: '7X XXX XXXX',
       icon: MessageSquare,
       required: true,
       autoComplete: 'tel',
@@ -120,7 +120,41 @@ const BookingFormContent = ({ formRef, formData, errors, touched, submitStatus, 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {fields.map((field) => (
               <div key={field.name} className={field.name === 'waypoint' ? 'md:col-span-2' : ''}>
-                {field.type === 'select' ? (
+                {field.name === 'whatsappNumber' ? (
+                  <div>
+                    <label htmlFor={field.name} className="block text-sm font-medium text-brand-700 mb-1.5">
+                      {field.label} {field.required && <span className="text-brand-400" aria-hidden="true">*</span>}
+                    </label>
+                    <div className="flex gap-2 items-start">
+                      <div className="w-[125px] shrink-0">
+                        <Select
+                          label=""
+                          options={countryCodeOptions}
+                          value={formData.countryCode || '+94'}
+                          onChange={(e) => handleChange('countryCode', e.target.value)}
+                          onBlur={() => handleBlur('countryCode')}
+                          id="countryCode"
+                          aria-label="Country calling code"
+                        />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <Input
+                          label=""
+                          error={touched[field.name] ? errors[field.name] : undefined}
+                          type={field.type}
+                          placeholder={field.placeholder}
+                          value={formData[field.name]}
+                          onChange={(e) => handleChange(field.name, e.target.value)}
+                          onBlur={() => handleBlur(field.name)}
+                          required={field.required}
+                          id={field.name}
+                          autoComplete={field.autoComplete}
+                          aria-invalid={touched[field.name] && !!errors[field.name]}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ) : field.type === 'select' ? (
                   <Select
                     label={field.label}
                     error={touched[field.name] ? errors[field.name] : undefined}
@@ -380,7 +414,11 @@ const BookingForm = ({ isOpen, onClose, onSuccess, inline = false }) => {
     }
 
     setSubmitStatus('submitting');
-    const result = await submitBooking(formData);
+    const submitData = {
+      ...formData,
+      whatsappNumber: normalizePhoneNumber(formData.whatsappNumber, formData.countryCode || '+94'),
+    };
+    const result = await submitBooking(submitData);
     
     if (result.success) {
       setSubmitStatus('success');

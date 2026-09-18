@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Calendar, Clock, Users, MapPin, MessageSquare, Car, ArrowRight, AlertCircle, Phone, Loader2 } from 'lucide-react';
 import { Button, Input, Select } from '../../components/ui';
 import { useGoogleFormSubmit } from '../../hooks';
-import { validateBookingForm, getDefaultFormData, normalizePhoneNumber } from './validation';
+import { validateBookingForm, getDefaultFormData, normalizePhoneNumber, countryCodeOptions } from './validation';
 import { vehicleTypes } from '../../data/siteConfig';
 import { useToast } from '../../components/ui';
 
@@ -26,28 +26,6 @@ const vehicleOptions = vehicleTypes.map(v => ({
   value: v.id,
   label: `${v.name} — ${v.capacity}`,
 }));
-
-const countryCodeOptions = [
-  { value: '+94', label: '+94 (SL)' },
-  { value: '+1', label: '+1 (US/CA)' },
-  { value: '+44', label: '+44 (UK)' },
-  { value: '+61', label: '+61 (AU)' },
-  { value: '+65', label: '+65 (SG)' },
-  { value: '+971', label: '+971 (AE)' },
-  { value: '+91', label: '+91 (IN)' },
-  { value: '+86', label: '+86 (CN)' },
-  { value: '+81', label: '+81 (JP)' },
-  { value: '+82', label: '+82 (KR)' },
-  { value: '+49', label: '+49 (DE)' },
-  { value: '+33', label: '+33 (FR)' },
-  { value: '+39', label: '+39 (IT)' },
-  { value: '+31', label: '+31 (NL)' },
-  { value: '+41', label: '+41 (CH)' },
-  { value: '+46', label: '+46 (SE)' },
-  { value: '+47', label: '+47 (NO)' },
-  { value: '+45', label: '+45 (DK)' },
-  { value: '+358', label: '+358 (FI)' },
-];
 
 const destinationOptions = [
   { value: 'Bandaranaike International Airport (CMB)', label: 'Bandaranaike International Airport (CMB)' },
@@ -462,7 +440,7 @@ const BookingFormLight = ({ onSuccess }) => {
               />
             </motion.div>
 
-            {/* Contact Number */}
+            {/* Contact Number with Country Code */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -470,21 +448,37 @@ const BookingFormLight = ({ onSuccess }) => {
             >
               <label htmlFor="contactNumber" className="block text-sm font-semibold text-brand-900 mb-2.5">
                 <Phone className="h-4 w-4 inline mr-1.5 text-brand-600" />
-                Phone <span className="text-red-500">*</span>
+                Phone Number <span className="text-red-500">*</span>
               </label>
-              <Input
-                error={touched.contactNumber ? errors.contactNumber : undefined}
-                type="tel"
-                placeholder="7X XXX XXXX"
-                value={formData.contactNumber}
-                onChange={(e) => handleChange('contactNumber', e.target.value)}
-                onBlur={() => handleBlur('contactNumber')}
-                required
-                id="contactNumber"
-                autoComplete="tel"
-                aria-invalid={touched.contactNumber && !!errors.contactNumber}
-                inputClassName="bg-slate-50 border-2 border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 font-medium"
-              />
+              <div className="flex gap-2 items-start">
+                <div className="w-[125px] shrink-0">
+                  <Select
+                    label=""
+                    options={countryCodeOptions}
+                    value={formData.countryCode || '+94'}
+                    onChange={(e) => handleChange('countryCode', e.target.value)}
+                    onBlur={() => handleBlur('countryCode')}
+                    id="countryCode"
+                    aria-label="Country calling code"
+                    className="bg-slate-50 border-2 border-slate-200 text-brand-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 transition-all duration-200 font-medium"
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <Input
+                    error={touched.contactNumber ? errors.contactNumber : undefined}
+                    type="tel"
+                    placeholder="7X XXX XXXX"
+                    value={formData.contactNumber}
+                    onChange={(e) => handleChange('contactNumber', e.target.value)}
+                    onBlur={() => handleBlur('contactNumber')}
+                    required
+                    id="contactNumber"
+                    autoComplete="tel"
+                    aria-invalid={touched.contactNumber && !!errors.contactNumber}
+                    inputClassName="bg-slate-50 border-2 border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 font-medium"
+                  />
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>

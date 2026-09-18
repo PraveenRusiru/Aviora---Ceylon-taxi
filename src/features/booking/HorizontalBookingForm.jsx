@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Calendar, Clock, Users, MapPin, MessageSquare, Car, ArrowRight, AlertCircle, Phone } from 'lucide-react';
 import { Button, Input, Select } from '../../components/ui';
 import { useGoogleFormSubmit } from '../../hooks';
-import { validateBookingForm, getDefaultFormData, normalizePhoneNumber } from './validation';
+import { validateBookingForm, getDefaultFormData, normalizePhoneNumber, countryCodeOptions } from './validation';
 import { vehicleTypes } from '../../data/siteConfig';
 import { useToast } from '../../components/ui';
 
@@ -26,28 +26,6 @@ const vehicleOptions = vehicleTypes.map(v => ({
   value: v.id,
   label: `${v.name} — ${v.capacity}`,
 }));
-
-const countryCodeOptions = [
-  { value: '+94', label: '+94 (SL)' },
-  { value: '+1', label: '+1 (US/CA)' },
-  { value: '+44', label: '+44 (UK)' },
-  { value: '+61', label: '+61 (AU)' },
-  { value: '+65', label: '+65 (SG)' },
-  { value: '+971', label: '+971 (AE)' },
-  { value: '+91', label: '+91 (IN)' },
-  { value: '+86', label: '+86 (CN)' },
-  { value: '+81', label: '+81 (JP)' },
-  { value: '+82', label: '+82 (KR)' },
-  { value: '+49', label: '+49 (DE)' },
-  { value: '+33', label: '+33 (FR)' },
-  { value: '+39', label: '+39 (IT)' },
-  { value: '+31', label: '+31 (NL)' },
-  { value: '+41', label: '+41 (CH)' },
-  { value: '+46', label: '+46 (SE)' },
-  { value: '+47', label: '+47 (NO)' },
-  { value: '+45', label: '+45 (DK)' },
-  { value: '+358', label: '+358 (FI)' },
-];
 
 const destinationOptions = [
   { value: 'Bandaranaike International Airport (CMB)', label: 'Bandaranaike International Airport (CMB)' },
@@ -334,7 +312,8 @@ const HorizontalBookingForm = ({ onSuccess }) => {
                       aria-invalid={touched[field.name] && !!errors[field.name]}
                     />
                   ) : field.name === 'contactNumber' ? (
-<div className="flex gap-2">
+                    <div className="flex gap-2 items-start">
+                      <div className="w-28 sm:w-32 shrink-0">
                         <Select
                           label=""
                           options={countryCodeOptions}
@@ -344,9 +323,11 @@ const HorizontalBookingForm = ({ onSuccess }) => {
                           onBlur={() => handleBlur('countryCode')}
                           required={field.required}
                           id={`${field.name}-country`}
-                          aria-invalid={touched[field.name] && !!errors[field.name]}
-                          className="w-16 pl-2 bg-white/10 border-white/20 text-white placeholder-white/50 focus:border-amber-400 focus:ring-amber-400/50 hover:border-white/30 transition-all duration-200"
+                          aria-label="Country calling code"
+                          className="bg-white/10 border-white/20 text-white placeholder-white/50 focus:border-amber-400 focus:ring-amber-400/50 hover:border-white/30 transition-all duration-200"
                         />
+                      </div>
+                      <div className="flex-1 min-w-0">
                         <Input
                           label=""
                           error={touched[field.name] ? errors[field.name] : undefined}
@@ -359,9 +340,11 @@ const HorizontalBookingForm = ({ onSuccess }) => {
                           id={field.name}
                           autoComplete={field.autoComplete}
                           aria-invalid={touched[field.name] && !!errors[field.name]}
-                          className="flex-1 bg-white/10 border-white/20 text-white placeholder-white/50 focus:border-amber-400 focus:ring-amber-400/50 hover:border-white/30 transition-all duration-200"
+                          className="w-full"
+                          inputClassName="pl-4 bg-white/10 border-white/20 text-white placeholder-white/50 focus:border-amber-400 focus:ring-amber-400/50 hover:border-white/30 transition-all duration-200 text-sm"
                         />
                       </div>
+                    </div>
                   ) : (
                     <Input
                       label=""
