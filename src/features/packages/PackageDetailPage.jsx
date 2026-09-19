@@ -149,9 +149,9 @@ const PackageDetailPage = () => {
                   Route & Day-by-Day Itinerary
                 </h2>
                 <div className="space-y-4">
-                  {pkg.route.map((location, index) => (
+                  {(pkg.itinerary || []).map((dayPlan, index) => (
                     <motion.div
-                      key={location}
+                      key={dayPlan.day || index}
                       className="bg-white rounded-2xl border border-brand-100 overflow-hidden"
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
@@ -160,39 +160,41 @@ const PackageDetailPage = () => {
                       <div className="flex items-center gap-4 p-4 bg-brand-50 border-b border-brand-100 cursor-pointer"
                         onClick={() => setExpandedDay(expandedDay === index ? null : index)}
                       >
-                        <div className="shrink-0 w-10 h-10 bg-gold-500 rounded-full flex items-center justify-center text-brand-950 font-bold text-lg">
-                          {index + 1}
+                        <div className="shrink-0 w-10 h-10 bg-gold-500 rounded-full flex items-center justify-center text-brand-950 font-bold text-sm">
+                          Day {dayPlan.day || index + 1}
                         </div>
                         <div className="flex-1">
-                          <h3 className="font-semibold text-brand-900">{pkg.itinerary[index]?.title || location}</h3>
-                          <p className="text-sm text-slate-500">{location}</p>
+                          <h3 className="font-semibold text-brand-900">{dayPlan.title}</h3>
+                          <p className="text-sm text-slate-500">{dayPlan.location}</p>
                         </div>
                         <div className="flex items-center gap-2 text-sm text-slate-600">
-                          {pkg.itinerary[index]?.meals && (
-                            <span className="flex items-center gap-1 px-2 py-1 bg-gold-100 text-gold-800 rounded-full">
+                          {dayPlan.meals && (
+                            <span className="hidden sm:flex items-center gap-1 px-2.5 py-1 bg-gold-100 text-gold-800 rounded-full text-xs font-medium">
                               <Utensils className="h-3 w-3" aria-hidden="true" />
-                              {pkg.itinerary[index].meals}
+                              {dayPlan.meals}
                             </span>
                           )}
                         </div>
-                        <span className={`transition-transform ${expandedDay === index ? 'rotate-180' : ''}`}>
+                        <span className={`transition-transform duration-200 ${expandedDay === index ? 'rotate-180' : ''}`}>
                           <ChevronDown className="h-5 w-5 text-slate-400" aria-hidden="true" />
                         </span>
                       </div>
 
-                      {expandedDay === index && pkg.itinerary[index] && (
+                      {expandedDay === index && (
                         <motion.div
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: 'auto' }}
                           transition={{ duration: 0.3 }}
                         >
                           <div className="p-4 space-y-3">
-                            <div className="flex items-center gap-2 text-sm font-medium text-brand-700 px-3 py-2 bg-gold-50 rounded-xl">
-                              <Car className="h-4 w-4 text-gold-400" aria-hidden="true" />
-                              Accommodation: {pkg.itinerary[index].accommodation}
-                            </div>
+                            {dayPlan.accommodation && (
+                              <div className="flex items-center gap-2 text-sm font-medium text-brand-700 px-3 py-2 bg-gold-50 rounded-xl">
+                                <Car className="h-4 w-4 text-gold-500" aria-hidden="true" />
+                                Accommodation: {dayPlan.accommodation}
+                              </div>
+                            )}
                             <div className="space-y-2">
-                              {pkg.itinerary[index].activities.map((activity, aIndex) => (
+                              {dayPlan.activities?.map((activity, aIndex) => (
                                 <motion.div
                                   key={aIndex}
                                   className="flex items-start gap-3 p-3 rounded-xl border border-brand-100"
@@ -204,17 +206,17 @@ const PackageDetailPage = () => {
                                     <ActivityIcon type={activity.type} />
                                   </div>
                                   <div className="flex-1">
-                                    <div className="flex items-center gap-2">
-                                      <span className="text-sm font-medium text-brand-900">{activity.time}</span>
-                                      <span className="px-2 py-0.5 text-xs bg-brand-100 text-brand-600 rounded">{activity.type}</span>
+                                    <div className="flex items-center gap-2 flex-wrap">
+                                      <span className="text-sm font-semibold text-brand-900">{activity.time}</span>
+                                      <span className="px-2 py-0.5 text-xs bg-brand-100 text-brand-700 rounded font-medium capitalize">{activity.type}</span>
                                       {activity.ticketPrice && (
-                                        <span className="px-2 py-0.5 text-xs bg-brand-100 text-brand-700 rounded flex items-center gap-1">
+                                        <span className="px-2 py-0.5 text-xs bg-gold-50 text-gold-900 border border-gold-200 rounded flex items-center gap-1 font-medium">
                                           <DollarSign className="h-3 w-3" aria-hidden="true" />
                                           {activity.ticketPrice}
                                         </span>
                                       )}
                                     </div>
-                                    <p className="text-sm text-slate-700 mt-0.5">{activity.description}</p>
+                                    <p className="text-sm text-slate-700 mt-1 leading-relaxed">{activity.description}</p>
                                   </div>
                                 </motion.div>
                               ))}

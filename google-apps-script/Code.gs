@@ -199,3 +199,4 @@ function testBooking() {
   const result = doPost(mockEvent);
   Logger.log('Response content: ' + result.getContent());
 }
+

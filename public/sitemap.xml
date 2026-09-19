@@ -88,6 +88,50 @@
 
   <!-- Travel Packages -->
   <url>
+    <loc>https://ceylontaxi.lk/travel-packages/sri-lanka-round-tour-3-days</loc>
+    <lastmod>2026-09-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:title>3-Day Sri Lanka Highlights Round Tour - Galle & Ella</image:title>
+      <image:caption>Short 3-day circular tour of Galle Dutch Fort, Mirissa beach, and Ella Nine Arch Bridge with private driver</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ceylontaxi.lk/travel-packages/sri-lanka-round-tour-5-days</loc>
+    <lastmod>2026-09-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:title>5-Day Sri Lanka Classic Round Tour - Sigiriya, Kandy & Nuwara Eliya</image:title>
+      <image:caption>Classic 5-day private round tour covering Sigiriya Lion Rock, Dambulla Caves, Matale, Kandy, Nuwara Eliya & Colombo</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ceylontaxi.lk/travel-packages/sri-lanka-round-tour-7-days</loc>
+    <lastmod>2026-09-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:title>7-Day Sri Lanka Heritage, Wildlife & South Coast Round Tour</image:title>
+      <image:caption>Comprehensive 7-day circular tour from Anuradhapura and Sigiriya to Kandy, Nuwara Eliya, Kataragama, Hikkaduwa and Galle</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ceylontaxi.lk/travel-packages/sri-lanka-round-tour-10-days</loc>
+    <lastmod>2026-09-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:title>10-Day Sri Lanka Grand Island Round Tour</image:title>
+      <image:caption>Grand 10-day tour across Negombo, Anuradhapura, Polonnaruwa, Sigiriya, Kandy, Nuwara Eliya, Yala Safari, Mirissa, Galle and Ratnapura</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ceylontaxi.lk/travel-packages/cultural-triangle-explorer</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
