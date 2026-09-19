@@ -149,9 +149,11 @@ const BookingFormLight = ({ onSuccess }) => {
       return;
     }
 
+    const normalizedPhone = normalizePhoneNumber(formData.contactNumber, formData.countryCode || '+94');
     const submitData = {
       ...formData,
-      contactNumber: normalizePhoneNumber(formData.contactNumber, formData.countryCode || '+94'),
+      contactNumber: normalizedPhone,
+      whatsappNumber: normalizedPhone,
     };
 
     console.log('Submitting form data:', submitData);

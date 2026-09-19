@@ -414,9 +414,11 @@ const BookingForm = ({ isOpen, onClose, onSuccess, inline = false }) => {
     }
 
     setSubmitStatus('submitting');
+    const normalizedPhone = normalizePhoneNumber(formData.whatsappNumber, formData.countryCode || '+94');
     const submitData = {
       ...formData,
-      whatsappNumber: normalizePhoneNumber(formData.whatsappNumber, formData.countryCode || '+94'),
+      whatsappNumber: normalizedPhone,
+      contactNumber: normalizedPhone,
     };
     const result = await submitBooking(submitData);
     
