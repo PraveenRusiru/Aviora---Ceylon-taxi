@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Clock, Star, Check, Phone, MessageSquare, Car, Calendar, MapPin as MapPinIcon, DollarSign, Utensils, Mountain, Camera, HelpCircle, ChevronDown } from 'lucide-react';
+import { Clock, Star, Check, Phone, MessageSquare, Car, Calendar, MapPin as MapPinIcon, DollarSign, Utensils, Mountain, Camera, HelpCircle, ChevronDown, ArrowRight } from 'lucide-react';
 import { Button, Badge, Container, Card } from '../../components/ui';
 import { Navbar, Footer, WhatsAppWidget } from '../../layout';
 import { packagesData } from '../../data/packagesData';
+import PackageCard from './PackageCard';
 import { siteConfig } from '../../data/siteConfig';
 import { applyMetaTags, buildTourSchema, injectJsonLd } from '../../utils/seo';
 
@@ -32,6 +33,37 @@ const PackageDetailPage = () => {
   const { slug } = useParams();
   const pkg = packagesData.find(p => p.slug === slug);
   const [expandedDay, setExpandedDay] = useState(null);
+
+  // Intelligently rank similar packages based on duration, category, route, and bestFor tags
+  const similarPackages = useMemo(() => {
+    if (!pkg) return [];
+    return packagesData
+      .filter(p => p.slug !== slug)
+      .map(p => {
+        let score = 0;
+        // Same category (+4 points)
+        if (p.category === pkg.category) score += 4;
+        // Close duration (+4 for equal, +3 for diff <= 2, +1 for diff <= 4)
+        const dayDiff = Math.abs(p.durationDays - pkg.durationDays);
+        if (dayDiff === 0) score += 4;
+        else if (dayDiff <= 2) score += 3;
+        else if (dayDiff <= 4) score += 1;
+        // Shared destinations on route (+1.5 points per matching destination)
+        if (Array.isArray(p.route) && Array.isArray(pkg.route)) {
+          const routeMatches = p.route.filter(city => pkg.route.includes(city)).length;
+          score += routeMatches * 1.5;
+        }
+        // Shared bestFor tags (+1 point per matching tag)
+        if (Array.isArray(p.bestFor) && Array.isArray(pkg.bestFor)) {
+          const tagMatches = p.bestFor.filter(tag => pkg.bestFor.includes(tag)).length;
+          score += tagMatches;
+        }
+        return { package: p, score };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+      .map(item => item.package);
+  }, [pkg, slug]);
 
   useEffect(() => {
     if (pkg) {
@@ -444,6 +476,40 @@ const PackageDetailPage = () => {
           </motion.div>
         </Container>
       </section>
+
+      {/* Similar / Related Packages Section */}
+      {similarPackages.length > 0 && (
+        <section className="py-16 md:py-20 bg-slate-50 border-t border-slate-200" aria-labelledby="similar-packages-heading">
+          <Container>
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-100/70 px-3 py-1 rounded-full inline-block mb-3">
+                  More Options For You
+                </span>
+                <h2 id="similar-packages-heading" className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-brand-900">
+                  Similar Travel Packages
+                </h2>
+                <p className="text-slate-600 mt-2 max-w-xl text-sm sm:text-base leading-relaxed">
+                  Looking for different durations or routes? Explore these popular alternative itineraries with private chauffeur & customized routing.
+                </p>
+              </div>
+              <Link
+                to="/travel-packages"
+                className="inline-flex items-center gap-2 text-brand-700 hover:text-brand-900 font-semibold text-sm group shrink-0 transition-colors"
+              >
+                <span>View All Tour Packages</span>
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {similarPackages.map((similarPkg) => (
+                <PackageCard key={similarPkg.slug} pkg={similarPkg} />
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       <Footer />
       <WhatsAppWidget />
