@@ -169,6 +169,9 @@ const BookingFormLight = ({ onSuccess }) => {
       toast.success('Booking saved to Google Sheets! Redirecting to WhatsApp...');
       onSuccess?.(formData);
       setWhatsappUrl(result.whatsappUrl);
+      setFormData(getDefaultFormData());
+      setTouched({});
+      setErrors({});
       setTimeout(() => {
         if (result.whatsappUrl) window.open(result.whatsappUrl, '_blank', 'noopener,noreferrer');
       }, 1500);

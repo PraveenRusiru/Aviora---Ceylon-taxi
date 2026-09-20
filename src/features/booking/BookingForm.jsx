@@ -441,6 +441,9 @@ const BookingForm = ({ isOpen, onClose, onSuccess, inline = false }) => {
       setSubmitStatus('success');
       setWhatsappUrl(result.whatsappUrl);
       onSuccess?.(formData);
+      setFormData(getDefaultFormData());
+      setTouched({});
+      setErrors({});
     } else {
       setSubmitStatus('error');
     }
