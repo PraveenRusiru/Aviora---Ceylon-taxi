@@ -154,9 +154,9 @@ function doPost(e) {
     const timestamp = Utilities.formatDate(new Date(), 'Asia/Colombo', 'yyyy-MM-dd HH:mm:ss');
 
     // 8. Format phone number:
-    // Prepending a single quote (') tells Google Sheets to treat the value as text,
-    // preserving leading + (e.g. +94 77 123 4567) without causing formula errors (#ERROR!)
-    const safePhone = phoneNumber.startsWith("'") ? phoneNumber : "'" + phoneNumber;
+    // Ensure phone number never triggers formula parse error (#ERROR!)
+    const cleanPhone = phoneNumber.replace(/^['"]|['"]$/g, '').trim();
+    const safePhone = cleanPhone.startsWith('=') ? cleanPhone : '="' + cleanPhone.replace(/"/g, '""') + '"';
 
     // Extract luggage & notes values
     const rawLuggage = data.luggage !== undefined && data.luggage !== null && String(data.luggage).trim() !== '' 
@@ -186,6 +186,18 @@ function doPost(e) {
 
     // 10. Append row to sheet
     sheet.appendRow(row);
+
+    // Explicitly set Plain Text format and clean value on the newly appended phone cell
+    const newRowIndex = sheet.getLastRow();
+    if (phoneColIndex > 0) {
+      try {
+        const phoneCell = sheet.getRange(newRowIndex, phoneColIndex);
+        phoneCell.setNumberFormat('@');
+        phoneCell.setValue(cleanPhone);
+      } catch (phoneErr) {
+        // Fallback already satisfied by safePhone
+      }
+    }
 
     // Auto-fit column widths for clear readability
     sheet.autoResizeColumns(1, headerRow.length);
