@@ -141,6 +141,11 @@ export const validateBookingForm = (formData) => {
     if (childrenError) errors.children = childrenError;
   }
 
+  if (formData.luggage !== undefined && formData.luggage !== '' && formData.luggage !== null) {
+    const luggageError = validateNumber(formData.luggage, 'Luggage', 0, 50);
+    if (luggageError) errors.luggage = luggageError;
+  }
+
   return {
     isValid: Object.keys(errors).length === 0,
     errors,
@@ -155,13 +160,25 @@ export const getDefaultFormData = () => ({
   pickupTime: '',
   adults: 1,
   children: 0,
+  luggage: '2',
   countryCode: '+94',
   contactNumber: '',
   whatsappNumber: '',
   email: '',
   vehicleType: 'sedan',
   specialRequests: '',
+  notes: '',
 });
+
+export const luggageOptions = [
+  { value: '0', label: '0 Bags (Hand luggage only)' },
+  { value: '1', label: '1 Luggage Bag / Suitcase' },
+  { value: '2', label: '2 Luggage Bags / Suitcases' },
+  { value: '3', label: '3 Luggage Bags / Suitcases' },
+  { value: '4', label: '4 Luggage Bags / Suitcases' },
+  { value: '5', label: '5 Luggage Bags / Suitcases' },
+  { value: '6', label: '6+ Luggage Bags (Van)' },
+];
 
 export const countryCodeOptions = [
   { value: '+94', label: '+94 (SL)' },

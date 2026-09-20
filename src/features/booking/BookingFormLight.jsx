@@ -1,9 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Clock, Users, MapPin, MessageSquare, Car, ArrowRight, AlertCircle, Phone, Loader2 } from 'lucide-react';
-import { Button, Input, Select } from '../../components/ui';
+import { Calendar, Clock, Users, MapPin, MessageSquare, Car, ArrowRight, Phone, Luggage, FileText } from 'lucide-react';
+import { Input, Select } from '../../components/ui';
 import { useGoogleFormSubmit } from '../../hooks';
-import { validateBookingForm, getDefaultFormData, normalizePhoneNumber, countryCodeOptions } from './validation';
+import { validateBookingForm, getDefaultFormData, normalizePhoneNumber, countryCodeOptions, luggageOptions } from './validation';
 import { vehicleTypes } from '../../data/siteConfig';
 import { useToast } from '../../components/ui';
 
@@ -150,10 +150,14 @@ const BookingFormLight = ({ onSuccess }) => {
     }
 
     const normalizedPhone = normalizePhoneNumber(formData.contactNumber, formData.countryCode || '+94');
+    const notesContent = (formData.notes || formData.specialRequests || '').trim();
     const submitData = {
       ...formData,
       contactNumber: normalizedPhone,
       whatsappNumber: normalizedPhone,
+      luggage: formData.luggage !== undefined && formData.luggage !== '' ? formData.luggage : '1',
+      notes: notesContent,
+      specialRequests: notesContent,
     };
 
     console.log('Submitting form data:', submitData);
@@ -183,70 +187,6 @@ const BookingFormLight = ({ onSuccess }) => {
   useEffect(() => {
     setTimeout(() => formRef.current?.querySelector('input, select')?.focus(), 100);
   }, []);
-
-  const fields = [
-    {
-      name: 'pickupLocation',
-      label: 'Pickup Location',
-      type: 'select',
-      options: destinationOptions,
-      placeholder: 'Select pickup location',
-      icon: MapPin,
-      required: true,
-    },
-    {
-      name: 'dropoffLocation',
-      label: 'Drop-off Location',
-      type: 'select',
-      options: destinationOptions,
-      placeholder: 'Select drop-off location',
-      icon: MapPin,
-      required: true,
-    },
-    {
-      name: 'pickupDate',
-      label: 'Date',
-      type: 'date',
-      min: today,
-      icon: Calendar,
-      required: true,
-    },
-    {
-      name: 'pickupTime',
-      label: 'Time',
-      type: 'select',
-      options: timeOptions.map(t => ({ value: t, label: t })),
-      placeholder: 'Select time',
-      icon: Clock,
-      required: true,
-    },
-    {
-      name: 'adults',
-      label: 'Passengers',
-      type: 'select',
-      options: passengerOptions,
-      icon: Users,
-      required: true,
-    },
-    {
-      name: 'contactNumber',
-      label: 'Contact Number',
-      type: 'tel',
-      placeholder: '7X XXX XXXX',
-      icon: Phone,
-      required: true,
-      autoComplete: 'tel',
-    },
-    {
-      name: 'vehicleType',
-      label: 'Vehicle Type',
-      type: 'select',
-      options: vehicleOptions,
-      placeholder: 'Select vehicle',
-      icon: Car,
-      required: true,
-    },
-  ];
 
   return (
     <motion.div
@@ -386,11 +326,11 @@ const BookingFormLight = ({ onSuccess }) => {
           </div>
         </div>
 
-        {/* Step 2: Passengers & Vehicle */}
+        {/* Step 2: Passengers, Luggage & Vehicle */}
         <div className="mb-8 pb-8 border-b border-slate-200">
           <h3 className="text-lg font-semibold text-brand-900 mb-6 flex items-center gap-2">
             <div className="flex items-center justify-center h-8 w-8 rounded-full bg-brand-100 text-brand-700 font-bold text-sm">2</div>
-            Passengers & Vehicle
+            Passengers, Luggage & Contact
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
             {/* Passengers */}
@@ -413,6 +353,29 @@ const BookingFormLight = ({ onSuccess }) => {
                 required
                 id="adults"
                 aria-invalid={touched.adults && !!errors.adults}
+                className="bg-slate-50 border-2 border-slate-200 text-brand-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 transition-all duration-200 font-medium"
+              />
+            </motion.div>
+
+            {/* Luggage Bags Count */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.28 }}
+            >
+              <label htmlFor="luggage" className="block text-sm font-semibold text-brand-900 mb-2.5">
+                <Luggage className="h-4 w-4 inline mr-1.5 text-brand-600" />
+                Luggage / Bags
+              </label>
+              <Select
+                label=""
+                error={touched.luggage ? errors.luggage : undefined}
+                options={luggageOptions}
+                value={formData.luggage}
+                onChange={(e) => handleChange('luggage', e.target.value)}
+                onBlur={() => handleBlur('luggage')}
+                id="luggage"
+                aria-invalid={touched.luggage && !!errors.luggage}
                 className="bg-slate-50 border-2 border-slate-200 text-brand-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 transition-all duration-200 font-medium"
               />
             </motion.div>
@@ -447,10 +410,11 @@ const BookingFormLight = ({ onSuccess }) => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: 0.35 }}
+              className="md:col-span-3"
             >
               <label htmlFor="contactNumber" className="block text-sm font-semibold text-brand-900 mb-2.5">
                 <Phone className="h-4 w-4 inline mr-1.5 text-brand-600" />
-                Phone Number <span className="text-red-500">*</span>
+                WhatsApp / Phone Number <span className="text-red-500">*</span>
               </label>
               <div className="flex gap-2 items-start">
                 <div className="w-[125px] shrink-0">
@@ -482,6 +446,32 @@ const BookingFormLight = ({ onSuccess }) => {
                 </div>
               </div>
             </motion.div>
+
+            {/* Notes / Special Requests Area */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.38 }}
+              className="md:col-span-3"
+            >
+              <label htmlFor="notes" className="block text-sm font-semibold text-brand-900 mb-2.5">
+                <FileText className="h-4 w-4 inline mr-1.5 text-brand-600" />
+                Notes & Special Requests (Optional)
+              </label>
+              <Input
+                type="textarea"
+                rows={3}
+                id="notes"
+                placeholder="Flight number (e.g., UL 504), child baby seat needed, surfboard, extra pickup stops, or any other notes..."
+                value={formData.notes || formData.specialRequests || ''}
+                onChange={(e) => {
+                  handleChange('notes', e.target.value);
+                  handleChange('specialRequests', e.target.value);
+                }}
+                onBlur={() => handleBlur('notes')}
+                inputClassName="bg-slate-50 border-2 border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 font-medium text-sm leading-relaxed"
+              />
+            </motion.div>
           </div>
         </div>
 
@@ -497,8 +487,13 @@ const BookingFormLight = ({ onSuccess }) => {
                 {formData.pickupLocation || 'Pickup'} → {formData.dropoffLocation || 'Drop-off'}
               </span>
               {formData.pickupDate && (
-                <span className="block text-xs text-slate-500 mt-1">
-                  {new Date(formData.pickupDate).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} at {formData.pickupTime || 'Select time'}
+                <span className="block text-xs text-slate-600 mt-1">
+                  {new Date(formData.pickupDate).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} at {formData.pickupTime || 'Select time'} • {formData.adults} Passenger{Number(formData.adults) > 1 ? 's' : ''} • {formData.luggage || 0} Luggage Bag{Number(formData.luggage) === 1 ? '' : 's'} • Vehicle: {formData.vehicleType?.toUpperCase() || 'SEDAN'}
+                </span>
+              )}
+              {(formData.notes || formData.specialRequests) && (
+                <span className="block text-xs text-slate-700 mt-2 p-2 bg-white/80 rounded-lg border border-brand-100">
+                  <strong>Notes:</strong> {formData.notes || formData.specialRequests}
                 </span>
               )}
             </p>

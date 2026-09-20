@@ -77,7 +77,7 @@ function doPost(e) {
     }
 
     // 6. Setup headers if new or empty sheet
-    const headers = [
+    const defaultHeaders = [
       'Timestamp',
       'Pickup Location',
       'Drop-off Location',
@@ -86,29 +86,67 @@ function doPost(e) {
       'Time',
       'Adults',
       'Children',
+      'Luggage',
       'WhatsApp / Phone',
       'Email',
       'Vehicle Type',
-      'Special Requests'
+      'Special Requests / Notes'
     ];
 
+    let headerRow = [];
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(headers);
+      sheet.appendRow(defaultHeaders);
       
       // Style header row (Dark luxury green: #1c3533)
-      const headerRange = sheet.getRange(1, 1, 1, headers.length);
+      const headerRange = sheet.getRange(1, 1, 1, defaultHeaders.length);
       headerRange.setFontWeight('bold');
       headerRange.setBackground('#1c3533');
       headerRange.setFontColor('#ffffff');
       headerRange.setHorizontalAlignment('center');
       sheet.setFrozenRows(1);
+      headerRow = defaultHeaders;
+    } else {
+      headerRow = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), 1)).getValues()[0];
+      
+      // Check if 'Luggage' exists in headers; if not, auto-insert column after Children
+      const hasLuggage = headerRow.some(function(h) { return /luggage|bag/i.test(String(h)); });
+      if (!hasLuggage) {
+        let insertAfterIdx = -1;
+        for (let i = 0; i < headerRow.length; i++) {
+          if (/children|child|adults|adult/i.test(String(headerRow[i]))) {
+            insertAfterIdx = i;
+          }
+        }
+        if (insertAfterIdx !== -1) {
+          sheet.insertColumnAfter(insertAfterIdx + 1);
+          const newCol = insertAfterIdx + 2;
+          sheet.getRange(1, newCol).setValue('Luggage')
+            .setFontWeight('bold')
+            .setBackground('#1c3533')
+            .setFontColor('#ffffff')
+            .setHorizontalAlignment('center');
+        } else {
+          const newCol = sheet.getLastColumn() + 1;
+          sheet.getRange(1, newCol).setValue('Luggage')
+            .setFontWeight('bold')
+            .setBackground('#1c3533')
+            .setFontColor('#ffffff')
+            .setHorizontalAlignment('center');
+        }
+        headerRow = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+      }
     }
 
-    // Ensure WhatsApp / Phone column (Col 9) is formatted as Plain Text
+    // Ensure WhatsApp / Phone column is formatted as Plain Text
     // so leading '+' and spaces are never stripped or treated as mathematical formulas
-    const phoneColIndex = 9;
-    const lastRow = sheet.getLastRow();
-    if (lastRow >= 1) {
+    let phoneColIndex = -1;
+    for (let i = 0; i < headerRow.length; i++) {
+      if (/phone|whatsapp/i.test(String(headerRow[i]))) {
+        phoneColIndex = i + 1;
+        break;
+      }
+    }
+    if (phoneColIndex > 0) {
       sheet.getRange(2, phoneColIndex, Math.max(sheet.getMaxRows() - 1, 1), 1).setNumberFormat('@');
     }
 
@@ -120,27 +158,37 @@ function doPost(e) {
     // preserving leading + (e.g. +94 77 123 4567) without causing formula errors (#ERROR!)
     const safePhone = phoneNumber.startsWith("'") ? phoneNumber : "'" + phoneNumber;
 
-    // 9. Construct row data
-    const row = [
-      timestamp,
-      String(data.pickupLocation || '').trim(),
-      String(data.dropoffLocation || '').trim(),
-      String(data.waypoint || '').trim(),
-      String(data.pickupDate || '').trim(),
-      String(data.pickupTime || '').trim(),
-      data.adults !== undefined && data.adults !== null ? Number(data.adults) : 1,
-      data.children !== undefined && data.children !== null ? Number(data.children) : 0,
-      safePhone,
-      String(data.email || '').trim(),
-      String(data.vehicleType || '').trim(),
-      String(data.specialRequests || '').trim()
-    ];
+    // Extract luggage & notes values
+    const rawLuggage = data.luggage !== undefined && data.luggage !== null && String(data.luggage).trim() !== '' 
+      ? String(data.luggage).trim() 
+      : '1';
+    const luggageStr = rawLuggage === '0' ? '0 (Hand luggage)' : rawLuggage + ' Bag' + (Number(rawLuggage) > 1 ? 's' : '');
+    const notes = String(data.specialRequests || data.notes || '').trim();
+
+    // 9. Construct row data matching headers dynamically
+    const row = headerRow.map(function(header) {
+      const h = String(header).toLowerCase().trim();
+      if (h.includes('timestamp')) return timestamp;
+      if (h.includes('pickup') && h.includes('location')) return String(data.pickupLocation || '').trim();
+      if (h.includes('drop')) return String(data.dropoffLocation || '').trim();
+      if (h.includes('waypoint')) return String(data.waypoint || '').trim();
+      if (h.includes('date')) return String(data.pickupDate || '').trim();
+      if (h.includes('time')) return String(data.pickupTime || '').trim();
+      if (h.includes('adult')) return data.adults !== undefined && data.adults !== null ? Number(data.adults) : 1;
+      if (h.includes('child')) return data.children !== undefined && data.children !== null ? Number(data.children) : 0;
+      if (h.includes('luggage') || h.includes('bag')) return luggageStr;
+      if (h.includes('phone') || h.includes('whatsapp')) return safePhone;
+      if (h.includes('email')) return String(data.email || '').trim();
+      if (h.includes('vehicle')) return String(data.vehicleType || '').trim();
+      if (h.includes('request') || h.includes('note')) return notes;
+      return '';
+    });
 
     // 10. Append row to sheet
     sheet.appendRow(row);
 
     // Auto-fit column widths for clear readability
-    sheet.autoResizeColumns(1, headers.length);
+    sheet.autoResizeColumns(1, headerRow.length);
 
     return createResponse(true, 'Booking successfully saved to Google Sheets', {
       row: sheet.getLastRow(),
@@ -187,11 +235,13 @@ function testBooking() {
         pickupTime: '08:30',
         adults: 2,
         children: 1,
+        luggage: '2',
         vehicleType: 'sedan',
         whatsappNumber: '+94 77 123 4567',
         contactNumber: '+94 77 123 4567',
         email: 'traveler@example.com',
-        specialRequests: 'Child seat requested please'
+        notes: 'Flight UL 504. Child baby seat requested please',
+        specialRequests: 'Flight UL 504. Child baby seat requested please'
       })
     }
   };

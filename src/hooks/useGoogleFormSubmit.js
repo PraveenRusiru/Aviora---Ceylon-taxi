@@ -13,19 +13,25 @@ const buildWhatsAppMessage = (formData) => {
     lines.push(`📍 *Waypoint:* ${formData.waypoint}`);
   }
 
+  const luggageStr = formData.luggage !== undefined && formData.luggage !== '' && formData.luggage !== null
+    ? (Number(formData.luggage) === 0 ? 'Hand luggage only (0 bags)' : `${formData.luggage} Bag${Number(formData.luggage) > 1 ? 's' : ''}`)
+    : 'Standard luggage';
+
   lines.push(
     '',
     `📅 *Date:* ${formData.pickupDate}`,
     `🕐 *Time:* ${formData.pickupTime}`,
     `👥 *Passengers:* ${formData.adults} Adult${formData.adults > 1 ? 's' : ''}${formData.children > 0 ? `, ${formData.children} Child${formData.children > 1 ? 'ren' : ''}` : ''}`,
+    `🧳 *Luggage:* ${luggageStr}`,
     `🚙 *Vehicle:* ${formData.vehicleType}`,
     '',
     `📱 *Phone/WhatsApp:* ${formData.whatsappNumber || formData.contactNumber || 'Not provided'}`,
     ...(formData.email ? [`📧 *Email:* ${formData.email}`] : []),
   );
 
-  if (formData.specialRequests) {
-    lines.push('', `📝 *Notes:* ${formData.specialRequests}`);
+  const notesText = formData.specialRequests || formData.notes;
+  if (notesText && notesText.trim()) {
+    lines.push('', `📝 *Notes / Special Requests:* ${notesText.trim()}`);
   }
 
   lines.push('', 'Please confirm availability and pricing. Thank you!');

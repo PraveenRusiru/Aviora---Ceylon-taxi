@@ -1,9 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Clock, Users, MapPin, MessageSquare, Car, ArrowRight, AlertCircle, Phone } from 'lucide-react';
+import { Calendar, Clock, Users, MapPin, MessageSquare, Car, Phone, Luggage, FileText } from 'lucide-react';
 import { Button, Input, Select } from '../../components/ui';
 import { useGoogleFormSubmit } from '../../hooks';
-import { validateBookingForm, getDefaultFormData, normalizePhoneNumber, countryCodeOptions } from './validation';
+import { validateBookingForm, getDefaultFormData, normalizePhoneNumber, countryCodeOptions, luggageOptions } from './validation';
 import { vehicleTypes } from '../../data/siteConfig';
 import { useToast } from '../../components/ui';
 
@@ -150,10 +150,14 @@ const HorizontalBookingForm = ({ onSuccess }) => {
     }
 
     const normalizedPhone = normalizePhoneNumber(formData.contactNumber, formData.countryCode || '+94');
+    const notesContent = (formData.notes || formData.specialRequests || '').trim();
     const submitData = {
       ...formData,
       contactNumber: normalizedPhone,
       whatsappNumber: normalizedPhone,
+      luggage: formData.luggage !== undefined && formData.luggage !== '' ? formData.luggage : '1',
+      notes: notesContent,
+      specialRequests: notesContent,
     };
 
     console.log('Submitting form data:', submitData);
@@ -229,13 +233,13 @@ const HorizontalBookingForm = ({ onSuccess }) => {
       required: true,
     },
     {
-      name: 'contactNumber',
-      label: 'Contact Number',
-      type: 'tel',
-      placeholder: '7X XXX XXXX',
-      icon: Phone,
-      required: true,
-      autoComplete: 'tel',
+      name: 'luggage',
+      label: 'Luggage / Bags',
+      type: 'select',
+      options: luggageOptions,
+      placeholder: 'Select luggage count',
+      icon: Luggage,
+      required: false,
     },
     {
       name: 'vehicleType',
@@ -245,6 +249,15 @@ const HorizontalBookingForm = ({ onSuccess }) => {
       placeholder: 'Select vehicle',
       icon: Car,
       required: true,
+    },
+    {
+      name: 'contactNumber',
+      label: 'Contact Number',
+      type: 'tel',
+      placeholder: '7X XXX XXXX',
+      icon: Phone,
+      required: true,
+      autoComplete: 'tel',
     },
   ];
 
@@ -264,19 +277,20 @@ const HorizontalBookingForm = ({ onSuccess }) => {
 
         <form ref={formRef} onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
-{fields.map((field) => (
+            {fields.map((field) => (
               <motion.div
                 key={field.name}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.1 }}
-                className={field.name === 'pickupLocation' ? 'sm:col-span-2 lg:col-span-5' :
-                          field.name === 'dropoffLocation' ? 'sm:col-span-2 lg:col-span-5' :
-                          field.name === 'pickupDate' ? 'sm:col-span-2 lg:col-span-1' :
-                          field.name === 'pickupTime' ? 'lg:col-span-1' :
-                          field.name === 'adults' ? 'lg:col-span-2' :
-                          field.name === 'contactNumber' ? 'lg:col-span-6' :
-                          field.name === 'vehicleType' ? 'lg:col-span-4' : ''}
+                className={field.name === 'pickupLocation' ? 'sm:col-span-1 lg:col-span-6' :
+                          field.name === 'dropoffLocation' ? 'sm:col-span-1 lg:col-span-6' :
+                          field.name === 'pickupDate' ? 'sm:col-span-1 lg:col-span-3' :
+                          field.name === 'pickupTime' ? 'sm:col-span-1 lg:col-span-3' :
+                          field.name === 'adults' ? 'sm:col-span-1 lg:col-span-3' :
+                          field.name === 'luggage' ? 'sm:col-span-1 lg:col-span-3' :
+                          field.name === 'vehicleType' ? 'sm:col-span-1 lg:col-span-4' :
+                          field.name === 'contactNumber' ? 'sm:col-span-1 lg:col-span-8' : ''}
               >
                 <label htmlFor={field.name} className="block text-xs font-medium text-white/90 mb-2">
                   {field.label} <span className="text-amber-400" aria-hidden="true">*</span>
@@ -367,11 +381,37 @@ const HorizontalBookingForm = ({ onSuccess }) => {
               </motion.div>
             ))}
 
+            {/* Notes / Special Requests Input */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.25 }}
+              className="sm:col-span-2 lg:col-span-7"
+            >
+              <label htmlFor="horizontal-notes" className="block text-xs font-medium text-white/90 mb-2">
+                <FileText className="h-3.5 w-3.5 inline mr-1 text-amber-400" />
+                Notes & Special Requests (Optional)
+              </label>
+              <div className="relative group">
+                <input
+                  type="text"
+                  id="horizontal-notes"
+                  placeholder="Flight number (e.g. UL 504), baby seat, surfboard, extra stops..."
+                  value={formData.notes || formData.specialRequests || ''}
+                  onChange={(e) => {
+                    handleChange('notes', e.target.value);
+                    handleChange('specialRequests', e.target.value);
+                  }}
+                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400 hover:border-white/30 transition-all duration-200 text-sm min-h-[52px]"
+                />
+              </div>
+            </motion.div>
+
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: 0.3 }}
-              className="lg:col-span-2 flex items-end gap-3"
+              className="sm:col-span-2 lg:col-span-5 flex items-end gap-3"
             >
               <Button
                 type="submit"

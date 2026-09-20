@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, Clock, Users, MapPin, Mail, MessageSquare, Car, Loader2, CheckCircle, AlertCircle, X } from 'lucide-react';
+import { Calendar, Clock, Users, MapPin, Mail, MessageSquare, Car, Loader2, CheckCircle, AlertCircle, X, Luggage } from 'lucide-react';
 import { Button, Input, Select } from '../../components/ui';
 import VehicleSelector from './VehicleSelector';
 import { useGoogleFormSubmit } from '../../hooks';
-import { validateBookingForm, getDefaultFormData, countryCodeOptions, normalizePhoneNumber } from './validation';
+import { validateBookingForm, getDefaultFormData, countryCodeOptions, normalizePhoneNumber, luggageOptions } from './validation';
 import { siteConfig, vehicleTypes } from '../../data/siteConfig';
 
 const today = new Date().toISOString().split('T')[0];
@@ -88,6 +88,14 @@ const BookingFormContent = ({ formRef, formData, errors, touched, submitStatus, 
       options: childOptions,
       icon: Users,
       required: true,
+    },
+    {
+      name: 'luggage',
+      label: 'Luggage / Bags',
+      type: 'select',
+      options: luggageOptions,
+      icon: Luggage,
+      required: false,
     },
     {
       name: 'whatsappNumber',
@@ -202,11 +210,14 @@ const BookingFormContent = ({ formRef, formData, errors, touched, submitStatus, 
 
           <div>
             <Input
-              label="Special Requests (Optional)"
+              label="Notes & Special Requests (Optional)"
               type="textarea"
-              placeholder="Any special requirements? Child seat, extra luggage, accessibility needs, etc."
-              value={formData.specialRequests}
-              onChange={(e) => handleChange('specialRequests', e.target.value)}
+              placeholder="Flight number (e.g. UL 504), child baby seat needed, surfboard, extra luggage, or special pickup notes..."
+              value={formData.specialRequests || formData.notes || ''}
+              onChange={(e) => {
+                handleChange('specialRequests', e.target.value);
+                handleChange('notes', e.target.value);
+              }}
               rows={3}
               id="specialRequests"
             />
@@ -415,10 +426,14 @@ const BookingForm = ({ isOpen, onClose, onSuccess, inline = false }) => {
 
     setSubmitStatus('submitting');
     const normalizedPhone = normalizePhoneNumber(formData.whatsappNumber, formData.countryCode || '+94');
+    const notesContent = (formData.notes || formData.specialRequests || '').trim();
     const submitData = {
       ...formData,
       whatsappNumber: normalizedPhone,
       contactNumber: normalizedPhone,
+      luggage: formData.luggage !== undefined && formData.luggage !== '' ? formData.luggage : '1',
+      notes: notesContent,
+      specialRequests: notesContent,
     };
     const result = await submitBooking(submitData);
     
