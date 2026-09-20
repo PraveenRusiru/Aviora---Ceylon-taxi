@@ -42,6 +42,7 @@ export const siteConfig = {
   },
   navLinks: [
     { label: 'Home', href: '/' },
+    { label: 'Safari Tours', href: '/safari-tours' },
     { label: 'Services', href: '/services' },
     { label: 'Things To Do', href: '/things-to-do' },
     { label: 'Travel Packages', href: '/travel-packages' },
@@ -49,6 +50,7 @@ export const siteConfig = {
   ],
   footer: {
     quickLinks: [
+      { label: 'Safari Tours', href: '/safari-tours' },
       { label: 'Airport Transfers', href: '/services/airport-transfers' },
       { label: 'Intercity Transfers', href: '/services/intercity-transfers' },
       { label: 'Chauffeur Hire', href: '/services/chauffeur-hire' },

@@ -3,6 +3,7 @@ import { Suspense, lazy, useLayoutEffect } from 'react';
 import { ErrorBoundary } from './components/ui';
 
 const Home = lazy(() => import('./pages/Home'));
+const SafariTours = lazy(() => import('./pages/SafariTours'));
 const Services = lazy(() => import('./pages/Services'));
 const TravelPackages = lazy(() => import('./pages/TravelPackages'));
 const ThingsToDo = lazy(() => import('./pages/ThingsToDo'));
@@ -62,6 +63,7 @@ function App() {
         <Suspense fallback={<LoadingFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/safari-tours" element={<SafariTours />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/travel-packages" element={<TravelPackages />} />

@@ -8,6 +8,7 @@ import { HeroSection } from '../features/hero';
 import WhyChooseUs from '../features/hero/WhyChooseUs';
 import { ServicesGrid, PopularAirportRoutes, popularAirportRoutesData } from '../features/services';
 import TouristFAQSection, { touristFaqs } from '../features/home/TouristFAQSection';
+import SafariShowcaseSection from '../features/home/SafariShowcaseSection';
 import { PackagesGrid } from '../features/packages';
 import { ThingsToDoGrid } from '../features/thingsToDo';
 import { testimonialsData } from '../data/testimonialsData';
@@ -68,6 +69,9 @@ const Home = () => {
       <WhyChooseUs />
 
       <main id="main-content">
+        {/* 3rd Section: Special Safari Tours highlighting Yala, Wilpattu & Udawalawe */}
+        <SafariShowcaseSection />
+
         <PopularAirportRoutes />
 
         <ServicesGrid 

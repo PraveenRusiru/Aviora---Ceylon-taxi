@@ -5,9 +5,20 @@
   <!-- Hub Pages -->
   <url>
     <loc>https://ceylontaxi.lk</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-09-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ceylontaxi.lk/safari-tours</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&amp;q=80</image:loc>
+      <image:title>Sri Lanka Safari Tours - Yala, Wilpattu &amp; Udawalawe</image:title>
+      <image:caption>Book private Sri Lanka safari tours with 4x4 open-top jeeps and door-to-door hotel transfers</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://ceylontaxi.lk/services</loc>
