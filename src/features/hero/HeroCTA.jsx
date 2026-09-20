@@ -77,10 +77,10 @@ const HeroCTA = ({ onBookingSuccess: _onBookingSuccess }) => {
           transition={{ duration: 0.7, delay: 0.8 }}
         >
           {/* Luminous Pulsing Ambient Aura */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-amber-500/30 via-emerald-500/25 to-amber-500/30 rounded-3xl blur-2xl opacity-80 animate-pulse pointer-events-none" />
+          <div className="absolute -inset-1 bg-gradient-to-r from-amber-500/20 via-emerald-500/15 to-amber-500/20 rounded-3xl blur-xl opacity-50 animate-pulse pointer-events-none" />
 
-          {/* Luxury Floating Glass Container */}
-          <div className="relative overflow-hidden bg-brand-950/85 backdrop-blur-2xl rounded-3xl border-2 border-amber-400/40 hover:border-amber-400/60 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8),0_0_40px_rgba(245,158,11,0.15)] p-6 sm:p-9 lg:p-12 text-center transition-all duration-300">
+          {/* Luxury Floating Transparent Glass Container */}
+          <div className="relative overflow-hidden bg-brand-950/25 backdrop-blur-md rounded-3xl border-2 border-amber-400/50 hover:border-amber-400/70 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.6),0_0_30px_rgba(245,158,11,0.2)] p-6 sm:p-9 lg:p-12 text-center transition-all duration-300">
             
             {/* Top Golden Light Beam Accent */}
             <div className="absolute top-0 left-1/4 right-1/4 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
