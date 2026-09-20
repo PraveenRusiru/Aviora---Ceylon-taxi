@@ -96,7 +96,7 @@ const SafariTours = () => {
                 <Compass className="h-4 w-4 text-gold-400" aria-hidden="true" />
                 <span>Our Core Specialty • Sri Lanka Wildlife Experts</span>
               </div>
-              <h1 id="safari-hero-title" className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold mb-6 tracking-tight">
+              <h1 id="safari-hero-title" className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold mb-6 tracking-tight text-gold-400">
                 Sri Lanka Safari Tours & Wildlife Expeditions
               </h1>
               <p className="text-lg sm:text-xl text-slate-200 leading-relaxed mb-8">

@@ -73,7 +73,7 @@ const SafariShowcaseSection = ({ className = '' }) => {
               id="safari-showcase-heading" 
               className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-white tracking-tight mb-4"
             >
-              Sri Lanka Safari Expeditions
+              Sri Lanka <span className="text-gold-400">Safari Expeditions</span>
             </h2>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
               Experience the world’s highest leopard density at <strong className="text-gold-300 font-semibold">Yala</strong>, 
