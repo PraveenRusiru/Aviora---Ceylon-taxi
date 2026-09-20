@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Clock, Users, MapPin, MessageSquare, Car, ArrowRight, Phone, Luggage, FileText } from 'lucide-react';
+import { Calendar, Clock, Users, MapPin, MessageSquare, Car, ArrowRight, Phone, Luggage, FileText, Loader2 } from 'lucide-react';
 import { Input, Select } from '../../components/ui';
 import { useGoogleFormSubmit } from '../../hooks';
 import { validateBookingForm, getDefaultFormData, normalizePhoneNumber, countryCodeOptions, luggageOptions } from './validation';

@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { Suspense, lazy, useEffect, useLayoutEffect } from 'react';
+import { Suspense, lazy, useLayoutEffect } from 'react';
+import { ErrorBoundary } from './components/ui';
 
 const Home = lazy(() => import('./pages/Home'));
 const Services = lazy(() => import('./pages/Services'));
@@ -57,20 +58,22 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <Suspense fallback={<LoadingFallback />}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/services/:slug" element={<ServiceDetail />} />
-          <Route path="/travel-packages" element={<TravelPackages />} />
-          <Route path="/travel-packages/:slug" element={<PackageDetail />} />
-          <Route path="/things-to-do" element={<ThingsToDo />} />
-          <Route path="/things-to-do/:slug" element={<ActivityDetail />} />
-          <Route path="/book-now" element={<BookNow />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
+      <ErrorBoundary>
+        <Suspense fallback={<LoadingFallback />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/services/:slug" element={<ServiceDetail />} />
+            <Route path="/travel-packages" element={<TravelPackages />} />
+            <Route path="/travel-packages/:slug" element={<PackageDetail />} />
+            <Route path="/things-to-do" element={<ThingsToDo />} />
+            <Route path="/things-to-do/:slug" element={<ActivityDetail />} />
+            <Route path="/book-now" element={<BookNow />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </ErrorBoundary>
     </BrowserRouter>
   );
 }

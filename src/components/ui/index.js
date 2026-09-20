@@ -7,3 +7,4 @@ export { default as Card } from './Card';
 export { default as Container } from './Container';
 export { default as Carousel } from './Carousel';
 export { ToastProvider, useToast } from './Toast';
+export { default as ErrorBoundary } from './ErrorBoundary';
