@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { Container, Button, Badge } from '../components/ui';
 import { Navbar, Footer, WhatsAppWidget } from '../layout';
-import { nationalParksData, safariTourPackages, safariFaqs } from '../data/safariData';
+import { nationalParksData, safariTourPackages, safariFaqs, yalaImage } from '../data/safariData';
 import { siteConfig } from '../data/siteConfig';
 import { applyMetaTags, buildLocalBusinessSchema, buildFAQSchema, injectJsonLd } from '../utils/seo';
 import { formatPriceWithUSD } from '../utils';
@@ -78,8 +78,8 @@ const SafariTours = () => {
           {/* Ambient Lighting Background */}
           <div className="absolute inset-0 z-0 opacity-25">
             <img 
-              src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1600&q=80" 
-              alt="Sri Lanka Leopard in Yala" 
+              src={yalaImage} 
+              alt="Sri Lanka Leopard in Yala National Park" 
               className="w-full h-full object-cover object-center filter blur-xs"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/80 to-transparent" />
@@ -600,3 +600,4 @@ const SafariTours = () => {
 };
 
 export default SafariTours;
+

@@ -268,3 +268,4 @@ const SafariShowcaseSection = ({ className = '' }) => {
 };
 
 export default SafariShowcaseSection;
+

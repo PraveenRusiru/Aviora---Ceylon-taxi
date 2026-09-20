@@ -1,3 +1,6 @@
+import yalaImage from '../assets/yala national park.jpeg';
+import udawalaweImage from '../assets/udawalawa national park.jpeg';
+
 export const thingsToDoData = [
   {
     title: "Sigiriya Rock Fortress Climb",
@@ -49,7 +52,7 @@ Your climb begins at the water gardens, where symmetrical pools and fountains st
     location: "Yala, Southern Province",
     place: "Yala",
     months: ["February", "March", "April", "May", "June", "July"],
-    image: "/images/activities/yala-safari.jpg",
+    image: yalaImage,
     priceCue: "From LKR 35,000 per jeep (max 6 pax)",
     overview: `Venture into Sri Lanka's most famous national park, renowned for having one of the world's highest densities of leopards. Yala spans 979 km² of diverse ecosystems — from scrub jungle and rocky outcrops to lagoons and coastline — hosting 44 mammal species and 215 bird species.
 
@@ -345,7 +348,7 @@ The signature 9.5km circular trail begins pre-dawn (6:00 AM entry) to reach Worl
       "March",
       "April",
     ],
-    image: "/images/activities/udawalawe.jpg",
+    image: udawalaweImage,
     priceCue: "From LKR 25,000 per jeep (max 6 pax)",
     overview: `Visit the best place in Sri Lanka — and arguably Asia — for guaranteed wild elephant sightings. Udawalawe National Park, centered around the Udawalawe Reservoir, supports a resident population of 500–600 elephants that are habituated to vehicles, allowing close, ethical observation of natural behaviors: family herds bathing, calves playing, bulls sparring, and matriarchs leading groups to water.
 

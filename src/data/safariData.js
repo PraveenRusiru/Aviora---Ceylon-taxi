@@ -2,6 +2,12 @@
 // SRI LANKA SAFARI TOURS & NATIONAL PARKS DATA
 // ================================================================
 
+import yalaImage from '../assets/yala national park.jpeg';
+import wilpattuImage from '../assets/wilpattu national park.jpeg';
+import udawalaweImage from '../assets/udawalawa national park.jpeg';
+
+export { yalaImage, wilpattuImage, udawalaweImage };
+
 export const nationalParksData = [
   {
     id: 'yala',
@@ -13,7 +19,7 @@ export const nationalParksData = [
     category: 'Leopards & Big Game',
     badge: 'Most Popular',
     badgeColor: 'bg-amber-500 text-brand-950',
-    coverImage: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80',
+    coverImage: yalaImage,
     secondaryImage: 'https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=800&q=80',
     overview: 'Yala is Sri Lanka’s premier wildlife destination, globally renowned for boasting the highest leopard density on Earth. Spanning 979 km² across coastal lagoons, dry scrub jungles, and dramatic granite monoliths, Yala is home to 44 mammal species and 215 bird species.',
     leopardDensity: 'Highest in the World (Block 1)',
@@ -50,7 +56,7 @@ export const nationalParksData = [
     category: 'Deep Jungle & Willus',
     badge: 'Untouched & Secluded',
     badgeColor: 'bg-emerald-600 text-white',
-    coverImage: 'https://images.unsplash.com/photo-1588598198321-9735fd52455b?w=1200&q=80',
+    coverImage: wilpattuImage,
     secondaryImage: 'https://images.unsplash.com/photo-1552410260-0fd9b577afa6?w=800&q=80',
     overview: 'Wilpattu is Sri Lanka’s largest protected national reserve, distinguished by over 60 natural sand-rimmed water basins called "Willus". Unlike Yala, Wilpattu offers a deeply secluded safari through dense dry evergreen forest where encounters feel wild, quiet, and authentic without safari vehicle congestion.',
     leopardDensity: 'Very High (Second only to Yala, with bigger leopards)',
@@ -87,7 +93,7 @@ export const nationalParksData = [
     category: 'Elephant Herds & Birds',
     badge: '100% Elephant Guarantee',
     badgeColor: 'bg-brand-600 text-white',
-    coverImage: 'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=1200&q=80',
+    coverImage: udawalaweImage,
     secondaryImage: 'https://images.unsplash.com/photo-1581852017103-68ac6550407b?w=800&q=80',
     overview: 'Udawalawe is the finest place in Asia to witness wild elephants in abundant numbers. Surrounding the immense Udawalawe Reservoir, 500+ resident elephants roam open plains and bushland, offering guaranteed sightings of mothers nursing calves, majestic tuskers, and playful mud-bathing herds on every safari.',
     leopardDensity: 'Low (Elephants, water buffalo & raptors dominate)',
@@ -126,7 +132,7 @@ export const safariTourPackages = [
     pickupLocations: 'Galle, Mirissa, Tangalle, Ella, Colombo, CMB Airport',
     priceUsd: 110,
     priceLkr: 33000,
-    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80',
+    image: yalaImage,
     highlights: [
       'Private air-conditioned hotel pickup & return transfer',
       'Reserved 4x4 open-roof Toyota Safari Jeep with elevated seats',
@@ -145,7 +151,7 @@ export const safariTourPackages = [
     pickupLocations: 'Ella, Mirissa, Galle, Bentota, Colombo, Kandy',
     priceUsd: 95,
     priceLkr: 28500,
-    image: 'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=800&q=80',
+    image: udawalaweImage,
     highlights: [
       'Door-to-door private AC vehicle transfer from your hotel',
       '3-Hour private 4x4 Jeep Safari across open elephant grasslands',
@@ -164,7 +170,7 @@ export const safariTourPackages = [
     pickupLocations: 'Negombo, Colombo, Airport, Anuradhapura, Sigiriya, Kalpitiya',
     priceUsd: 115,
     priceLkr: 34500,
-    image: 'https://images.unsplash.com/photo-1588598198321-9735fd52455b?w=800&q=80',
+    image: wilpattuImage,
     highlights: [
       'Private transfer in modern air-conditioned vehicle',
       'Dedicated 4x4 open-top jeep with certified wildlife tracker',
@@ -183,7 +189,7 @@ export const safariTourPackages = [
     pickupLocations: 'Colombo, CMB Airport, Galle, Mirissa, Bentota, Ella',
     priceUsd: 220,
     priceLkr: 66000,
-    image: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&q=80',
+    image: udawalaweImage,
     highlights: [
       'Complete private chauffeur-driven vehicle throughout both days',
       'Day 1: Udawalawe Elephant Safari + Transit Home orphan feeding',
@@ -217,3 +223,4 @@ export const safariFaqs = [
     answer: 'Wear lightweight, breathable clothing in neutral tones (khaki, olive, beige, brown). Avoid bright neon colors or pure white. Bring sunglasses, a sun hat, sunscreen, insect repellent, a camera with telephoto zoom, and a light jacket for breezy early morning drives in open jeeps.',
   },
 ];
+

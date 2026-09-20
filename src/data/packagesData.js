@@ -1,3 +1,5 @@
+import yalaImage from '../assets/yala national park.jpeg';
+
 export const packagesData = [
   // =========================================================================
   // SRI LANKA ROUND TOURS (BY DAY COUNT) — As Featured on HikkaduwaTaxi Reference
@@ -787,7 +789,7 @@ export const packagesData = [
     priceCue: 'From $415 / LKR 125,000 per person',
     priceUsd: 415,
     priceLkr: 125000,
-    thumbnail: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80',
+    thumbnail: yalaImage,
     overview: `5-day adventure combining Galle Fort, Mirissa whale watching, Yala leopard safari, and Ella's Nine Arches Bridge. Experience Sri Lanka's south coast, wildlife, and hill country in one journey.`,
     inclusions: [
       '4 nights accommodation (3★/4★ beach & safari lodges)',
@@ -810,7 +812,7 @@ export const packagesData = [
     difficulty: 'Moderate',
     bestTime: 'November – April (whale season), May – October (safari best)',
     gallery: [
-      'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80',
+      yalaImage,
       'https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=1200&q=80',
       'https://images.unsplash.com/photo-1557013113-0d99c16d813e?w=1200&q=80',
     ],
