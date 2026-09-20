@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Clock, Users, Car, MessageSquare, ArrowRight } from 'lucide-react';
+import { MapPin, Clock, Users, Car, MessageSquare, ArrowRight, Check, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { siteConfig } from '../../data/siteConfig';
 
-const HeroCTA = ({ onBookingSuccess }) => {
+const HeroCTA = ({ onBookingSuccess: _onBookingSuccess }) => {
   const features = [
     { icon: MapPin, label: 'Island-wide Coverage' },
     { icon: Clock, label: '24/7 Availability' },
@@ -19,13 +20,13 @@ const HeroCTA = ({ onBookingSuccess }) => {
         transition={{ duration: 0.8, delay: 0.3 }}
       >
         <motion.div
-          className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 mb-4"
+          className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/15 backdrop-blur-md rounded-full border border-white/25 mb-4 shadow-sm"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <MessageSquare className="h-4 w-4 text-gold-400" aria-hidden="true" />
-          <span className="text-sm font-medium text-white">Book instantly on WhatsApp or use the form below</span>
+          <Sparkles className="h-4 w-4 text-amber-300" aria-hidden="true" />
+          <span className="text-sm font-semibold text-white tracking-wide">Sri Lanka's #1 Rated Private Chauffeur & Taxi Service</span>
         </motion.div>
 
         <motion.h1
@@ -68,48 +69,83 @@ const HeroCTA = ({ onBookingSuccess }) => {
           ))}
         </motion.div>
 
+        {/* Eye-Catching Book Now Hero Rectangle */}
         <motion.div
-          className="relative"
-          initial={{ opacity: 0, y: 20 }}
+          className="relative mt-4"
+          initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
+          transition={{ duration: 0.7, delay: 0.8 }}
         >
-          <div className="bg-white/10 backdrop-blur-sm rounded-3xl border border-white/20 p-8 lg:p-12 text-center">
-            <MessageSquare className="h-16 w-16 text-emerald-400 mx-auto mb-6" aria-hidden="true" />
-            <h3 className="text-2xl sm:text-3xl font-display font-bold text-white mb-4">
-              Ready to Book Your Journey?
-            </h3>
-            <p className="text-slate-300 max-w-xl mx-auto mb-8 leading-relaxed">
-              Fill out our quick booking form or chat with us directly on WhatsApp for instant assistance.
+          {/* Luminous Pulsing Ambient Aura */}
+          <div className="absolute -inset-1 bg-gradient-to-r from-amber-500/30 via-emerald-500/25 to-amber-500/30 rounded-3xl blur-2xl opacity-80 animate-pulse pointer-events-none" />
+
+          {/* Luxury Floating Glass Container */}
+          <div className="relative overflow-hidden bg-brand-950/85 backdrop-blur-2xl rounded-3xl border-2 border-amber-400/40 hover:border-amber-400/60 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8),0_0_40px_rgba(245,158,11,0.15)] p-6 sm:p-9 lg:p-12 text-center transition-all duration-300">
+            
+            {/* Top Golden Light Beam Accent */}
+            <div className="absolute top-0 left-1/4 right-1/4 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
+            <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-32 bg-amber-400/15 rounded-full blur-3xl pointer-events-none" />
+
+            {/* Glowing Tag */}
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold tracking-wide uppercase mb-4 shadow-sm">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
+              </span>
+              <span>⭐ Instant Confirmation • Best Rates Guaranteed</span>
+            </div>
+
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-black text-white mb-3 tracking-tight">
+              Ready to Book <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-300">Your Journey?</span>
+            </h2>
+
+            <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed font-normal">
+              Book your private taxi, airport transfer, or customized Sri Lanka tour in 60 seconds. Fixed transparent prices with zero hidden charges.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+
+            {/* High-Impact Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
               <Link
                 to="/book-now"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-gold-500 hover:bg-gold-400 text-brand-950 font-semibold rounded-xl shadow-lg shadow-gold-500/30 hover:shadow-gold-500/50 transition-all duration-300 min-w-50 justify-center"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-brand-950 font-black text-base sm:text-lg rounded-xl shadow-[0_10px_30px_-5px_rgba(245,158,11,0.6)] hover:shadow-[0_15px_35px_-5px_rgba(245,158,11,0.85)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 min-w-[220px] group"
               >
-                <MessageSquare className="h-5 w-5" aria-hidden="true" />
-                <span>Book Now</span>
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                <Car className="h-5 w-5 text-brand-950 shrink-0" aria-hidden="true" />
+                <span>Book Now Online</span>
+                <ArrowRight className="h-5 w-5 shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </Link>
-              <Link
-                to="https://wa.me/94771234567?text=Hello%20Ceylon%20Taxi!%20I%20would%20like%20to%20make%20a%20booking%20inquiry."
+
+              <a
+                href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(siteConfig.whatsapp.defaultMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 text-white font-semibold rounded-xl transition-all duration-300 min-w-50 justify-center"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-base sm:text-lg rounded-xl shadow-[0_10px_30px_-5px_rgba(16,185,129,0.5)] hover:shadow-[0_15px_35px_-5px_rgba(16,185,129,0.75)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 min-w-[220px] border border-emerald-300/30"
               >
-                <MessageSquare className="h-5 w-5 text-emerald-400" aria-hidden="true" />
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
+                </span>
+                <MessageSquare className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <span>Chat on WhatsApp</span>
-              </Link>
+              </a>
             </div>
-          </div>
-        </motion.div>
 
-        <motion.div
-          className="mt-8"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.0 }}
-        >
+            {/* Micro Guarantees Bar */}
+            <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-300">
+              <div className="flex items-center gap-1.5 text-amber-300 font-medium">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                <span>Fixed Upfront Pricing</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-amber-300 font-medium">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                <span>60-Min Free Flight Waiting</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-amber-300 font-medium">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                <span>English-Speaking Chauffeurs</span>
+              </div>
+            </div>
+
+          </div>
         </motion.div>
       </motion.div>
     </div>
