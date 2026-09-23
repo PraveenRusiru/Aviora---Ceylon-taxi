@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { siteConfig } from '../data/siteConfig';
 import { useNavbarVisibility } from '../hooks';
-import logo from '../assets/logo transparent .png';
+import recLogo from '../assets/rec logo.png';
 
 const Navbar = () => {
   const location = useLocation();
@@ -48,20 +48,22 @@ const Navbar = () => {
         animate={{ y: 0 }}
         transition={{ duration: 0.3, ease: 'easeOut' }}
       >
-        <nav className="container-custom" aria-label="Main navigation">
-          <div className="flex items-center justify-between h-16 lg:h-20">
+        <nav className="container-custom pl-0 sm:pl-2 lg:pl-4" aria-label="Main navigation">
+          <div className="flex items-center justify-between h-20 lg:h-24">
             <Link
               to="/"
               onClick={handleLogoClick}
-              className="flex items-center gap-2 text-xl font-display font-bold text-brand-900 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none rounded-lg select-none"
+              className="group flex min-w-0 items-center gap-2.5 sm:gap-3 lg:-ml-16 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none rounded-lg select-none"
               aria-label={`${siteConfig.company.name} - Home`}
             >
               <img
-                src={logo}
+                src={recLogo}
                 alt={siteConfig.company.name}
-                className="h-9 w-auto"
+                className="h-14 sm:h-16 lg:h-20 w-auto shrink-0 object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105"
               />
-              <span className="hidden sm:block">{siteConfig.company.name}</span>
+              <span className="whitespace-nowrap font-display font-black text-2xl sm:text-3xl lg:text-4xl tracking-tight text-brand-900 group-hover:text-brand-700 transition-colors">
+                {siteConfig.company.name}
+              </span>
             </Link>
 
             <div className="hidden lg:flex items-center gap-6">
@@ -171,7 +173,7 @@ const Navbar = () => {
         </nav>
       </motion.header>
 
-      <div className="h-16 lg:h-20" aria-hidden="true" />
+      <div className="h-20 lg:h-24" aria-hidden="true" />
     </>
   );
 };

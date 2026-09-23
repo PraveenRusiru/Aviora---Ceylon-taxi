@@ -1,6 +1,8 @@
 import { useState, useCallback } from 'react';
 import { siteConfig } from '../data/siteConfig';
 
+const DEFAULT_GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyq1IZA3ZhmyjTzhs2y8XERIAlAH-f6xucDjXz8LYBnLdPc1_RFrGf6YxTwzkEQLAzFPA/exec';
+
 const buildWhatsAppMessage = (formData) => {
   const lines = [
     '🚗 *New Booking Request - Ceylon Taxi*',
@@ -50,7 +52,7 @@ export const useGoogleFormSubmit = () => {
     setErrorMessage('');
 
     try {
-      const webAppUrl = import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL;
+      const webAppUrl = import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL || DEFAULT_GOOGLE_APPS_SCRIPT_URL;
       
       if (!webAppUrl) {
         throw new Error('Google Apps Script URL not configured. Set VITE_GOOGLE_APPS_SCRIPT_URL in .env');

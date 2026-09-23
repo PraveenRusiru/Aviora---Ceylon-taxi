@@ -10,7 +10,7 @@ import {
 import { motion } from 'framer-motion';
 import { siteConfig } from '../data/siteConfig';
 import { formatPhoneNumber } from '../utils';
-import logo from '../assets/logo transparent .png';
+import recLogo from '../assets/rec logo.png';
 
 const Facebook = () => (
   <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -97,13 +97,17 @@ const Footer = () => {
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
           >
-            <Link to="/" className="flex items-center gap-2 mb-6" ariaLabel={`${siteConfig.company.name} - Home`}>
-              <img
-                src={logo}
-                alt={siteConfig.company.name}
-                className="h-10 w-auto"
-              />
-              <span className="text-xl font-display font-bold text-white">{siteConfig.company.name}</span>
+            <Link to="/" className="group inline-flex items-center gap-3 mb-6" aria-label={`${siteConfig.company.name} - Home`}>
+              <div className="bg-white rounded-xl p-1 shadow-sm flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+                <img
+                  src={recLogo}
+                  alt={siteConfig.company.name}
+                  className="h-10 lg:h-12 w-auto object-contain"
+                />
+              </div>
+              <span className="text-2xl font-display font-extrabold text-white tracking-tight group-hover:text-gold-400 transition-colors">
+                Aviora <span className="text-gold-400">Ceylon</span>
+              </span>
             </Link>
             <p className="text-slate-400 max-w-xs mb-6 leading-relaxed">{siteConfig.company.tagline}</p>
             <p className="text-slate-500 text-sm max-w-xs">{siteConfig.company.description}</p>
@@ -179,7 +183,7 @@ const Footer = () => {
             <dl className="space-y-5">
               {contactItems.map((item) => (
                 <div key={item.label} className="flex gap-3">
-                  <div className="flex-shrink-0 p-2 bg-brand-800 rounded-lg">
+                  <div className="flex-shrink-0 p-2">
                     <item.icon className="h-5 w-5 text-gold-400" aria-hidden="true" />
                   </div>
                   <div>

@@ -24,7 +24,7 @@ import { Navbar, Footer, WhatsAppWidget } from '../layout';
 import { nationalParksData, safariTourPackages, safariFaqs, yalaImage } from '../data/safariData';
 import { siteConfig } from '../data/siteConfig';
 import { applyMetaTags, buildLocalBusinessSchema, buildFAQSchema, injectJsonLd } from '../utils/seo';
-import { formatPriceWithUSD } from '../utils';
+import { formatSafariRate } from '../utils';
 
 const SafariTours = () => {
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
@@ -76,18 +76,18 @@ const SafariTours = () => {
           aria-labelledby="safari-hero-title"
         >
           {/* Ambient Lighting Background */}
-          <div className="absolute inset-0 z-0 opacity-25">
+          <div className="absolute inset-0 z-0 opacity-45">
             <img 
               src={yalaImage} 
               alt="Sri Lanka Leopard in Yala National Park" 
-              className="w-full h-full object-cover object-center filter blur-xs"
+              className="w-full h-full object-cover object-center blur-sm scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/80 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-950/55 to-brand-950/20" />
           </div>
 
           <Container className="relative z-10">
             <motion.div 
-              className="max-w-3xl"
+              className="max-w-3xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -269,11 +269,11 @@ const SafariTours = () => {
                     {/* Pricing & CTA */}
                     <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div>
-                        <span className="text-xs text-slate-500 block">Starting Safari Rate</span>
+                        <span className="text-xs text-slate-500 block">Safari cost only, park tickets not included</span>
                         <div className="text-2xl font-bold text-brand-900">
-                          {formatPriceWithUSD(park.startingPriceLkr)}
+                          {formatSafariRate(park.startingPriceLkr)}
                         </div>
-                        <span className="text-[11px] text-emerald-600 font-medium">Includes 4x4 Jeep, Tracker & Hotel Taxi</span>
+                        <span className="text-[11px] text-emerald-600 font-medium">For 1–{park.maxPeople} people • Safari jeep and tracker only</span>
                       </div>
 
                       <div className="flex items-center gap-2.5 w-full sm:w-auto">
@@ -352,7 +352,7 @@ const SafariTours = () => {
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
                     
                     <div className="absolute top-3 left-3">
                       <span className="px-3 py-1 bg-brand-900/90 text-white text-xs font-semibold rounded-md backdrop-blur-xs">
@@ -365,7 +365,7 @@ const SafariTours = () => {
                         <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{pkg.duration}</span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-display font-bold leading-tight">
+                      <h3 className="text-xl sm:text-2xl font-display font-bold leading-tight text-gold-400 drop-shadow-[0_2px_5px_rgba(0,0,0,0.8)]">
                         {pkg.title}
                       </h3>
                     </div>
@@ -402,7 +402,7 @@ const SafariTours = () => {
                       <div>
                         <span className="text-[11px] text-slate-500 block">All-Inclusive Tour Package</span>
                         <div className="text-2xl font-bold text-brand-900">
-                          {formatPriceWithUSD(pkg.priceLkr)}
+                          {formatSafariRate(pkg.priceLkr)}
                         </div>
                         <span className="text-[11px] text-emerald-600 font-medium">Vehicle + Jeep + Permits + Fuel</span>
                       </div>

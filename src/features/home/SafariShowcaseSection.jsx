@@ -16,7 +16,7 @@ import {
 import { Container, Button, Badge } from '../../components/ui';
 import { nationalParksData } from '../../data/safariData';
 import { siteConfig } from '../../data/siteConfig';
-import { formatPriceWithUSD } from '../../utils';
+import { formatSafariRate } from '../../utils';
 
 const safariPerks = [
   {
@@ -194,13 +194,13 @@ const SafariShowcaseSection = ({ className = '' }) => {
                 <div>
                   <div className="flex items-baseline justify-between mb-4">
                     <div>
-                      <span className="text-[11px] text-slate-400 block">Safari Jeep & Entry from</span>
+                      <span className="text-[11px] text-slate-400 block">Safari cost only, park tickets not included</span>
                       <span className="text-xl font-bold text-white">
-                        {formatPriceWithUSD(park.startingPriceLkr)}
+                        {formatSafariRate(park.startingPriceLkr)}
                       </span>
                     </div>
                     <span className="text-xs text-gold-300 font-medium bg-gold-500/10 px-2 py-1 rounded border border-gold-500/20">
-                      Per Person / Jeep
+                      1–{park.maxPeople} people
                     </span>
                   </div>
 

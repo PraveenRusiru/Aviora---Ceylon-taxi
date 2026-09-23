@@ -23,6 +23,13 @@ export const formatPriceWithUSD = (lkrAmount, rate = USD_EXCHANGE_RATE) => {
   return `${lkr} (~$${usd} USD)`;
 };
 
+export const formatSafariRate = (lkrAmount, rate = USD_EXCHANGE_RATE) => {
+  if (!lkrAmount || isNaN(Number(lkrAmount))) return '';
+  const lkr = formatCurrency(lkrAmount);
+  const usd = Math.round(Number(lkrAmount) / rate);
+  return `~$${usd} USD (${lkr})`;
+};
+
 export const formatPriceCue = (priceCue) => {
   if (!priceCue) return '';
   return priceCue;

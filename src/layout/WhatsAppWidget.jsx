@@ -1,18 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { MessageSquare, X, Send } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { siteConfig } from '../data/siteConfig';
+import whatsappLogo from '../assets/whatsapp logo.png';
 
 const WhatsAppWidget = () => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [hasInteracted, setHasInteracted] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setHasInteracted(true);
-    }, 3000);
-    return () => clearTimeout(timer);
-  }, []);
 
   const handleWhatsAppClick = (customMessage = null) => {
     const message = customMessage || siteConfig.whatsapp.defaultMessage;
@@ -109,20 +102,13 @@ const WhatsAppWidget = () => {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
       >
-        <MessageSquare className="h-7 w-7 sm:h-8 sm:w-8 text-white" aria-hidden="true" />
-
-        <AnimatePresence>
-          {hasInteracted && !isExpanded && (
-            <motion.div
-              className="absolute -right-3 -top-3 h-6 w-6 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center"
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0, opacity: 0 }}
-            >
-              1
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <span className="absolute inset-0 m-auto h-9 w-9 overflow-hidden sm:h-11 sm:w-11" aria-hidden="true">
+          <img
+            src={whatsappLogo}
+            alt=""
+            className="absolute left-[5px] top-[2px] h-auto w-[26px] max-w-none sm:left-[7px] sm:top-[2px] sm:w-[32px]"
+          />
+        </span>
 
         <motion.div
           className="absolute -inset-1 rounded-full bg-emerald-500/30"
