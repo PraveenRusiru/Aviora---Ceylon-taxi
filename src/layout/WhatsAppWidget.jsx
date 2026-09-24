@@ -102,13 +102,11 @@ const WhatsAppWidget = () => {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
       >
-        <span className="absolute inset-0 m-auto h-9 w-9 overflow-hidden sm:h-11 sm:w-11" aria-hidden="true">
-          <img
-            src={whatsappLogo}
-            alt=""
-            className="absolute left-[5px] top-[2px] h-auto w-[26px] max-w-none sm:left-[7px] sm:top-[2px] sm:w-[32px]"
-          />
-        </span>
+        <img
+          src={whatsappLogo}
+          alt="WhatsApp Chat"
+          className="h-8 w-8 sm:h-10 sm:w-10 object-contain drop-shadow-md relative z-10"
+        />
 
         <motion.div
           className="absolute -inset-1 rounded-full bg-emerald-500/30"
