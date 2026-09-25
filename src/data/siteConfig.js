@@ -49,10 +49,12 @@ export const siteConfig = {
     { label: "Services", href: "/services" },
     { label: "Things To Do", href: "/things-to-do" },
     { label: "Travel Packages", href: "/travel-packages" },
+    { label: "About Us", href: "/about" },
     { label: "Book Now", href: "/book-now" },
   ],
   footer: {
     quickLinks: [
+      { label: "About Us", href: "/about" },
       { label: "Safari Tours", href: "/safari-tours" },
       { label: "Airport Transfers", href: "/services/airport-transfers" },
       { label: "Intercity Transfers", href: "/services/intercity-transfers" },

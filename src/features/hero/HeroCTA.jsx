@@ -31,16 +31,19 @@ const HeroCTA = ({ onBookingSuccess: _onBookingSuccess }) => {
 
         <motion.h1
           className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-display font-bold text-white leading-tight mb-4"
+          className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-display font-bold text-white leading-tight mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
           Discover Sri Lanka with{' '}
           <span className="text-gold-400">Comfort & Style</span>
+          <span className="text-gold-400 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Comfort & Style</span>
         </motion.h1>
 
         <motion.p
           className="text-base sm:text-lg text-slate-200 max-w-2xl mb-6 leading-relaxed"
+          className="text-base sm:text-lg text-white font-medium max-w-2xl mb-6 leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}

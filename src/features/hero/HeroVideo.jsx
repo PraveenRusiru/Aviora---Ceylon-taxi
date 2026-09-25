@@ -29,6 +29,7 @@ const HeroVideo = ({ poster, src }) => {
         <source src={src} type="video/mp4" />
       </video>
       <div className="absolute inset-0 bg-black/10 z-10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-brand-950/70 via-black/50 to-brand-950/80 z-10" />
     </div>
   );
 };

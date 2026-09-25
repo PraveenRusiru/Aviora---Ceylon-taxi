@@ -9,6 +9,7 @@ const TravelPackages = lazy(() => import('./pages/TravelPackages'));
 const ThingsToDo = lazy(() => import('./pages/ThingsToDo'));
 const BookNow = lazy(() => import('./pages/BookNow'));
 const Contact = lazy(() => import('./pages/Contact'));
+const AboutUs = lazy(() => import('./pages/AboutUs'));
 const ServiceDetail = lazy(() => import('./features/services/ServiceDetailPage'));
 const PackageDetail = lazy(() => import('./features/packages/PackageDetailPage'));
 const ActivityDetail = lazy(() => import('./features/thingsToDo/ActivityDetailPage'));
@@ -70,6 +71,7 @@ function App() {
             <Route path="/travel-packages/:slug" element={<PackageDetail />} />
             <Route path="/things-to-do" element={<ThingsToDo />} />
             <Route path="/things-to-do/:slug" element={<ActivityDetail />} />
+            <Route path="/about" element={<AboutUs />} />
             <Route path="/book-now" element={<BookNow />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
