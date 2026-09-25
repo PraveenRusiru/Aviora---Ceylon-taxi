@@ -27,7 +27,7 @@ export const touristFaqs = [
   },
   {
     q: 'What payment methods and currencies do you accept?',
-    a: 'We accept payments in US Dollars (USD), Euros (EUR), British Pounds (GBP), Australian Dollars (AUD), and Sri Lankan Rupees (LKR). You can pay via secure online card payment (Visa, Mastercard) before your journey, or pay in cash (foreign currency or LKR) directly to your driver upon arrival.',
+    a: 'We accept payments in US Dollars (USD), Euros (EUR), British Pounds (GBP), Australian Dollars (AUD). You can pay via secure online card payment (Visa, Mastercard) before your journey, or pay in cash (foreign currency) directly to your driver upon arrival.',
     category: 'Payment',
   },
   {

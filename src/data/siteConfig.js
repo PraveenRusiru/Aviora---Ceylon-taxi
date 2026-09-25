@@ -79,7 +79,7 @@ export const siteConfig = {
     defaultTitle:
       "Sri Lanka Airport Transfers & Private Driver Hire | Aviora Ceylon",
     defaultDescription:
-      "Book reliable, English-speaking private drivers & fixed-rate airport transfers across Sri Lanka. Colombo Airport (CMB) meet & greet, day tours, and multi-day chauffeurs. Transparent all-inclusive pricing in USD & LKR.",
+      "Book reliable, English-speaking private drivers & fixed-rate airport transfers across Sri Lanka. Colombo Airport (CMB) meet & greet, day tours, and multi-day chauffeurs. Transparent all-inclusive pricing in USD.",
     keywords:
       "sri lanka airport transfer, colombo airport taxi, private driver sri lanka, chauffeur hire sri lanka, cmb airport taxi to kandy, sri lanka tourist taxi, colombo to sigiriya taxi, english speaking driver sri lanka, hire car and driver sri lanka, colombo to ella taxi, colombo to galle taxi",
     ogImage: "/images/og-default.jpg",
@@ -105,7 +105,7 @@ export const siteConfig = {
     },
     openingHours: "Mo-Su 00:00-23:59",
     priceRange: "$$",
-    currenciesAccepted: "USD, EUR, GBP, AUD, CAD, LKR",
+    currenciesAccepted: 'USD, EUR, GBP',
     paymentAccepted:
       "Cash, Credit Card, Debit Card, Online Payment, Bank Transfer",
     languagesSpoken: [

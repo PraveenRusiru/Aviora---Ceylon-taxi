@@ -48,7 +48,7 @@ const Home = () => {
     
     applyMetaTags({
       title: 'Sri Lanka Airport Transfers & Private Driver Hire | Ceylon Taxi',
-      description: 'Book reliable, English-speaking private drivers & fixed-rate airport transfers across Sri Lanka. Colombo Airport (CMB) meet & greet, day tours, and multi-day chauffeurs. Transparent all-inclusive pricing in USD & LKR.',
+      description: 'Book reliable, English-speaking private drivers & fixed-rate airport transfers across Sri Lanka. Colombo Airport (CMB) meet & greet, day tours, and multi-day chauffeurs. Transparent all-inclusive pricing in USD.',
       keywords: 'sri lanka airport transfer, colombo airport taxi, private driver sri lanka, chauffeur hire sri lanka, cmb airport taxi to kandy, sri lanka tourist taxi, colombo to sigiriya taxi, english speaking driver sri lanka, hire car and driver sri lanka',
       url: '/',
     });

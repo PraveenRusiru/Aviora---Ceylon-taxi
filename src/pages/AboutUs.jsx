@@ -35,7 +35,7 @@ const coreValues = [
   {
     icon: ShieldCheck,
     title: 'Transparent All-Inclusive Rates',
-    desc: 'No hidden fees, highway toll surprises, or driver allowance extras. What you are quoted is exactly what you pay in USD or LKR.',
+    desc: 'No hidden fees, highway toll surprises, or driver allowance extras. What you are quoted is exactly what you pay in USD.',
   },
   {
     icon: Users,

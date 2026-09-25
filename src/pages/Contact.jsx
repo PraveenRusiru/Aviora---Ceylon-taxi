@@ -369,7 +369,7 @@ const Contact = () => {
                   },
                   {
                     q: 'What payment methods do you accept?',
-                    a: 'We accept cash (LKR/USD), major credit cards, and mobile payments. For advance bookings, we can send a secure payment link.',
+                    a: 'We accept cash (USD), major credit cards, and mobile payments. For advance bookings, we can send a secure payment link.',
                   },
                   {
                     q: 'Can I modify or cancel my booking?',

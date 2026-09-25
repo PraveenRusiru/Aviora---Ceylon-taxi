@@ -12,7 +12,7 @@ const BookNow = () => {
   useEffect(() => {
     applyMetaTags({
       title: 'Book Sri Lanka Taxi & Airport Transfer Online | Ceylon Taxi',
-      description: 'Book your Sri Lanka private taxi, airport transfer from Colombo CMB, intercity trip, or chauffeur tour. Instant confirmation, fixed prices in USD/LKR, English-speaking drivers.',
+      description: 'Book your Sri Lanka private taxi, airport transfer from Colombo CMB, intercity trip, or chauffeur tour. Instant confirmation, fixed prices in USD, English-speaking drivers.',
       keywords: 'book taxi sri lanka, online cab booking sri lanka, colombo airport transfer booking, hire driver sri lanka online, sri lanka tourist taxi booking',
       url: '/book-now',
     });

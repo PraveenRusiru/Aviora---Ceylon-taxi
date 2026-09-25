@@ -60,14 +60,14 @@ const PackageCard = ({ pkg, priority = false }) => {
               </Badge>
             </div>
 
-            <Card.Title className="text-xl font-bold text-brand-900 mb-2 line-clamp-2 min-h-12 group-hover:text-brand-600 transition-colors">
+            <Card.Title className="text-xl sm:text-2xl font-bold text-brand-900 mb-2 line-clamp-2 min-h-12 group-hover:text-brand-600 transition-colors">
               {pkg.title}
             </Card.Title>
-            <Card.Description className="flex-1 line-clamp-3 text-slate-600 text-sm leading-relaxed">
+            <Card.Description className="flex-1 line-clamp-3 text-slate-600 text-base sm:text-sm leading-relaxed">
               {pkg.overview}
             </Card.Description>
 
-            <div className="mt-4 space-y-2.5 pt-3 border-t border-slate-100 text-xs text-slate-600">
+            <div className="mt-4 space-y-2.5 pt-3 border-t border-slate-100 text-sm sm:text-xs text-slate-700 sm:text-slate-600">
               <div className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="line-clamp-2 leading-tight">{pkg.route.join(' → ')}</span>
@@ -79,12 +79,12 @@ const PackageCard = ({ pkg, priority = false }) => {
             </div>
 
             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-brand-900 font-semibold">
-                <Star className="h-4 w-4 text-gold-500 fill-current shrink-0" aria-hidden="true" />
-                <span className="text-sm">{pkg.priceCue}</span>
+              <div className="flex items-center gap-1.5 text-brand-900 font-bold">
+                <Star className="h-4.5 w-4.5 text-gold-500 fill-current shrink-0" aria-hidden="true" />
+                <span className="text-base sm:text-sm">{pkg.priceCue}</span>
               </div>
-              <span className="text-xs font-bold text-brand-600 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                View Plan <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="text-sm sm:text-xs font-bold text-brand-600 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                View Plan <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </div>
           </Card.Content>

@@ -163,23 +163,23 @@ const ActivityCard = ({ activity, priority = false }) => {
               </Badge>
             </div>
 
-            <Card.Title className="text-xl font-bold text-brand-900 mb-2 line-clamp-2 min-h-12">{activity.title}</Card.Title>
-            <Card.Description className="flex-1 line-clamp-3 text-slate-600">{tagline}</Card.Description>
+            <Card.Title className="text-xl sm:text-2xl font-bold text-brand-900 mb-2 line-clamp-2 min-h-12">{activity.title}</Card.Title>
+            <Card.Description className="flex-1 line-clamp-3 text-slate-700 sm:text-slate-600 text-base sm:text-sm">{tagline}</Card.Description>
 
             <div className="mt-4 space-y-3">
-              <div className="flex items-center gap-2 text-sm text-slate-600">
-                <MapPin className="h-4 w-4 text-slate-400" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-base sm:text-sm text-slate-700 sm:text-slate-600">
+                <MapPin className="h-4.5 w-4.5 text-slate-500 shrink-0" aria-hidden="true" />
                 <span>{activity.location}</span>
               </div>
-              <div className="flex items-center gap-2 text-sm text-slate-600">
-                <Clock className="h-4 w-4 text-slate-400" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-base sm:text-sm text-slate-700 sm:text-slate-600">
+                <Clock className="h-4.5 w-4.5 text-slate-500 shrink-0" aria-hidden="true" />
                 <span>Best: {activity.bestTime}</span>
               </div>
             </div>
 
             <div className="mt-4 flex items-center gap-2">
-              <Shield className="h-4 w-4 text-gold-400" aria-hidden="true" />
-              <span className="text-sm font-medium text-slate-700">{activity.priceCue}</span>
+              <Shield className="h-4.5 w-4.5 text-gold-500 shrink-0" aria-hidden="true" />
+              <span className="text-base sm:text-sm font-bold text-slate-900 sm:text-slate-700">{activity.priceCue}</span>
             </div>
           </Card.Content>
         </Card>

@@ -135,11 +135,11 @@ const ServiceCard = ({ service, priority = false }) => {
           </div>
 
           <Card.Content className="relative z-10 flex-1 flex flex-col p-6">
-            <h3 className="text-xl font-display font-bold text-brand-900 mb-2 group-hover:text-gold-600 transition-colors duration-300">
+            <h3 className="text-xl sm:text-2xl font-display font-bold text-brand-900 mb-2 group-hover:text-gold-600 transition-colors duration-300">
               {service.title}
             </h3>
             
-            <p className="text-slate-600 text-sm leading-relaxed mb-5 flex-1 min-h-[40px]">
+            <p className="text-slate-700 sm:text-slate-600 text-base sm:text-sm leading-relaxed mb-5 flex-1 min-h-[40px]">
               {tagline}
             </p>
 
@@ -148,10 +148,10 @@ const ServiceCard = ({ service, priority = false }) => {
                 {highlights.map((highlight, index) => (
                   <div 
                     key={index} 
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-50 border border-brand-100 rounded-full text-xs text-brand-700 group-hover:border-gold-200 group-hover:bg-gold-50 transition-all"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-50 border border-brand-100 rounded-full text-xs sm:text-xs text-brand-700 group-hover:border-gold-200 group-hover:bg-gold-50 transition-all font-semibold"
                   >
-                    <highlight.icon className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
-                    <span className="font-medium">{highlight.label}</span>
+                    <highlight.icon className="h-4 w-4 text-gold-600" aria-hidden="true" />
+                    <span className="font-semibold">{highlight.label}</span>
                   </div>
                 ))}
               </div>
@@ -159,15 +159,15 @@ const ServiceCard = ({ service, priority = false }) => {
 
             <ul className="space-y-2.5 mb-5" role="list" aria-label="Key features">
               {service.features.slice(0, 3).map((feature, index) => (
-                <li key={index} className="flex items-start gap-3 text-sm text-slate-700 group-hover:text-brand-900 transition-colors">
+                <li key={index} className="flex items-start gap-3 text-base sm:text-sm text-slate-800 sm:text-slate-700 group-hover:text-brand-900 transition-colors">
                   <div className="flex-shrink-0 w-5 h-5 bg-gold-100 rounded-full flex items-center justify-center mt-0.5">
-                    <Check className="h-3 w-3 text-gold-600" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
                   </div>
                   <span className="leading-relaxed">{feature}</span>
                 </li>
               ))}
               {service.features.length > 3 && (
-                <li className="flex items-center gap-2 text-sm text-gold-600 font-medium pt-2 border-t border-brand-100">
+                <li className="flex items-center gap-2 text-base sm:text-sm text-gold-600 font-bold pt-2 border-t border-brand-100">
                   <span>+{service.features.length - 3} more features included</span>
                 </li>
               )}

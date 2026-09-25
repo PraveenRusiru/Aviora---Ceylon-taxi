@@ -75,7 +75,7 @@ export const buildTourSchema = (tourData) => {
     offers: {
       '@type': 'Offer',
       price: tourData.priceCue?.match(/[\d,]+/)?.[0]?.replace(',', '') || '0',
-      priceCurrency: 'LKR',
+      priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
     },
     itinerary: {
@@ -112,7 +112,7 @@ export const buildAttractionSchema = (activity) => {
       offers: {
         '@type': 'Offer',
         price: activity.priceCue?.match(/[\d,]+/)?.[0]?.replace(',', '') || '0',
-        priceCurrency: 'LKR',
+        priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
       },
     }),
@@ -150,7 +150,7 @@ export const buildProductSchema = (serviceData) => {
     offers: {
       '@type': 'Offer',
       price: serviceData.basePrice || '0',
-      priceCurrency: 'LKR',
+      priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
     },
   };
@@ -218,7 +218,7 @@ export const buildAirportTransferSchema = (routes = []) => {
           description: `Private door-to-door transfer from Bandaranaike Airport to ${r.destination}. Approx ${r.duration}, ${r.distance}. Tolls and fuel included.`,
         },
         price: String(r.priceLkr || 0),
-        priceCurrency: 'LKR',
+        priceCurrency: 'USD',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
         position: i + 1,

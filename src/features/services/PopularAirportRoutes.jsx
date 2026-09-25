@@ -316,7 +316,7 @@ const PopularAirportRoutes = ({ className = '' }) => {
               </div>
               <div>
                 <h4 className="text-sm font-bold text-brand-900">100% Fixed Transparent Fares</h4>
-                <p className="text-xs text-slate-500 mt-1">Expressway tolls, airport parking & taxes included. Pay in USD, EUR or LKR.</p>
+                <p className="text-xs text-slate-500 mt-1">Expressway tolls, airport parking & taxes included. All prices in USD.</p>
               </div>
             </div>
 

@@ -13,7 +13,7 @@ const trustStats = [
 const features = [
   { icon: Plane, title: 'CMB Airport Meet & Greet', desc: 'Your private driver awaits inside the arrival terminal holding a personalized name sign, ready to assist with luggage.' },
   { icon: Users, title: 'Vetted Chauffeur Guides', desc: 'Police background-checked, SLTDA registered drivers trained for winding mountain roads and cultural tour guidance.' },
-  { icon: Shield, title: 'All-Inclusive Fixed Fares', desc: 'Expressway toll tickets, taxes, fuel and parking are all included upfront. Pay easily in USD, EUR, GBP, or LKR.' },
+  { icon: Shield, title: 'All-Inclusive Fixed Fares', desc: 'Expressway toll tickets, taxes, fuel and parking are all included upfront. Pay easily in USD, EUR, GBP.' },
   { icon: Car, title: 'Modern Air-Conditioned Fleet', desc: 'Clean sedans, KDH minivans with surfboard & luggage space, and SUVs. Sanitized child car seats available on request.' },
 ];
 
