@@ -11,6 +11,7 @@ import TouristFAQSection, { touristFaqs } from '../features/home/TouristFAQSecti
 import SafariShowcaseSection from '../features/home/SafariShowcaseSection';
 import { PackagesGrid } from '../features/packages';
 import { ThingsToDoGrid } from '../features/thingsToDo';
+import CustomerFeedbackSection from '../features/home/CustomerFeedbackSection';
 import { testimonialsData } from '../data/testimonialsData';
 import { siteConfig } from '../data/siteConfig';
 import { applyMetaTags, buildLocalBusinessSchema, buildFAQSchema, buildAirportTransferSchema, injectJsonLd } from '../utils/seo';
@@ -94,87 +95,7 @@ const Home = () => {
 
         <TouristFAQSection />
 
-        <section className="py-16 lg:py-20 bg-brand-900" aria-labelledby="testimonials-heading">
-          <Container>
-            <motion.div
-              className="text-center max-w-3xl mx-auto mb-12 lg:mb-16"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-            >
-              <h2 id="testimonials-heading" className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-white mb-4">
-                Trusted by Travelers Worldwide
-              </h2>
-              <p className="text-lg text-slate-300">See what our guests have to say about their Sri Lanka journeys with Ceylon Taxi</p>
-            </motion.div>
-
-            <motion.div
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-              initial="hidden"
-              animate="show"
-              variants={{
-                hidden: { opacity: 0 },
-                show: {
-                  opacity: 1,
-                  transition: { staggerChildren: 0.1 },
-                },
-              }}
-            >
-              {testimonialsData.slice(0, 6).map((testimonial, index) => (
-                <motion.article
-                  key={index}
-                  className="bg-brand-800/50 backdrop-blur-sm rounded-2xl p-6 border border-brand-700 hover:border-brand-600 transition-colors"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5 }}
-                >
-                  <div className="flex items-center gap-1 mb-4" aria-label={`Rating: ${testimonial.rating} out of 5 stars`}>
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className={`h-5 w-5 ${i < testimonial.rating ? 'text-gold-400 fill-current' : 'text-brand-600'}`}
-                        aria-hidden="true"
-                      />
-                    ))}
-                  </div>
-                  <blockquote className="text-slate-200 leading-relaxed mb-5">
-                    &ldquo;{testimonial.review}&rdquo;
-                  </blockquote>
-                  <footer className="flex items-center gap-3">
-                    <div className="h-10 w-10 bg-gold-500 rounded-full flex items-center justify-center text-brand-950 font-semibold">
-                      {testimonial.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
-                    </div>
-                    <div>
-                      <p className="font-medium text-white">{testimonial.name}</p>
-                      <p className="text-sm text-slate-400 flex items-center gap-1">
-                        <span className="text-base">{testimonial.countryFlag}</span>
-                        {testimonial.tripType && <span>· {testimonial.tripType}</span>}
-                      </p>
-                    </div>
-                  </footer>
-                </motion.article>
-              ))}
-            </motion.div>
-
-            <motion.div
-              className="text-center mt-10"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              <a
-                href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(siteConfig.whatsapp.defaultMessage)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-500 text-white font-medium rounded-lg hover:bg-emerald-600 transition-colors"
-              >
-                <MessageSquare className="h-5 w-5" aria-hidden="true" />
-                Share Your Experience on WhatsApp
-              </a>
-            </motion.div>
-          </Container>
-        </section>
+        <CustomerFeedbackSection />
 
         <section className="py-16 lg:py-20 bg-slate-50" aria-labelledby="contact-heading">
           <Container>
