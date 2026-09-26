@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import HeroVideo from './HeroVideo';
 import HeroCTA from './HeroCTA';
-import heroVideo from '../../assets/generate_a_k_ultra_realistic (1) (1).mp4';
+import heroVideo from '../../assets/editted (1) (1).mp4';
 
 const HeroSection = ({ onBookingSuccess }) => {
   return (
