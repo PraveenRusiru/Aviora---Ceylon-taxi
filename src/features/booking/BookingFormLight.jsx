@@ -199,17 +199,17 @@ const BookingFormLight = ({ onSuccess }) => {
       className="bg-white rounded-2xl shadow-2xl overflow-hidden mx-auto max-w-5xl"
     >
       {/* Header Section */}
-      <div className="bg-linear-to-r from-brand-600 to-brand-700 px-6 md:px-8 lg:px-10 py-8 md:py-10">
+      <div className="bg-gradient-to-r from-brand-900 via-brand-850 to-brand-900 border-b-2 border-gold-400/50 px-6 md:px-8 lg:px-10 py-8 md:py-10">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/20 text-white rounded-full text-xs font-semibold mb-4 backdrop-blur-sm">
-            <Car className="h-4 w-4" aria-hidden="true" />
-            <span>Easy Booking</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-gold-500/20 text-gold-300 border border-gold-400/30 rounded-full text-xs font-bold uppercase tracking-wider mb-4 backdrop-blur-sm">
+            <Car className="h-4 w-4 text-gold-400" aria-hidden="true" />
+            <span>Fast & Transparent Booking</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-display font-bold text-white mb-2 leading-tight">
-            Book Your Ride in Seconds
+            Book Your Ride in <span className="text-gold-400">Seconds</span>
           </h2>
-          <p className="text-base text-white/90">
-            Enter your travel details below and we'll find the perfect ride for you
+          <p className="text-base text-slate-200">
+            Enter your travel details below for instant confirmation & guaranteed best fixed rates
           </p>
         </div>
       </div>
@@ -218,8 +218,8 @@ const BookingFormLight = ({ onSuccess }) => {
       <form ref={formRef} onSubmit={handleSubmit} className="p-6 md:p-8 lg:p-10" noValidate>
         {/* Step 1: Location & Date */}
         <div className="mb-8">
-          <h3 className="text-lg font-semibold text-brand-900 mb-6 flex items-center gap-2">
-            <div className="flex items-center justify-center h-8 w-8 rounded-full bg-brand-100 text-brand-700 font-bold text-sm">1</div>
+          <h3 className="text-lg font-bold text-brand-900 mb-6 flex items-center gap-2">
+            <div className="flex items-center justify-center h-8 w-8 rounded-full bg-gold-100 text-gold-800 border border-gold-300 font-extrabold text-sm">1</div>
             Trip Details
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
@@ -331,8 +331,8 @@ const BookingFormLight = ({ onSuccess }) => {
 
         {/* Step 2: Passengers, Luggage & Vehicle */}
         <div className="mb-8 pb-8 border-b border-slate-200">
-          <h3 className="text-lg font-semibold text-brand-900 mb-6 flex items-center gap-2">
-            <div className="flex items-center justify-center h-8 w-8 rounded-full bg-brand-100 text-brand-700 font-bold text-sm">2</div>
+          <h3 className="text-lg font-bold text-brand-900 mb-6 flex items-center gap-2">
+            <div className="flex items-center justify-center h-8 w-8 rounded-full bg-gold-100 text-gold-800 border border-gold-300 font-extrabold text-sm">2</div>
             Passengers, Luggage & Contact
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
@@ -480,13 +480,13 @@ const BookingFormLight = ({ onSuccess }) => {
 
         {/* Step 3: Confirm */}
         <div className="mb-8">
-          <h3 className="text-lg font-semibold text-brand-900 mb-4 flex items-center gap-2">
-            <div className="flex items-center justify-center h-8 w-8 rounded-full bg-brand-100 text-brand-700 font-bold text-sm">3</div>
+          <h3 className="text-lg font-bold text-brand-900 mb-4 flex items-center gap-2">
+            <div className="flex items-center justify-center h-8 w-8 rounded-full bg-gold-100 text-gold-800 border border-gold-300 font-extrabold text-sm">3</div>
             Review Your Booking
           </h3>
-          <div className="bg-brand-50 rounded-xl p-4 border-2 border-brand-100 mb-6">
-            <p className="text-sm text-slate-600">
-              <span className="font-semibold text-brand-900">
+          <div className="bg-gold-50/60 rounded-xl p-4 border-2 border-gold-200 mb-6">
+            <p className="text-sm text-slate-700">
+              <span className="font-bold text-brand-900">
                 {formData.pickupLocation || 'Pickup'} → {formData.dropoffLocation || 'Drop-off'}
               </span>
               {formData.pickupDate && (
@@ -495,7 +495,7 @@ const BookingFormLight = ({ onSuccess }) => {
                 </span>
               )}
               {(formData.notes || formData.specialRequests) && (
-                <span className="block text-xs text-slate-700 mt-2 p-2 bg-white/80 rounded-lg border border-brand-100">
+                <span className="block text-xs text-slate-700 mt-2 p-2 bg-white/80 rounded-lg border border-gold-200">
                   <strong>Notes:</strong> {formData.notes || formData.specialRequests}
                 </span>
               )}
