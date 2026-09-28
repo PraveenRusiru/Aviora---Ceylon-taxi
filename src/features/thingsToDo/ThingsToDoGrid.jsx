@@ -201,7 +201,7 @@ const ThingsToDoGrid = ({
               <ActivityCard
                 key={activity.slug}
                 activity={activity}
-                priority={index < 2}
+                priority={index === 0}
               />
             ))}
           </Carousel>
@@ -223,7 +223,7 @@ const ThingsToDoGrid = ({
               <ActivityCard
                 key={activity.slug}
                 activity={activity}
-                priority={index < 2}
+                priority={index === 0}
               />
             ))}
           </motion.div>

@@ -140,20 +140,23 @@ const ActivityCard = ({ activity, priority = false }) => {
               <div className="absolute inset-0 bg-linear-to-t from-brand-900/80 via-transparent to-transparent" />
             <img
               src={activity.image}
-              alt={activity.title}
+              alt=""
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              loading={priority ? "eager" : "lazy"}
-              decoding="async"
-              fetchpriority={priority ? "high" : "auto"}
+              loading="lazy"
+              aria-hidden="true"
             />
-            <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
-              <Badge variant="primary" size="sm" className="bg-brand-600 text-white">
+            <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2 z-10">
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-gold-500 text-brand-950 shadow-md border border-gold-300">
                 {activity.duration}
-              </Badge>
-              <Badge variant="outline" size="sm" className={difficultyColors[activity.difficulty] || 'bg-brand-100 text-brand-700'}>
+              </span>
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-gold-400 text-brand-950 shadow-md border border-gold-200">
                 {activity.difficulty}
-              </Badge>
-              {priority && <Badge variant="warning" size="sm" className="bg-brand-600 text-white">Popular</Badge>}
+              </span>
+              {priority && (
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-gold-300 text-brand-950 shadow-md border border-gold-100">
+                  Popular
+                </span>
+              )}
             </div>
           </div>
 

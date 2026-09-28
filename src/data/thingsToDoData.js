@@ -1,13 +1,5 @@
-import sigiriyaImage from '../assets/sigiriya-rock-fortress.jpg';
 import yalaImage from '../assets/yala national park.jpeg';
-import mirissaImage from '../assets/mirissa-whale-watching.jpg';
-import ellaImage from '../assets/ella-hike-nine-arches.jpeg';
-import galleImage from '../assets/galle-fort-walking-tour.jpg';
-import nuwaraEliyaImage from '../assets/nuwara-eliya-tea-factory-tour.jpeg';
-import hortonPlainsImage from '../assets/horton-plains-worlds-end.jpeg';
 import udawalaweImage from '../assets/udawalawa national park.jpeg';
-import kandyTempleImage from '../assets/kandy-temple-tooth-cultural-show.jpeg';
-import dambullaImage from '../assets/dambulla-cave-temple.jpeg';
 
 export const thingsToDoData = [
   {
@@ -19,7 +11,7 @@ export const thingsToDoData = [
     location: "Sigiriya, Central Province",
     place: "Sigiriya",
     months: ["January", "February", "March", "April"],
-    image: sigiriyaImage,
+    image: "../assests/sigiriya-rock-fortress.jpg",
     priceCue: "From $39 USD per person (incl. entrance)",
     overview: `Ascend the legendary "Lion Rock" — a 5th-century citadel perched atop a 200-meter monolith rising dramatically from the central plains. Sigiriya (a UNESCO World Heritage Site) is Sri Lanka's most iconic landmark, combining ancient urban planning, sophisticated hydraulic engineering, and breathtaking art.
 
@@ -102,7 +94,7 @@ Your private 4WD jeep safari (with experienced tracker) explores Blocks 1 and 5,
     location: "Mirissa, Southern Province",
     place: "Mirissa",
     months: ["November", "December", "January", "February", "March", "April"],
-    image: mirissaImage,
+    image: "/images/activities/mirissa-whale.jpg",
     priceCue: "From $48 USD per person (shared boat)",
     overview: `Set sail from the picturesque fishing harbor of Mirissa for one of the world's most reliable blue whale encounters. Between November and April, the continental shelf drops sharply just offshore, creating nutrient-rich upwellings that attract the planet's largest animals — blue whales, along with sperm whales, Bryde's whales, and pods of spinner dolphins.
 
@@ -149,7 +141,7 @@ Your certified whale-watching vessel (following responsible tourism guidelines) 
       "August",
       "September",
     ],
-    image: ellaImage,
+    image: "ella-hike-nine-arches.jpg",
     priceCue: "From $16 USD per person (guided)",
     overview: `Experience the quintessential hill country hike in Ella — a gentle yet rewarding trek combining panoramic vistas, iconic railway architecture, and lush tea plantation scenery. This popular route is accessible to most fitness levels and offers some of Sri Lanka's most photographed views.
 
@@ -204,7 +196,7 @@ Start with Little Adam's Peak (1,141m), a gradual 45-minute ascent through tea b
       "November",
       "December",
     ],
-    image: galleImage,
+    image: "/images/activities/galle-fort.jpg",
     priceCue: "From $15 USD per person (guided)",
     overview: `Step back in time within the ramparts of Galle Fort — a living UNESCO World Heritage Site where 17th-century Dutch colonial architecture meets vibrant Sri Lankan life. This 36-hectare peninsula fortress, built by the Portuguese (1588) and extensively fortified by the Dutch (1649), remains a functioning town with boutiques, cafes, museums, and residences within its coral-and-granite walls.
 
@@ -259,7 +251,7 @@ Your guided walk covers the main ramparts with ocean views, the Dutch Reformed C
       "November",
       "December",
     ],
-    image: nuwaraEliyaImage,
+    image: "/images/activities/nuwara-eliya-tea.jpg",
     priceCue: "From $11 USD per person (incl. tasting)",
     overview: `Discover the story of Ceylon Tea — world-renowned for its quality and character — at a working tea estate in the heart of "Little England." Nuwara Eliya's cool climate (1,868m), misty mornings, and acidic soil create the perfect terroir for high-grown teas with bright, brisk flavors and floral aromas.
 
@@ -301,7 +293,7 @@ Your guided tour walks the entire production process: from hand-plucking "two le
     location: "Horton Plains, Central Province",
     place: "Nuwara Eliya",
     months: ["January", "February", "March", "July", "August", "September"],
-    image: hortonPlainsImage,
+    image: "/images/activities/horton-plains.jpg",
     priceCue: "From $26 USD per person (incl. entrance)",
     overview: `Trek across Sri Lanka's highest plateau (2,100–2,300m) — a windswept montane grassland and cloud forest ecosystem unlike anywhere else on the island. Horton Plains National Park, a UNESCO World Heritage Site, is home to endemic species like the Sri Lanka whistling thrush, dusky-blue flycatcher, and the elusive Horton Plains slender loris.
 
@@ -398,7 +390,7 @@ Unlike Yala's hit-or-miss leopard focus, Udawalawe delivers consistent elephant 
     location: "Kandy, Central Province",
     place: "Kandy",
     months: ["July", "August"],
-    image: kandyTempleImage,
+    image: "/images/activities/kandy-temple.jpg",
     priceCue: "From $19 USD per person (incl. show)",
     overview: `Visit Sri Lanka's most sacred Buddhist site — the Temple of the Sacred Tooth Relic (Sri Dalada Maligawa) — where the left canine tooth of the Buddha has been venerated for over 1,700 years. Housed in a golden casket within a two-story shrine, the relic is the palladium of Sinhalese monarchy and Buddhism; its possession historically legitimized rulers.
 
@@ -454,7 +446,7 @@ Your visit coincides with the daily *thevava* (ritual offering) — drummers, co
       "November",
       "December",
     ],
-    image: dambullaImage,
+    image: "/images/activities/dambulla.jpg",
     priceCue: "From $13 USD per person (incl. entrance)",
     overview: `Explore the largest and best-preserved cave temple complex in Sri Lanka — a UNESCO World Heritage Site where five sanctuaries carved into a 160m granite outcrop house 153 Buddha statues, 3 statues of Sri Lankan kings, and 4 of gods and goddesses, all beneath 2,100 m² of intricate ceiling and wall paintings dating from the 1st century BCE to the 18th century.
 
