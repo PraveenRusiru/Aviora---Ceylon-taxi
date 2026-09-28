@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, Clock, Users, MapPin, Mail, MessageSquare, Car, Loader2, CheckCircle, AlertCircle, X, Luggage } from 'lucide-react';
 import { Button, Input, Select } from '../../components/ui';
 import VehicleSelector from './VehicleSelector';
-import { useGoogleFormSubmit } from '../../hooks';
+import { useGoogleFormSubmit, getWhatsAppUrl } from '../../hooks';
 import { validateBookingForm, getDefaultFormData, countryCodeOptions, normalizePhoneNumber, luggageOptions } from './validation';
 import { siteConfig, vehicleTypes } from '../../data/siteConfig';
 
@@ -435,16 +435,26 @@ const BookingForm = ({ isOpen, onClose, onSuccess, inline = false }) => {
       notes: notesContent,
       specialRequests: notesContent,
     };
-    const result = await submitBooking(submitData);
-    
-    if (result.success) {
-      setSubmitStatus('success');
-      setWhatsappUrl(result.whatsappUrl);
-      onSuccess?.(formData);
-      setFormData(getDefaultFormData());
-      setTouched({});
-      setErrors({});
-    } else {
+
+    // 1. Open WhatsApp immediately on submit button click (prevents popup blocker & delivers instant message)
+    const waUrl = getWhatsAppUrl(submitData);
+    setWhatsappUrl(waUrl);
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+    // 2. Concurrently save to Google Sheets in background
+    try {
+      const result = await submitBooking(submitData);
+      if (result.success) {
+        setSubmitStatus('success');
+        onSuccess?.(formData);
+        setFormData(getDefaultFormData());
+        setTouched({});
+        setErrors({});
+      } else {
+        setSubmitStatus('error');
+      }
+    } catch (err) {
+      console.error('Sheet save error:', err);
       setSubmitStatus('error');
     }
   };

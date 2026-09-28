@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, Users, MapPin, MessageSquare, Car, ArrowRight, Phone, Luggage, FileText, Loader2 } from 'lucide-react';
 import { Input, Select } from '../../components/ui';
-import { useGoogleFormSubmit } from '../../hooks';
+import { useGoogleFormSubmit, getWhatsAppUrl } from '../../hooks';
 import { validateBookingForm, getDefaultFormData, normalizePhoneNumber, countryCodeOptions, luggageOptions } from './validation';
 import { vehicleTypes } from '../../data/siteConfig';
 import { useToast } from '../../components/ui';
@@ -160,23 +160,28 @@ const BookingFormLight = ({ onSuccess }) => {
       specialRequests: notesContent,
     };
 
-    setIsSubmitting(true);
-    const result = await submitBooking(submitData);
+    // 1. Open WhatsApp immediately on button click (prevents popup blocker & delivers instant message)
+    const waUrl = getWhatsAppUrl(submitData);
+    setWhatsappUrl(waUrl);
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
 
-    if (result.success) {
-      toast.success('Booking saved to Google Sheets! Redirecting to WhatsApp...');
-      onSuccess?.(formData);
-      setWhatsappUrl(result.whatsappUrl);
-      setFormData(getDefaultFormData());
-      setTouched({});
-      setErrors({});
-      setTimeout(() => {
-        if (result.whatsappUrl) window.open(result.whatsappUrl, '_blank', 'noopener,noreferrer');
-      }, 1500);
-    } else {
-      toast.error('Failed to save booking. Please try again or use WhatsApp.');
+    toast.success('Opening WhatsApp & saving your booking to Google Sheets...');
+
+    // 2. Concurrently save to Google Sheets in background
+    setIsSubmitting(true);
+    try {
+      const result = await submitBooking(submitData);
+      if (result.success) {
+        onSuccess?.(formData);
+        setFormData(getDefaultFormData());
+        setTouched({});
+        setErrors({});
+      }
+    } catch (err) {
+      console.error('Failed to save to Google Sheets:', err);
+    } finally {
+      setIsSubmitting(false);
     }
-    setIsSubmitting(false);
   };
 
   const handleWhatsAppFallback = () => {

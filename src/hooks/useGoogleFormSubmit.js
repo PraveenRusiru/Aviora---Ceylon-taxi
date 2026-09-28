@@ -3,7 +3,7 @@ import { siteConfig } from '../data/siteConfig';
 
 const DEFAULT_GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyq1IZA3ZhmyjTzhs2y8XERIAlAH-f6xucDjXz8LYBnLdPc1_RFrGf6YxTwzkEQLAzFPA/exec';
 
-const buildWhatsAppMessage = (formData) => {
+export const buildWhatsAppMessage = (formData) => {
   const lines = [
     '🚗 *New Booking Request - Ceylon Taxi*',
     '',
@@ -39,6 +39,10 @@ const buildWhatsAppMessage = (formData) => {
   lines.push('', 'Please confirm availability and pricing. Thank you!');
 
   return encodeURIComponent(lines.join('\n'));
+};
+
+export const getWhatsAppUrl = (formData) => {
+  return `https://wa.me/${siteConfig.contact.whatsapp}?text=${buildWhatsAppMessage(formData)}`;
 };
 
 export const useGoogleFormSubmit = () => {
