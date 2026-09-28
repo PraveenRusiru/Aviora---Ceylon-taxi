@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, Users, MapPin, MessageSquare, Car, Phone, Luggage, FileText } from 'lucide-react';
 import { Button, Input, Select } from '../../components/ui';
-import { useGoogleFormSubmit, getWhatsAppUrl } from '../../hooks';
+import { useGoogleFormSubmit } from '../../hooks';
 import { validateBookingForm, getDefaultFormData, normalizePhoneNumber, countryCodeOptions, luggageOptions } from './validation';
 import { vehicleTypes } from '../../data/siteConfig';
 import { useToast } from '../../components/ui';
@@ -160,28 +160,25 @@ const HorizontalBookingForm = ({ onSuccess }) => {
       specialRequests: notesContent,
     };
 
-    // 1. Open WhatsApp immediately on button click (prevents popup blocker & delivers instant message)
-    const waUrl = getWhatsAppUrl(submitData);
-    setWhatsappUrl(waUrl);
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    console.log('Submitting form data:', submitData);
 
-    toast.success('Opening WhatsApp & saving your booking to Google Sheets...');
-
-    // 2. Concurrently save to Google Sheets in background
     setIsSubmitting(true);
-    try {
-      const result = await submitBooking(submitData);
-      if (result.success) {
-        onSuccess?.(formData);
-        setFormData(getDefaultFormData());
-        setTouched({});
-        setErrors({});
-      }
-    } catch (err) {
-      console.error('Failed to save to Google Sheets:', err);
-    } finally {
-      setIsSubmitting(false);
+    const result = await submitBooking(submitData);
+
+    if (result.success) {
+      toast.success('Booking saved to Google Sheets! Redirecting to WhatsApp...');
+      onSuccess?.(formData);
+      setWhatsappUrl(result.whatsappUrl);
+      setFormData(getDefaultFormData());
+      setTouched({});
+      setErrors({});
+      setTimeout(() => {
+        if (result.whatsappUrl) window.open(result.whatsappUrl, '_blank', 'noopener,noreferrer');
+      }, 1500);
+    } else {
+      toast.error('Failed to save booking. Please try again or use WhatsApp.');
     }
+    setIsSubmitting(false);
   };
 
   const handleWhatsAppFallback = () => {

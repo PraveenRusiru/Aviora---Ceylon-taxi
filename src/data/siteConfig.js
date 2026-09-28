@@ -17,10 +17,10 @@ export const siteConfig = {
     },
   },
   social: {
-    facebook: "https://facebook.com/ceylontaxi",
-    instagram: "https://instagram.com/ceylontaxi",
-    twitter: "https://twitter.com/ceylontaxi",
-    youtube: "https://youtube.com/@ceylontaxi",
+    facebook: "",
+    instagram: "",
+    twitter: "",
+    youtube: "",
   },
   googleForm: {
     endpoint:
