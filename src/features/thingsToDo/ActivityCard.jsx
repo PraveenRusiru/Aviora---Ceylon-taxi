@@ -140,10 +140,11 @@ const ActivityCard = ({ activity, priority = false }) => {
               <div className="absolute inset-0 bg-linear-to-t from-brand-900/80 via-transparent to-transparent" />
             <img
               src={activity.image}
-              alt=""
+              alt={activity.title}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              loading="lazy"
-              aria-hidden="true"
+              loading={priority ? "eager" : "lazy"}
+              decoding="async"
+              fetchpriority={priority ? "high" : "auto"}
             />
             <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
               <Badge variant="primary" size="sm" className="bg-brand-600 text-white">

@@ -1,5 +1,13 @@
+import sigiriyaImage from '../assets/sigiriya-rock-fortress.jpg';
 import yalaImage from '../assets/yala national park.jpeg';
+import mirissaImage from '../assets/mirissa-whale-watching.jpg';
+import ellaImage from '../assets/ella-hike-nine-arches.jpeg';
+import galleImage from '../assets/galle-fort-walking-tour.jpg';
+import nuwaraEliyaImage from '../assets/nuwara-eliya-tea-factory-tour.jpeg';
+import hortonPlainsImage from '../assets/horton-plains-worlds-end.jpeg';
 import udawalaweImage from '../assets/udawalawa national park.jpeg';
+import kandyTempleImage from '../assets/kandy-temple-tooth-cultural-show.jpeg';
+import dambullaImage from '../assets/dambulla-cave-temple.jpeg';
 
 export const thingsToDoData = [
   {
@@ -11,8 +19,8 @@ export const thingsToDoData = [
     location: "Sigiriya, Central Province",
     place: "Sigiriya",
     months: ["January", "February", "March", "April"],
-    image: "https://www.edengardensigiriya.com/more-about-sigiriya/",
-    priceCue: 'From $39 USD per person (incl. entrance)',
+    image: sigiriyaImage,
+    priceCue: "From $39 USD per person (incl. entrance)",
     overview: `Ascend the legendary "Lion Rock" — a 5th-century citadel perched atop a 200-meter monolith rising dramatically from the central plains. Sigiriya (a UNESCO World Heritage Site) is Sri Lanka's most iconic landmark, combining ancient urban planning, sophisticated hydraulic engineering, and breathtaking art.
 
 Your climb begins at the water gardens, where symmetrical pools and fountains still function after 1,500 years. Pass through the Mirror Wall, once polished so perfectly the king could see his reflection, now bearing ancient graffiti — verses scribbled by visitors from the 7th century onward. Admire the famous Sigiriya Frescoes: delicate paintings of celestial maidens (apsaras) in a sheltered rock pocket. The final ascent via the massive lion paws leads to the summit palace ruins, where 360° views stretch across jungle canopy to distant mountains.`,
@@ -53,7 +61,7 @@ Your climb begins at the water gardens, where symmetrical pools and fountains st
     place: "Yala",
     months: ["February", "March", "April", "May", "June", "July"],
     image: yalaImage,
-    priceCue: 'From $113 USD per jeep (max 6 pax)',
+    priceCue: "From $113 USD per jeep (max 6 pax)",
     overview: `Venture into Sri Lanka's most famous national park, renowned for having one of the world's highest densities of leopards. Yala spans 979 km² of diverse ecosystems — from scrub jungle and rocky outcrops to lagoons and coastline — hosting 44 mammal species and 215 bird species.
 
 Your private 4WD jeep safari (with experienced tracker) explores Blocks 1 and 5, the prime wildlife zones. Morning and late afternoon drives offer the best sightings: Sri Lankan leopards lounging on rocks or draped over branches, herds of wild elephants bathing in waterholes, sloth bears foraging for termites, mugger crocodiles basking on banks, and vibrant birdlife including painted storks, peacocks, and the endemic Sri Lanka junglefowl. The park's coastal stretch also offers chances to spot sea turtles and, occasionally, whales offshore.`,
@@ -94,8 +102,8 @@ Your private 4WD jeep safari (with experienced tracker) explores Blocks 1 and 5,
     location: "Mirissa, Southern Province",
     place: "Mirissa",
     months: ["November", "December", "January", "February", "March", "April"],
-    image: "/images/activities/mirissa-whale.jpg",
-    priceCue: 'From $48 USD per person (shared boat)',
+    image: mirissaImage,
+    priceCue: "From $48 USD per person (shared boat)",
     overview: `Set sail from the picturesque fishing harbor of Mirissa for one of the world's most reliable blue whale encounters. Between November and April, the continental shelf drops sharply just offshore, creating nutrient-rich upwellings that attract the planet's largest animals — blue whales, along with sperm whales, Bryde's whales, and pods of spinner dolphins.
 
 Your certified whale-watching vessel (following responsible tourism guidelines) departs at 6:00 AM for the 30–60 minute journey to the feeding grounds. Naturalist guides provide commentary on whale behavior, identification, and conservation. Sightings of blue whales — up to 30 meters long — surfacing, blowing, and fluking before deep dives are near-daily during peak season. Spinner dolphins often accompany the boat, leaping in playful pods.`,
@@ -141,8 +149,8 @@ Your certified whale-watching vessel (following responsible tourism guidelines) 
       "August",
       "September",
     ],
-    image: "/images/activities/ella-hike.jpg",
-    priceCue: 'From $16 USD per person (guided)',
+    image: ellaImage,
+    priceCue: "From $16 USD per person (guided)",
     overview: `Experience the quintessential hill country hike in Ella — a gentle yet rewarding trek combining panoramic vistas, iconic railway architecture, and lush tea plantation scenery. This popular route is accessible to most fitness levels and offers some of Sri Lanka's most photographed views.
 
 Start with Little Adam's Peak (1,141m), a gradual 45-minute ascent through tea bushes to a summit with sweeping views over Ella Gap — a dramatic valley opening to the southern plains. Continue along the tea estate tracks to the Nine Arches Bridge, a colonial-era viaduct of nine stone arches spanning a deep gorge. Time your visit for the scheduled train passage — a magical moment as the blue commuter train crosses the bridge amid mist-cloaked hills. The trail loops back via tea factory viewpoints and local village paths.`,
@@ -196,8 +204,8 @@ Start with Little Adam's Peak (1,141m), a gradual 45-minute ascent through tea b
       "November",
       "December",
     ],
-    image: "/images/activities/galle-fort.jpg",
-    priceCue: 'From $15 USD per person (guided)',
+    image: galleImage,
+    priceCue: "From $15 USD per person (guided)",
     overview: `Step back in time within the ramparts of Galle Fort — a living UNESCO World Heritage Site where 17th-century Dutch colonial architecture meets vibrant Sri Lankan life. This 36-hectare peninsula fortress, built by the Portuguese (1588) and extensively fortified by the Dutch (1649), remains a functioning town with boutiques, cafes, museums, and residences within its coral-and-granite walls.
 
 Your guided walk covers the main ramparts with ocean views, the Dutch Reformed Church (1755) with its hexagonal floor plan, the Old Dutch Hospital (now a dining precinct), the historic Clock Tower, the Maritime Archaeology Museum, and the iconic lighthouse. Wander pedestrian streets — Church Street, Pedlar Street, Hospital Street — lined with colonial shophouses housing artisan workshops, gem dealers, bookshops, and acclaimed restaurants. Learn the fort's layered history: Portuguese origins, Dutch golden age, British modifications, and modern revival.`,
@@ -251,8 +259,8 @@ Your guided walk covers the main ramparts with ocean views, the Dutch Reformed C
       "November",
       "December",
     ],
-    image: "/images/activities/nuwara-eliya-tea.jpg",
-    priceCue: 'From $11 USD per person (incl. tasting)',
+    image: nuwaraEliyaImage,
+    priceCue: "From $11 USD per person (incl. tasting)",
     overview: `Discover the story of Ceylon Tea — world-renowned for its quality and character — at a working tea estate in the heart of "Little England." Nuwara Eliya's cool climate (1,868m), misty mornings, and acidic soil create the perfect terroir for high-grown teas with bright, brisk flavors and floral aromas.
 
 Your guided tour walks the entire production process: from hand-plucking "two leaves and a bud" on the manicured slopes, through withering, rolling, fermentation, drying, and sorting. Watch skilled tea tasters evaluate quality by sight, aroma, and taste. The experience concludes with a guided tasting of multiple grades — from delicate silver tips to robust broken orange pekoe — paired with insights on brewing the perfect cup. Many estates also feature colonial-era bungalows and gardens worth exploring.`,
@@ -293,8 +301,8 @@ Your guided tour walks the entire production process: from hand-plucking "two le
     location: "Horton Plains, Central Province",
     place: "Nuwara Eliya",
     months: ["January", "February", "March", "July", "August", "September"],
-    image: "/images/activities/horton-plains.jpg",
-    priceCue: 'From $26 USD per person (incl. entrance)',
+    image: hortonPlainsImage,
+    priceCue: "From $26 USD per person (incl. entrance)",
     overview: `Trek across Sri Lanka's highest plateau (2,100–2,300m) — a windswept montane grassland and cloud forest ecosystem unlike anywhere else on the island. Horton Plains National Park, a UNESCO World Heritage Site, is home to endemic species like the Sri Lanka whistling thrush, dusky-blue flycatcher, and the elusive Horton Plains slender loris.
 
 The signature 9.5km circular trail begins pre-dawn (6:00 AM entry) to reach World's End — a sheer 870m escarpment dropping to the southern lowlands — before cloud cover obscures the view (typically by 9:00 AM). On clear days, the vista stretches 80km to the Indian Ocean. Continue to Baker's Falls, a 20m cascade framed by ferns and rhododendrons, then loop back through cloud forest with gnarled keena trees draped in lichen. The plateau's unique flora includes dwarf bamboo, nelu shrubs (flowering once every 12 years), and carnivorous pitcher plants.`,
@@ -349,7 +357,7 @@ The signature 9.5km circular trail begins pre-dawn (6:00 AM entry) to reach Worl
       "April",
     ],
     image: udawalaweImage,
-    priceCue: 'From $81 USD per jeep (max 6 pax)',
+    priceCue: "From $81 USD per jeep (max 6 pax)",
     overview: `Visit the best place in Sri Lanka — and arguably Asia — for guaranteed wild elephant sightings. Udawalawe National Park, centered around the Udawalawe Reservoir, supports a resident population of 500–600 elephants that are habituated to vehicles, allowing close, ethical observation of natural behaviors: family herds bathing, calves playing, bulls sparring, and matriarchs leading groups to water.
 
 Unlike Yala's hit-or-miss leopard focus, Udawalawe delivers consistent elephant encounters year-round. The park's open grasslands and scattered trees offer excellent visibility. Other residents include water buffalo, sambar deer, spotted deer, wild boar, jackals, crocodiles, and 180+ bird species (fish eagles, painted storks, grey-headed fish eagles). The Elephant Transit Home (adjacent to the park) rehabilitates orphaned calves for release — feeding times (9 AM, 12 PM, 3 PM, 6 PM) are a heartwarming bonus visit.`,
@@ -390,8 +398,8 @@ Unlike Yala's hit-or-miss leopard focus, Udawalawe delivers consistent elephant 
     location: "Kandy, Central Province",
     place: "Kandy",
     months: ["July", "August"],
-    image: "/images/activities/kandy-temple.jpg",
-    priceCue: 'From $19 USD per person (incl. show)',
+    image: kandyTempleImage,
+    priceCue: "From $19 USD per person (incl. show)",
     overview: `Visit Sri Lanka's most sacred Buddhist site — the Temple of the Sacred Tooth Relic (Sri Dalada Maligawa) — where the left canine tooth of the Buddha has been venerated for over 1,700 years. Housed in a golden casket within a two-story shrine, the relic is the palladium of Sinhalese monarchy and Buddhism; its possession historically legitimized rulers.
 
 Your visit coincides with the daily *thevava* (ritual offering) — drummers, conch blowers, and devotees bearing lotus flowers create an atmosphere of profound devotion. Explore the octagonal *Paththirippuwa* (viewing pavilion), the Royal Palace complex, the Audience Hall with its carved wooden pillars, and the museum of royal regalia. As dusk falls, enjoy a Kandyan cultural performance: energetic drumming, acrobatic dance, fire-walking, and the graceful *ves* dancers in elaborate headdresses — a living tradition of the hill country.`,
@@ -446,8 +454,8 @@ Your visit coincides with the daily *thevava* (ritual offering) — drummers, co
       "November",
       "December",
     ],
-    image: "/images/activities/dambulla.jpg",
-    priceCue: 'From $13 USD per person (incl. entrance)',
+    image: dambullaImage,
+    priceCue: "From $13 USD per person (incl. entrance)",
     overview: `Explore the largest and best-preserved cave temple complex in Sri Lanka — a UNESCO World Heritage Site where five sanctuaries carved into a 160m granite outcrop house 153 Buddha statues, 3 statues of Sri Lankan kings, and 4 of gods and goddesses, all beneath 2,100 m² of intricate ceiling and wall paintings dating from the 1st century BCE to the 18th century.
 
 King Valagamba (1st century BCE) took refuge here during a 14-year exile, later converting the caves into a magnificent monastery. Successive kings embellished the site. Cave 1 (*Devaraja Viharaya*) holds a 14m recumbent Buddha. Cave 2 (*Maharaja Viharaya*) is the largest, with 56 statues and stunning murals depicting the Buddha's life and Jataka tales. The paintings — created with natural pigments on plaster — remain vivid after centuries. The rock summit offers views to Sigiriya (19km away) on clear days.`,

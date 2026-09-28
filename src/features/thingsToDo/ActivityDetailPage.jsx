@@ -105,6 +105,28 @@ const ActivityDetailPage = () => {
                 <h1 id="activity-title" className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-brand-900 mb-4">
                   {activity.title}
                 </h1>
+
+                <div className="relative aspect-video sm:aspect-[21/9] rounded-2xl overflow-hidden shadow-lg border border-brand-100 my-6 group">
+                  <img
+                    src={activity.image}
+                    alt={activity.title}
+                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    loading="eager"
+                    decoding="async"
+                    fetchpriority="high"
+                  />
+                  <div className="absolute inset-0 bg-linear-to-t from-brand-950/60 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-sm font-medium drop-shadow-md">
+                    <span className="flex items-center gap-1.5 bg-brand-900/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20">
+                      <MapPinIcon className="h-4 w-4 text-gold-400" />
+                      {activity.location}
+                    </span>
+                    <span className="bg-brand-900/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 text-gold-300 font-bold">
+                      {activity.priceCue}
+                    </span>
+                  </div>
+                </div>
+
                 <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mb-6">
                   {activity.overview}
                 </p>
