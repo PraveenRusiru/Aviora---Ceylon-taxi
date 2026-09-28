@@ -92,7 +92,7 @@ export const siteConfig = {
     alternateName: "Aviora Ceylon Taxi",
     url: "https://ceylontaxi.lk",
     telephone: "+94-78-828-7338",
-    email: "bookings@ceylontaxi.lk",
+    email: "avioraceylon@gmail.com",
     address: {
       streetAddress: "B 27, Diwlana, Padinnoruwa, Wanchawala",
       addressLocality: "Galle",

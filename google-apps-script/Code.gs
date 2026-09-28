@@ -42,29 +42,32 @@ function doPost(e) {
       data = e.parameter || {};
     }
 
-    // 3. Extract and normalize phone / WhatsApp number
-    // Accepts whatsappNumber, contactNumber, phone, whatsapp
+    // 3. Extract and normalize form values flexibly
+    const pickupLoc = String(data.pickupLocation || data.pickup || data.pickup_location || data.pickupAddress || data.from || '').trim();
+    const dropoffLoc = String(data.dropoffLocation || data.dropoff || data.dropoff_location || data.dropoffAddress || data.to || '').trim();
+    const waypointLoc = String(data.waypoint || data.via || '').trim();
+    const pickupDateVal = String(data.pickupDate || data.date || data.pickup_date || '').trim();
+    const pickupTimeVal = String(data.pickupTime || data.time || data.pickup_time || '').trim();
+    const vehicleVal = String(data.vehicleType || data.vehicle || data.carType || '').trim();
     const rawPhone = data.whatsappNumber || data.contactNumber || data.phone || data.whatsapp || '';
     const phoneNumber = String(rawPhone).trim();
 
     // 4. Validate required fields
-    const requiredFields = [
-      { key: 'pickupLocation', label: 'Pickup Location' },
-      { key: 'dropoffLocation', label: 'Drop-off Location' },
-      { key: 'pickupDate', label: 'Pickup Date' },
-      { key: 'pickupTime', label: 'Pickup Time' },
-      { key: 'vehicleType', label: 'Vehicle Type' }
-    ];
-
-    for (var i = 0; i < requiredFields.length; i++) {
-      var item = requiredFields[i];
-      var val = data[item.key];
-      if (val === undefined || val === null || (typeof val === 'string' && val.trim() === '')) {
-        return createResponse(false, 'Missing required field: ' + item.label);
-      }
+    if (!pickupLoc) {
+      return createResponse(false, 'Missing required field: Pickup Location');
     }
-
-    // Explicitly validate phone / WhatsApp
+    if (!dropoffLoc) {
+      return createResponse(false, 'Missing required field: Drop-off Location');
+    }
+    if (!pickupDateVal) {
+      return createResponse(false, 'Missing required field: Pickup Date');
+    }
+    if (!pickupTimeVal) {
+      return createResponse(false, 'Missing required field: Pickup Time');
+    }
+    if (!vehicleVal) {
+      return createResponse(false, 'Missing required field: Vehicle Type');
+    }
     if (!phoneNumber) {
       return createResponse(false, 'Missing required field: WhatsApp / Phone Number');
     }
@@ -169,18 +172,18 @@ function doPost(e) {
     const row = headerRow.map(function(header) {
       const h = String(header).toLowerCase().trim();
       if (h.includes('timestamp')) return timestamp;
-      if (h.includes('pickup') && h.includes('location')) return String(data.pickupLocation || '').trim();
-      if (h.includes('drop')) return String(data.dropoffLocation || '').trim();
-      if (h.includes('waypoint')) return String(data.waypoint || '').trim();
-      if (h.includes('date')) return String(data.pickupDate || '').trim();
-      if (h.includes('time')) return String(data.pickupTime || '').trim();
+      if (h.includes('pickup') || h.includes('pick-up') || h.includes('from') || h.includes('origin') || h.includes('start')) return pickupLoc;
+      if (h.includes('drop') || h.includes('destination') || h.includes('to')) return dropoffLoc;
+      if (h.includes('waypoint') || h.includes('via') || h.includes('stop')) return waypointLoc;
+      if (h.includes('date')) return pickupDateVal;
+      if (h.includes('time')) return pickupTimeVal;
       if (h.includes('adult')) return data.adults !== undefined && data.adults !== null ? Number(data.adults) : 1;
       if (h.includes('child')) return data.children !== undefined && data.children !== null ? Number(data.children) : 0;
       if (h.includes('luggage') || h.includes('bag')) return luggageStr;
-      if (h.includes('phone') || h.includes('whatsapp')) return safePhone;
+      if (h.includes('phone') || h.includes('whatsapp') || h.includes('contact')) return safePhone;
       if (h.includes('email')) return String(data.email || '').trim();
-      if (h.includes('vehicle')) return String(data.vehicleType || '').trim();
-      if (h.includes('request') || h.includes('note')) return notes;
+      if (h.includes('vehicle') || h.includes('car')) return vehicleVal;
+      if (h.includes('request') || h.includes('note') || h.includes('comment')) return notes;
       return '';
     });
 
