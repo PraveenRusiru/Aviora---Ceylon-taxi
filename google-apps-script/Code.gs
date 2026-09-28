@@ -8,13 +8,31 @@
 const SHEET_ID = '1CcMU2ye1y-l5cbbuvV_yC6Ct5P49iX9NUIDLhmxQgOI';  
 const SHEET_NAME = 'Aviora Ceylon Taxi';
 
+// Helper to safely obtain spreadsheet instance (bound or via ID)
+function getSpreadsheet() {
+  try {
+    const active = SpreadsheetApp.getActiveSpreadsheet();
+    if (active) return active;
+  } catch (e) {
+    // Not container bound
+  }
+
+  if (SHEET_ID && String(SHEET_ID).trim() !== '') {
+    try {
+      return SpreadsheetApp.openById(String(SHEET_ID).trim());
+    } catch (e) {
+      console.warn('Error opening sheet by ID: ' + e.message);
+    }
+  }
+
+  throw new Error('Spreadsheet access failed. Please ensure the script is attached to a Google Sheet or has a valid SHEET_ID.');
+}
+
 // Handle GET (Health check & status)
 function doGet(e) {
   try {
-    const ss = SpreadsheetApp.openById(SHEET_ID);
-    let sheet = ss.getSheetByName(SHEET_NAME);
-    
-    // Fetch values safely if sheet exists
+    const ss = getSpreadsheet();
+    let sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
     const rowCount = sheet ? sheet.getLastRow() : 0;
     return createResponse(true, 'Ceylon Taxi Booking API is active. Total rows: ' + rowCount);
   } catch (err) {
@@ -31,7 +49,7 @@ function doPost(e) {
     }
 
     // 2. Parse JSON payload (supports application/json and text/plain)
-    let data;
+    let data = {};
     if (e.postData && e.postData.contents) {
       try {
         data = JSON.parse(e.postData.contents);
@@ -42,9 +60,27 @@ function doPost(e) {
       data = e.parameter || {};
     }
 
-    // 3. Extract and normalize form values flexibly
-    const pickupLoc = String(data.pickupLocation || data.pickup || data.pickup_location || data.pickupAddress || data.from || '').trim();
-    const dropoffLoc = String(data.dropoffLocation || data.dropoff || data.dropoff_location || data.dropoffAddress || data.to || '').trim();
+    // 3. Extract form values with aliases
+    const pickupLoc = String(
+      data.pickupLocation ||
+      data.pickup_location ||
+      data.pickup ||
+      data.pickupAddress ||
+      data.from ||
+      data.origin ||
+      ''
+    ).trim();
+
+    const dropoffLoc = String(
+      data.dropoffLocation ||
+      data.dropoff_location ||
+      data.dropoff ||
+      data.dropoffAddress ||
+      data.to ||
+      data.destination ||
+      ''
+    ).trim();
+
     const waypointLoc = String(data.waypoint || data.via || '').trim();
     const pickupDateVal = String(data.pickupDate || data.date || data.pickup_date || '').trim();
     const pickupTimeVal = String(data.pickupTime || data.time || data.pickup_time || '').trim();
@@ -72,11 +108,11 @@ function doPost(e) {
       return createResponse(false, 'Missing required field: WhatsApp / Phone Number');
     }
 
-    // 5. Access or initialize spreadsheet & sheet tab
-    const ss = SpreadsheetApp.openById(SHEET_ID);
+    // 5. Access spreadsheet & sheet tab
+    const ss = getSpreadsheet();
     let sheet = ss.getSheetByName(SHEET_NAME);
     if (!sheet) {
-      sheet = ss.insertSheet(SHEET_NAME);
+      sheet = ss.getSheetByName('Sheet1') || ss.getSheets()[0] || ss.insertSheet(SHEET_NAME);
     }
 
     // 6. Setup headers if new or empty sheet
@@ -100,7 +136,6 @@ function doPost(e) {
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(defaultHeaders);
       
-      // Style header row (Dark luxury green: #1c3533)
       const headerRange = sheet.getRange(1, 1, 1, defaultHeaders.length);
       headerRange.setFontWeight('bold');
       headerRange.setBackground('#1c3533');
@@ -141,10 +176,9 @@ function doPost(e) {
     }
 
     // Ensure WhatsApp / Phone column is formatted as Plain Text
-    // so leading '+' and spaces are never stripped or treated as mathematical formulas
     let phoneColIndex = -1;
     for (let i = 0; i < headerRow.length; i++) {
-      if (/phone|whatsapp/i.test(String(headerRow[i]))) {
+      if (/phone|whatsapp|contact/i.test(String(headerRow[i]))) {
         phoneColIndex = i + 1;
         break;
       }
@@ -156,8 +190,7 @@ function doPost(e) {
     // 7. Format timestamp in Sri Lanka Time (Asia/Colombo)
     const timestamp = Utilities.formatDate(new Date(), 'Asia/Colombo', 'yyyy-MM-dd HH:mm:ss');
 
-    // 8. Format phone number:
-    // Ensure phone number never triggers formula parse error (#ERROR!)
+    // 8. Format phone number safely
     const cleanPhone = phoneNumber.replace(/^['"]|['"]$/g, '').trim();
     const safePhone = cleanPhone.startsWith('=') ? cleanPhone : '="' + cleanPhone.replace(/"/g, '""') + '"';
 
@@ -171,26 +204,26 @@ function doPost(e) {
     // 9. Construct row data matching headers dynamically
     const row = headerRow.map(function(header) {
       const h = String(header).toLowerCase().trim();
-      if (h.includes('timestamp')) return timestamp;
-      if (h.includes('pickup') || h.includes('pick-up') || h.includes('from') || h.includes('origin') || h.includes('start')) return pickupLoc;
-      if (h.includes('drop') || h.includes('destination') || h.includes('to')) return dropoffLoc;
-      if (h.includes('waypoint') || h.includes('via') || h.includes('stop')) return waypointLoc;
-      if (h.includes('date')) return pickupDateVal;
-      if (h.includes('time')) return pickupTimeVal;
-      if (h.includes('adult')) return data.adults !== undefined && data.adults !== null ? Number(data.adults) : 1;
-      if (h.includes('child')) return data.children !== undefined && data.children !== null ? Number(data.children) : 0;
-      if (h.includes('luggage') || h.includes('bag')) return luggageStr;
-      if (h.includes('phone') || h.includes('whatsapp') || h.includes('contact')) return safePhone;
-      if (h.includes('email')) return String(data.email || '').trim();
-      if (h.includes('vehicle') || h.includes('car')) return vehicleVal;
-      if (h.includes('request') || h.includes('note') || h.includes('comment')) return notes;
+      if (/timestamp|time_stamp|date_time/i.test(h)) return timestamp;
+      if (/pickup|pick-up|pick_up|from|origin|start/i.test(h)) return pickupLoc;
+      if (/drop|destination|to|end/i.test(h)) return dropoffLoc;
+      if (/waypoint|via|stop/i.test(h)) return waypointLoc;
+      if (/date/i.test(h)) return pickupDateVal;
+      if (/time/i.test(h)) return pickupTimeVal;
+      if (/adult/i.test(h)) return data.adults !== undefined && data.adults !== null ? Number(data.adults) : 1;
+      if (/child/i.test(h)) return data.children !== undefined && data.children !== null ? Number(data.children) : 0;
+      if (/luggage|bag/i.test(h)) return luggageStr;
+      if (/phone|whatsapp|contact|mobile/i.test(h)) return safePhone;
+      if (/email/i.test(h)) return String(data.email || '').trim();
+      if (/vehicle|car/i.test(h)) return vehicleVal;
+      if (/request|note|comment/i.test(h)) return notes;
       return '';
     });
 
     // 10. Append row to sheet
     sheet.appendRow(row);
 
-    // Explicitly set Plain Text format and clean value on the newly appended phone cell
+    // Explicitly set Plain Text format on phone cell
     const newRowIndex = sheet.getLastRow();
     if (phoneColIndex > 0) {
       try {
@@ -198,12 +231,16 @@ function doPost(e) {
         phoneCell.setNumberFormat('@');
         phoneCell.setValue(cleanPhone);
       } catch (phoneErr) {
-        // Fallback already satisfied by safePhone
+        // Fallback satisfied by safePhone
       }
     }
 
-    // Auto-fit column widths for clear readability
-    sheet.autoResizeColumns(1, headerRow.length);
+    // Auto-fit column widths
+    try {
+      sheet.autoResizeColumns(1, headerRow.length);
+    } catch (resizeErr) {
+      // Ignored if headless
+    }
 
     return createResponse(true, 'Booking successfully saved to Google Sheets', {
       row: sheet.getLastRow(),
@@ -234,34 +271,3 @@ function createResponse(success, message, extraData) {
   return ContentService.createTextOutput(JSON.stringify(payload))
     .setMimeType(ContentService.MimeType.JSON);
 }
-
-// ================================================================
-// TEST FUNCTION
-// Run this function directly inside the Apps Script Editor to test!
-// ================================================================
-function testBooking() {
-  const mockEvent = {
-    postData: {
-      contents: JSON.stringify({
-        pickupLocation: 'Bandaranaike International Airport (CMB)',
-        dropoffLocation: 'Kandy City Center',
-        waypoint: 'Pinnawala Elephant Orphanage',
-        pickupDate: '2026-09-25',
-        pickupTime: '08:30',
-        adults: 2,
-        children: 1,
-        luggage: '2',
-        vehicleType: 'sedan',
-        whatsappNumber: '+94 77 123 4567',
-        contactNumber: '+94 77 123 4567',
-        email: 'traveler@example.com',
-        notes: 'Flight UL 504. Child baby seat requested please',
-        specialRequests: 'Flight UL 504. Child baby seat requested please'
-      })
-    }
-  };
-
-  const result = doPost(mockEvent);
-  Logger.log('Response content: ' + result.getContent());
-}
-

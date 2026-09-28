@@ -58,24 +58,14 @@ export const useGoogleFormSubmit = () => {
         throw new Error('Google Apps Script URL not configured. Set VITE_GOOGLE_APPS_SCRIPT_URL in .env');
       }
 
-      const payloadData = {
-        ...formData,
-        pickupLocation: String(formData.pickupLocation || formData.pickup || formData.pickup_location || '').trim(),
-        pickup: String(formData.pickupLocation || formData.pickup || formData.pickup_location || '').trim(),
-        pickup_location: String(formData.pickupLocation || formData.pickup || formData.pickup_location || '').trim(),
-        dropoffLocation: String(formData.dropoffLocation || formData.dropoff || formData.dropoff_location || '').trim(),
-        dropoff: String(formData.dropoffLocation || formData.dropoff || formData.dropoff_location || '').trim(),
-        dropoff_location: String(formData.dropoffLocation || formData.dropoff || formData.dropoff_location || '').trim(),
-      };
-
-      console.log('Sending to Apps Script:', webAppUrl, payloadData);
+      console.log('Sending to Apps Script:', webAppUrl, formData);
 
       const response = await fetch(webAppUrl, {
         method: "POST",
         headers: {
           "Content-Type": "text/plain;charset=utf-8",
         },
-        body: JSON.stringify(payloadData),
+        body: JSON.stringify(formData),
       });
 
       console.log('Response status:', response.status);
