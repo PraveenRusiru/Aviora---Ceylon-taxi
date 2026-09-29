@@ -131,10 +131,45 @@ const BookingFormLight = ({ onSuccess }) => {
     });
   };
 
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.search) {
+      const params = new URLSearchParams(window.location.search);
+      const pickupParam = params.get('pickup') || params.get('pickupLocation') || params.get('from');
+      const dropoffParam = params.get('dropoff') || params.get('dropoffLocation') || params.get('to');
+      const vehicleParam = params.get('vehicle') || params.get('vehicleType');
+      const dateParam = params.get('date') || params.get('pickupDate');
+      const timeParam = params.get('time') || params.get('pickupTime');
+
+      setFormData(prev => ({
+        ...prev,
+        ...(pickupParam ? { pickupLocation: pickupParam } : {}),
+        ...(dropoffParam ? { dropoffLocation: dropoffParam } : {}),
+        ...(vehicleParam ? { vehicleType: vehicleParam } : {}),
+        ...(dateParam ? { pickupDate: dateParam } : {}),
+        ...(timeParam ? { pickupTime: timeParam } : {}),
+      }));
+    }
+    setTimeout(() => formRef.current?.querySelector('input, select')?.focus(), 100);
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const validation = validateBookingForm(formData);
+    const actualPickup = (formData.pickupLocation === 'Other (specify in notes)' && formData.customPickupLocation)
+      ? `Other: ${formData.customPickupLocation}`
+      : (formData.pickupLocation || formData.customPickupLocation || '').trim();
+
+    const actualDropoff = (formData.dropoffLocation === 'Other (specify in notes)' && formData.customDropoffLocation)
+      ? `Other: ${formData.customDropoffLocation}`
+      : (formData.dropoffLocation || formData.customDropoffLocation || '').trim();
+
+    const formToValidate = {
+      ...formData,
+      pickupLocation: actualPickup,
+      dropoffLocation: actualDropoff,
+    };
+
+    const validation = validateBookingForm(formToValidate);
     if (!formData.contactNumber || !String(formData.contactNumber).trim()) {
       validation.errors.contactNumber = 'Phone number is required';
       validation.isValid = false;
@@ -151,8 +186,15 @@ const BookingFormLight = ({ onSuccess }) => {
 
     const normalizedPhone = normalizePhoneNumber(formData.contactNumber, formData.countryCode || '+94');
     const notesContent = (formData.notes || formData.specialRequests || '').trim();
+
     const submitData = {
       ...formData,
+      pickupLocation: actualPickup,
+      pickup_location: actualPickup,
+      pickup: actualPickup,
+      dropoffLocation: actualDropoff,
+      dropoff_location: actualDropoff,
+      dropoff: actualDropoff,
       contactNumber: normalizedPhone,
       whatsappNumber: normalizedPhone,
       luggage: formData.luggage !== undefined && formData.luggage !== '' ? formData.luggage : '1',
@@ -160,23 +202,28 @@ const BookingFormLight = ({ onSuccess }) => {
       specialRequests: notesContent,
     };
 
-    setIsSubmitting(true);
-    const result = await submitBooking(submitData);
+    // 1. Open WhatsApp immediately on button click
+    const waUrl = getWhatsAppUrl(submitData);
+    setWhatsappUrl(waUrl);
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
 
-    if (result.success) {
-      toast.success('Booking saved to Google Sheets! Redirecting to WhatsApp...');
-      onSuccess?.(formData);
-      setWhatsappUrl(result.whatsappUrl);
-      setFormData(getDefaultFormData());
-      setTouched({});
-      setErrors({});
-      setTimeout(() => {
-        if (result.whatsappUrl) window.open(result.whatsappUrl, '_blank', 'noopener,noreferrer');
-      }, 1500);
-    } else {
-      toast.error('Failed to save booking. Please try again or use WhatsApp.');
+    toast.success('Opening WhatsApp & saving your booking to Google Sheets...');
+
+    // 2. Concurrently save to Google Sheets in background
+    setIsSubmitting(true);
+    try {
+      const result = await submitBooking(submitData);
+      if (result.success) {
+        onSuccess?.(submitData);
+        setFormData(getDefaultFormData());
+        setTouched({});
+        setErrors({});
+      }
+    } catch (err) {
+      console.error('Failed to save to Google Sheets:', err);
+    } finally {
+      setIsSubmitting(false);
     }
-    setIsSubmitting(false);
   };
 
   const handleWhatsAppFallback = () => {
@@ -184,10 +231,6 @@ const BookingFormLight = ({ onSuccess }) => {
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     }
   };
-
-  useEffect(() => {
-    setTimeout(() => formRef.current?.querySelector('input, select')?.focus(), 100);
-  }, []);
 
   return (
     <motion.div
@@ -248,6 +291,21 @@ const BookingFormLight = ({ onSuccess }) => {
                   className="bg-slate-50 border-2 border-slate-200 text-brand-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 hover:border-slate-300 transition-all duration-200 font-medium"
                 />
               </div>
+              {formData.pickupLocation === 'Other (specify in notes)' && (
+                <motion.div
+                  initial={{ opacity: 0, y: -5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="mt-2.5"
+                >
+                  <Input
+                    type="text"
+                    placeholder="Type your exact pickup hotel or address..."
+                    value={formData.customPickupLocation || ''}
+                    onChange={(e) => handleChange('customPickupLocation', e.target.value)}
+                    className="bg-white border-2 border-gold-400 font-medium text-brand-900 shadow-sm"
+                  />
+                </motion.div>
+              )}
             </motion.div>
 
             {/* Drop-off Location */}
