@@ -14,7 +14,7 @@ Whether you're arriving for a holiday, business trip, or returning home, our air
       'Luggage assistance included',
       'Child seats available on request',
       'Fixed transparent pricing — no surge',
-      'Multiple vehicle options (Sedan, Van, SUV)',
+      'Multiple vehicle options (Sedan 4 Pax, Mini Car 3 Pax, Van KDH FLAT ROOF 7 Pax, Van KDH high roof 11 Pax, SUV 4 Pax)',
       'Corporate accounts & invoicing available',
     ],
     images: [
@@ -122,7 +122,7 @@ Our chauffeurs are carefully vetted, licensed, and trained in hospitality. They 
       'Professional English-speaking chauffeurs',
       'Daily, weekly & monthly rates available',
       'Fuel, insurance & driver allowance included',
-      'Vehicle choice: Sedan, SUV, Van, Luxury',
+      'Vehicle choice: Sedan (4 Pax), Mini Car (3 Pax), Van KDH FLAT ROOF (7 Pax), Van KDH high roof (11 Pax), SUV (4 Pax)',
       '24/7 support during hire period',
       'Flexible itinerary — you\'re in control',
       'Airport standby & hotel transfers included',

@@ -385,7 +385,7 @@ const Contact = () => {
                   },
                   {
                     q: 'Can you accommodate large groups?',
-                    a: 'Absolutely! We have vans (8 passengers) and can arrange multiple vehicles for larger groups. Contact us for group booking discounts.',
+                    a: 'Absolutely! We have 7-seater and 11-seater KDH vans and can arrange multiple vehicles for larger groups. Contact us for group booking discounts.',
                   },
                 ].map((faq, index) => (
                   <motion.details

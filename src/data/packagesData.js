@@ -104,9 +104,11 @@ export const packagesData = [
     ],
     estimatedTotalTicketCost: 'Most major natural sights are free; budget ~$15–$25 for local transport or optional guides',
     vehicleOptions: [
-      { type: 'Sedan (Toyota Prius/Axio)', capacity: '2–3 passengers + luggage', pricePerPerson: '$450 total vehicle rate' },
-      { type: 'Luxury SUV / Crossover', capacity: '3–4 passengers + luggage', pricePerPerson: '$520 total vehicle rate' },
-      { type: 'Spacious Passenger Van (KDH)', capacity: '5–8 passengers + luggage', pricePerPerson: '$580 total vehicle rate' },
+      { type: 'Private Sedan', capacity: '4 passengers + luggage', pricePerPerson: '$450 total vehicle rate' },
+      { type: 'Mini Car', capacity: '3 passengers + luggage', pricePerPerson: '$400 total vehicle rate' },
+      { type: 'Van KDH FLAT ROOF', capacity: '7 passengers + luggage', pricePerPerson: '$550 total vehicle rate' },
+      { type: 'Van KDH high roof', capacity: '11 passengers + luggage', pricePerPerson: '$620 total vehicle rate' },
+      { type: 'SUV', capacity: '4 passengers + luggage', pricePerPerson: '$520 total vehicle rate' },
     ],
   },
   {
@@ -247,9 +249,11 @@ export const packagesData = [
     ],
     estimatedTotalTicketCost: 'Approx. $65–$70 USD per adult for all UNESCO monuments & garden entrances combined',
     vehicleOptions: [
-      { type: 'Private Sedan (Axio/Prius/Grace)', capacity: '2–3 passengers + luggage', pricePerPerson: '$930 total vehicle package' },
-      { type: 'Luxury Crossover / SUV', capacity: '3–4 passengers + luggage', pricePerPerson: '$1,050 total vehicle package' },
-      { type: 'Spacious High-Roof Van (KDH/Commuter)', capacity: '5–8 passengers + luggage', pricePerPerson: '$1,180 total vehicle package' },
+      { type: 'Private Sedan', capacity: '4 passengers + luggage', pricePerPerson: '$930 total vehicle package' },
+      { type: 'Mini Car', capacity: '3 passengers + luggage', pricePerPerson: '$850 total vehicle package' },
+      { type: 'Van KDH FLAT ROOF', capacity: '7 passengers + luggage', pricePerPerson: '$1,100 total vehicle package' },
+      { type: 'Van KDH high roof', capacity: '11 passengers + luggage', pricePerPerson: '$1,250 total vehicle package' },
+      { type: 'SUV', capacity: '4 passengers + luggage', pricePerPerson: '$1,050 total vehicle package' },
     ],
   },
   {
@@ -418,9 +422,11 @@ export const packagesData = [
     ],
     estimatedTotalTicketCost: 'Approx. $90–$100 USD per adult across all historical and botanical sites',
     vehicleOptions: [
-      { type: 'Private Sedan (Axio/Prius)', capacity: '2–3 passengers + luggage', pricePerPerson: '$1,160 total vehicle rate' },
-      { type: 'Luxury SUV / Crossover', capacity: '3–4 passengers + luggage', pricePerPerson: '$1,320 total vehicle rate' },
-      { type: 'Spacious High-Roof Van (KDH)', capacity: '5–8 passengers + luggage', pricePerPerson: '$1,480 total vehicle rate' },
+      { type: 'Private Sedan', capacity: '4 passengers + luggage', pricePerPerson: '$1,160 total vehicle rate' },
+      { type: 'Mini Car', capacity: '3 passengers + luggage', pricePerPerson: '$1,050 total vehicle rate' },
+      { type: 'Van KDH FLAT ROOF', capacity: '7 passengers + luggage', pricePerPerson: '$1,380 total vehicle rate' },
+      { type: 'Van KDH high roof', capacity: '11 passengers + luggage', pricePerPerson: '$1,580 total vehicle rate' },
+      { type: 'SUV', capacity: '4 passengers + luggage', pricePerPerson: '$1,320 total vehicle rate' },
     ],
   },
   {
@@ -639,9 +645,11 @@ export const packagesData = [
     ],
     estimatedTotalTicketCost: 'Approx. $140–$160 USD per adult for all national parks, UNESCO kingdoms, and safari jeep permits',
     vehicleOptions: [
-      { type: 'Private Sedan (Axio/Prius/Grace)', capacity: '2–3 passengers + luggage', pricePerPerson: '$1,530 total vehicle rate' },
-      { type: 'Luxury Crossover / SUV', capacity: '3–4 passengers + luggage', pricePerPerson: '$1,750 total vehicle rate' },
-      { type: 'Spacious High-Roof Van (KDH/Commuter)', capacity: '5–8 passengers + luggage', pricePerPerson: '$1,950 total vehicle rate' },
+      { type: 'Private Sedan', capacity: '4 passengers + luggage', pricePerPerson: '$1,530 total vehicle rate' },
+      { type: 'Mini Car', capacity: '3 passengers + luggage', pricePerPerson: '$1,400 total vehicle rate' },
+      { type: 'Van KDH FLAT ROOF', capacity: '7 passengers + luggage', pricePerPerson: '$1,850 total vehicle rate' },
+      { type: 'Van KDH high roof', capacity: '11 passengers + luggage', pricePerPerson: '$2,100 total vehicle rate' },
+      { type: 'SUV', capacity: '4 passengers + luggage', pricePerPerson: '$1,750 total vehicle rate' },
     ],
   },
 
@@ -766,9 +774,11 @@ export const packagesData = [
     ],
     estimatedTotalTicketCost: '~$45 USD per person (Foreign)  — included in package',
     vehicleOptions: [
-      { type: 'Sedan', capacity: '2–3 pax', pricePerPerson: '$306 USD' },
-      { type: 'SUV', capacity: '2–4 pax', pricePerPerson: '$339 USD' },
-      { type: 'Van', capacity: '5–7 pax', pricePerPerson: '$274 USD' },
+      { type: 'Sedan', capacity: '4 pax', pricePerPerson: '$306 USD' },
+      { type: 'Mini Car', capacity: '3 pax', pricePerPerson: '$280 USD' },
+      { type: 'Van KDH FLAT ROOF', capacity: '7 pax', pricePerPerson: '$274 USD' },
+      { type: 'Van KDH high roof', capacity: '11 pax', pricePerPerson: '$310 USD' },
+      { type: 'SUV', capacity: '4 pax', pricePerPerson: '$339 USD' },
     ],
   },
   {
@@ -902,9 +912,11 @@ export const packagesData = [
     ],
     estimatedTotalTicketCost: '~$120–$130 USD per person (Foreign) — mostly included in package',
     vehicleOptions: [
-      { type: 'Sedan', capacity: '2–3 pax', pricePerPerson: '$452 USD' },
-      { type: 'SUV', capacity: '2–4 pax', pricePerPerson: '$484 USD' },
-      { type: 'Van', capacity: '5–7 pax', pricePerPerson: '$403 USD' },
+      { type: 'Sedan', capacity: '4 pax', pricePerPerson: '$452 USD' },
+      { type: 'Mini Car', capacity: '3 pax', pricePerPerson: '$410 USD' },
+      { type: 'Van KDH FLAT ROOF', capacity: '7 pax', pricePerPerson: '$403 USD' },
+      { type: 'Van KDH high roof', capacity: '11 pax', pricePerPerson: '$450 USD' },
+      { type: 'SUV', capacity: '4 pax', pricePerPerson: '$484 USD' },
     ],
   },
   {
@@ -1025,9 +1037,11 @@ export const packagesData = [
     ],
     estimatedTotalTicketCost: '~$23 USD per person (Foreign) — included in package',
     vehicleOptions: [
-      { type: 'Sedan', capacity: '2–3 pax', pricePerPerson: '$355 USD' },
-      { type: 'SUV', capacity: '2–4 pax', pricePerPerson: '$387 USD' },
-      { type: 'Van', capacity: '5–7 pax', pricePerPerson: '$306 USD' },
+      { type: 'Sedan', capacity: '4 pax', pricePerPerson: '$355 USD' },
+      { type: 'Mini Car', capacity: '3 pax', pricePerPerson: '$320 USD' },
+      { type: 'Van KDH FLAT ROOF', capacity: '7 pax', pricePerPerson: '$306 USD' },
+      { type: 'Van KDH high roof', capacity: '11 pax', pricePerPerson: '$345 USD' },
+      { type: 'SUV', capacity: '4 pax', pricePerPerson: '$387 USD' },
     ],
   },
   {
@@ -1165,9 +1179,11 @@ export const packagesData = [
     ],
     estimatedTotalTicketCost: '~$16 USD per person (Foreign) — included in package',
     vehicleOptions: [
-      { type: 'Sedan', capacity: '2–3 pax', pricePerPerson: '$419 USD' },
-      { type: 'SUV', capacity: '2–4 pax', pricePerPerson: '$452 USD' },
-      { type: 'Van', capacity: '5–7 pax', pricePerPerson: '$355 USD' },
+      { type: 'Sedan', capacity: '4 pax', pricePerPerson: '$419 USD' },
+      { type: 'Mini Car', capacity: '3 pax', pricePerPerson: '$380 USD' },
+      { type: 'Van KDH FLAT ROOF', capacity: '7 pax', pricePerPerson: '$355 USD' },
+      { type: 'Van KDH high roof', capacity: '11 pax', pricePerPerson: '$400 USD' },
+      { type: 'SUV', capacity: '4 pax', pricePerPerson: '$452 USD' },
     ],
   },
 ];

@@ -27,7 +27,7 @@ const BookNow = () => {
 
   const benefits = [
     { icon: Shield, title: 'Licensed & Insured', desc: 'SLTDA registered with full insurance coverage' },
-    { icon: Car, title: 'Modern Fleet', desc: 'Well-maintained sedans, SUVs, vans & luxury vehicles' },
+    { icon: Car, title: 'Modern Fleet', desc: 'Well-maintained sedans (4 pax), mini cars (3 pax), 7 & 11-seater KDH vans & SUVs (4 pax)' },
     { icon: Shield, title: 'Professional Drivers', desc: 'English-speaking, background-checked chauffeurs' },
     { icon: CheckCircle, title: 'Transparent Pricing', desc: 'Fixed rates with no hidden fees or surge pricing' },
   ];

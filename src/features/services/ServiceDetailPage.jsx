@@ -22,15 +22,19 @@ const majorCities = [
 const vehiclePricing = {
   sedan: { base: 3500, perKm: 55 },
   miniCar: { base: 3000, perKm: 50 },
-  van: { base: 6500, perKm: 85 },
+  vanFlatRoof: { base: 6500, perKm: 85 },
+  vanHighRoof: { base: 7500, perKm: 95 },
   suv: { base: 8500, perKm: 110 },
+  van: { base: 6500, perKm: 85 },
 };
 
 const airportFixedPrices = {
   sedan: { 'Colombo': 6500, 'Negombo': 4500, 'Kandy': 15500, 'Galle': 16500, 'Ella': 22000, 'Sigiriya': 17500 },
   miniCar: { 'Colombo': 6000, 'Negombo': 4000, 'Kandy': 14500, 'Galle': 15500, 'Ella': 21000, 'Sigiriya': 16500 },
-  van: { 'Colombo': 10000, 'Negombo': 7000, 'Kandy': 24000, 'Galle': 25000, 'Ella': 32000, 'Sigiriya': 28000 },
+  vanFlatRoof: { 'Colombo': 10000, 'Negombo': 7000, 'Kandy': 24000, 'Galle': 25000, 'Ella': 32000, 'Sigiriya': 28000 },
+  vanHighRoof: { 'Colombo': 12000, 'Negombo': 8500, 'Kandy': 27000, 'Galle': 28000, 'Ella': 36000, 'Sigiriya': 32000 },
   suv: { 'Colombo': 12000, 'Negombo': 8500, 'Kandy': 28000, 'Galle': 30000, 'Ella': 38000, 'Sigiriya': 33000 },
+  van: { 'Colombo': 10000, 'Negombo': 7000, 'Kandy': 24000, 'Galle': 25000, 'Ella': 32000, 'Sigiriya': 28000 },
 };
 
 const estimateDistance = (from, to) => {
