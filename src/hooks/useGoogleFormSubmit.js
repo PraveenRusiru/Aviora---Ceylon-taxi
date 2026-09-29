@@ -3,15 +3,12 @@ import { siteConfig } from '../data/siteConfig';
 
 const DEFAULT_GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyq1IZA3ZhmyjTzhs2y8XERIAlAH-f6xucDjXz8LYBnLdPc1_RFrGf6YxTwzkEQLAzFPA/exec';
 
-export const buildWhatsAppMessage = (formData) => {
-  const pickupText = formData.pickupLocation || formData.pickup || formData.pickup_location || 'Not specified';
-  const dropoffText = formData.dropoffLocation || formData.dropoff || formData.dropoff_location || 'Not specified';
-
+const buildWhatsAppMessage = (formData) => {
   const lines = [
     '🚗 *New Booking Request - Ceylon Taxi*',
     '',
-    `📍 *Pickup:* ${pickupText}`,
-    `📍 *Drop-off:* ${dropoffText}`,
+    `📍 *Pickup:* ${formData.pickupLocation}`,
+    `📍 *Drop-off:* ${formData.dropoffLocation}`,
   ];
 
   if (formData.waypoint) {
@@ -44,10 +41,6 @@ export const buildWhatsAppMessage = (formData) => {
   return encodeURIComponent(lines.join('\n'));
 };
 
-export const getWhatsAppUrl = (formData) => {
-  return `https://wa.me/${siteConfig.contact.whatsapp}?text=${buildWhatsAppMessage(formData)}`;
-};
-
 export const useGoogleFormSubmit = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState('idle');
@@ -58,32 +51,6 @@ export const useGoogleFormSubmit = () => {
     setSubmitStatus('idle');
     setErrorMessage('');
 
-    const pickupVal = String(
-      formData.pickupLocation ||
-      formData.pickup ||
-      formData.pickup_location ||
-      formData.from ||
-      ''
-    ).trim();
-
-    const dropoffVal = String(
-      formData.dropoffLocation ||
-      formData.dropoff ||
-      formData.dropoff_location ||
-      formData.to ||
-      ''
-    ).trim();
-
-    const payloadData = {
-      ...formData,
-      pickupLocation: pickupVal,
-      pickup_location: pickupVal,
-      pickup: pickupVal,
-      dropoffLocation: dropoffVal,
-      dropoff_location: dropoffVal,
-      dropoff: dropoffVal,
-    };
-
     try {
       const webAppUrl = import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL || DEFAULT_GOOGLE_APPS_SCRIPT_URL;
       
@@ -91,40 +58,26 @@ export const useGoogleFormSubmit = () => {
         throw new Error('Google Apps Script URL not configured. Set VITE_GOOGLE_APPS_SCRIPT_URL in .env');
       }
 
-      console.log('Sending to Apps Script:', webAppUrl, payloadData);
+      console.log('Sending to Apps Script:', webAppUrl, formData);
 
       const response = await fetch(webAppUrl, {
         method: "POST",
         headers: {
           "Content-Type": "text/plain;charset=utf-8",
         },
-        body: JSON.stringify(payloadData),
+        body: JSON.stringify(formData),
       });
 
       console.log('Response status:', response.status);
 
-      let result = { success: true };
-      try {
-        const text = await response.text();
-        console.log('Response text:', text);
-        try {
-          result = JSON.parse(text);
-        } catch (jsonErr) {
-          if (response.ok) {
-            result = { success: true, message: 'Submitted successfully' };
-          } else {
-            result = { success: false, error: 'Server returned status ' + response.status };
-          }
-        }
-      } catch (readErr) {
-        console.warn('Could not read response body:', readErr);
-      }
+      const result = await response.json();
+      console.log('Response data:', result);
 
       if (result.success) {
         setSubmitStatus('success');
         return { 
           success: true, 
-          whatsappUrl: `https://wa.me/${siteConfig.contact.whatsapp}?text=${buildWhatsAppMessage(payloadData)}` 
+          whatsappUrl: `https://wa.me/${siteConfig.contact.whatsapp}?text=${buildWhatsAppMessage(formData)}` 
         };
       } else {
         throw new Error(result.error || 'Submission failed');

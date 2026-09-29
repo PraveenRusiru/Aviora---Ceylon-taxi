@@ -402,22 +402,6 @@ const BookingForm = ({ isOpen, onClose, onSuccess, inline = false }) => {
     });
   };
 
-  useEffect(() => {
-    if (typeof window !== 'undefined' && window.location.search) {
-      const params = new URLSearchParams(window.location.search);
-      const pickupParam = params.get('pickup') || params.get('pickupLocation') || params.get('from');
-      const dropoffParam = params.get('dropoff') || params.get('dropoffLocation') || params.get('to');
-      const vehicleParam = params.get('vehicle') || params.get('vehicleType');
-
-      setFormData(prev => ({
-        ...prev,
-        ...(pickupParam ? { pickupLocation: pickupParam } : {}),
-        ...(dropoffParam ? { dropoffLocation: dropoffParam } : {}),
-        ...(vehicleParam ? { vehicleType: vehicleParam } : {}),
-      }));
-    }
-  }, []);
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     
