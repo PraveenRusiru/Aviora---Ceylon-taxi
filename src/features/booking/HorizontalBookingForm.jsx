@@ -17,7 +17,7 @@ const timeOptions = Array.from({ length: 24 }, (_, i) =>
   )
 ).sort();
 
-const passengerOptions = Array.from({ length: 15 }, (_, i) => ({
+const passengerOptions = Array.from({ length: 10 }, (_, i) => ({
   value: String(i + 1),
   label: `${i + 1} ${i === 0 ? 'Passenger' : 'Passengers'}`,
 }));

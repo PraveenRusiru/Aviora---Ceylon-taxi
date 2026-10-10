@@ -45,7 +45,7 @@ const coreValues = [
   {
     icon: Car,
     title: 'Modern Fleet Standards',
-    desc: 'From comfortable sedans (4 pax) and mini cars (3 pax) to 7 & 11-passenger KDH vans and SUVs (4 pax) — all equipped with high-performance AC and complimentary WiFi.',
+    desc: 'From comfortable sedans and spacious mini-cars to 8-passenger vans and luxury SUVs — all equipped with high-performance AC and complimentary WiFi.',
   },
   {
     icon: Compass,

@@ -73,6 +73,8 @@ const Home = () => {
         {/* 3rd Section: Special Safari Tours highlighting Yala, Wilpattu & Udawalawe */}
         <SafariShowcaseSection />
 
+        <CustomerFeedbackSection />
+
         <PopularAirportRoutes />
 
         <ServicesGrid 
@@ -94,8 +96,6 @@ const Home = () => {
         />
 
         <TouristFAQSection />
-
-        <CustomerFeedbackSection />
 
         <section className="py-16 lg:py-20 bg-slate-50" aria-labelledby="contact-heading">
           <Container>

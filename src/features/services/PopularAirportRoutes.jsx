@@ -109,26 +109,22 @@ const PopularAirportRoutes = ({ className = '' }) => {
   const [selectedVehicle, setSelectedVehicle] = useState('sedan');
 
   const getPrice = (route) => {
-    if (selectedVehicle === 'miniCar') return route.priceMiniCar || Math.round(route.priceSedan * 0.9);
-    if (selectedVehicle === 'vanFlatRoof' || selectedVehicle === 'van') return route.priceVan;
-    if (selectedVehicle === 'vanHighRoof') return Math.round((route.priceVan || route.priceSedan * 1.5) * 1.2);
+    if (selectedVehicle === 'van') return route.priceVan;
     if (selectedVehicle === 'suv') return route.priceSuv;
     return route.priceSedan;
   };
 
   const getVehicleLabel = () => {
-    if (selectedVehicle === 'miniCar') return 'Mini Car (3 Pax)';
-    if (selectedVehicle === 'vanFlatRoof' || selectedVehicle === 'van') return 'Van KDH FLAT ROOF (7 Pax)';
-    if (selectedVehicle === 'vanHighRoof') return 'Van KDH high roof (11 Pax)';
-    if (selectedVehicle === 'suv') return 'SUV (4 Pax)';
-    return 'Sedan (4 Pax)';
+    if (selectedVehicle === 'van') return 'KDH Van (8 Pax)';
+    if (selectedVehicle === 'suv') return 'SUV (6 Pax)';
+    return 'Sedan (3 Pax)';
   };
 
   return (
     <section className={`py-16 lg:py-24 bg-slate-50 border-y border-slate-200/80 ${className}`} aria-labelledby="airport-routes-heading">
       <Container>
         <motion.div
-          className="text-center max-w-4xl mx-auto mb-12 lg:mb-16"
+          className="text-center max-w-3xl mx-auto mb-12 lg:mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -145,61 +141,39 @@ const PopularAirportRoutes = ({ className = '' }) => {
             Arrive stress-free with guaranteed meet & greet at Colombo Airport arrivals. All prices are fixed and include expressway tolls, fuel, parking, and driver allowances.
           </p>
 
-          <div className="mt-8 flex flex-wrap justify-center items-center gap-2 p-2 bg-white rounded-2xl border border-slate-200 shadow-sm">
+          <div className="mt-8 inline-flex items-center p-1.5 bg-white rounded-2xl border border-slate-200 shadow-sm">
             <button
               onClick={() => setSelectedVehicle('sedan')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
                 selectedVehicle === 'sedan'
                   ? 'bg-brand-900 text-white shadow-sm'
                   : 'text-slate-600 hover:text-brand-900'
               }`}
             >
               <Car className="h-4 w-4" aria-hidden="true" />
-              <span>Sedan (4 Pax)</span>
+              <span>Sedan (1-3 Pax)</span>
             </button>
             <button
-              onClick={() => setSelectedVehicle('miniCar')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-                selectedVehicle === 'miniCar'
-                  ? 'bg-brand-900 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-brand-900'
-              }`}
-            >
-              <Car className="h-4 w-4" aria-hidden="true" />
-              <span>Mini Car (3 Pax)</span>
-            </button>
-            <button
-              onClick={() => setSelectedVehicle('vanFlatRoof')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-                selectedVehicle === 'vanFlatRoof' || selectedVehicle === 'van'
+              onClick={() => setSelectedVehicle('van')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
+                selectedVehicle === 'van'
                   ? 'bg-brand-900 text-white shadow-sm'
                   : 'text-slate-600 hover:text-brand-900'
               }`}
             >
               <Users className="h-4 w-4" aria-hidden="true" />
-              <span>Van KDH FLAT ROOF (7 Pax)</span>
-            </button>
-            <button
-              onClick={() => setSelectedVehicle('vanHighRoof')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-                selectedVehicle === 'vanHighRoof'
-                  ? 'bg-brand-900 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-brand-900'
-              }`}
-            >
-              <Users className="h-4 w-4" aria-hidden="true" />
-              <span>Van KDH high roof (11 Pax)</span>
+              <span>Spacious Van (4-8 Pax)</span>
             </button>
             <button
               onClick={() => setSelectedVehicle('suv')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
                 selectedVehicle === 'suv'
                   ? 'bg-brand-900 text-white shadow-sm'
                   : 'text-slate-600 hover:text-brand-900'
               }`}
             >
               <Shield className="h-4 w-4" aria-hidden="true" />
-              <span>SUV (4 Pax)</span>
+              <span>Premium SUV (1-5 Pax)</span>
             </button>
           </div>
         </motion.div>

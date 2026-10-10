@@ -13,9 +13,9 @@ const VehicleSelector = ({ selectedVehicle, onSelectVehicle, className = '' }) =
   return (
     <fieldset className={`${className}`} role="radiogroup" aria-label="Select vehicle type">
       <legend className="sr-only">Vehicle Type</legend>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {vehicleTypes.map((vehicle) => {
-          const Icon = vehicleIcons[vehicle.icon] || Car;
+          const Icon = vehicleIcons[vehicle.icon];
           const isSelected = selectedVehicle === vehicle.id;
 
           return (
@@ -89,7 +89,7 @@ const VehicleSelector = ({ selectedVehicle, onSelectVehicle, className = '' }) =
         })}
       </div>
 
-      <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs text-slate-500" aria-hidden="true">
+      <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs text-slate-500" aria-hidden="true">
         {vehicleTypes.map((vehicle) => (
           <div key={vehicle.id} className="text-center p-2">
             <p className="font-medium text-slate-700">{vehicle.name}</p>
