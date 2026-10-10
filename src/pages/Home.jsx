@@ -73,6 +73,7 @@ const Home = () => {
         {/* 3rd Section: Special Safari Tours highlighting Yala, Wilpattu & Udawalawe */}
         <SafariShowcaseSection />
 
+        {/* Customer Feedback Section */}
         <CustomerFeedbackSection />
 
         <PopularAirportRoutes />
