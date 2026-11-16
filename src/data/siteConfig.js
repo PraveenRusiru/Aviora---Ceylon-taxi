@@ -41,7 +41,7 @@ export const siteConfig = {
   },
   whatsapp: {
     defaultMessage:
-      "Hello Ceylon Taxi! I am planning a trip to Sri Lanka and would like to check prices and availability.",
+      "Hello Aviora Ceylon! I am planning a trip to Sri Lanka and would like to check prices and availability.",
   },
   navLinks: [
     { label: "Home", href: "/" },
@@ -83,14 +83,14 @@ export const siteConfig = {
     keywords:
       "sri lanka airport transfer, colombo airport taxi, private driver sri lanka, chauffeur hire sri lanka, cmb airport taxi to kandy, sri lanka tourist taxi, colombo to sigiriya taxi, english speaking driver sri lanka, hire car and driver sri lanka, colombo to ella taxi, colombo to galle taxi",
     ogImage: "/images/og-default.jpg",
-    twitterHandle: "@ceylontaxi",
+    twitterHandle: "@avioraceylon",
   },
   business: {
     type: "TaxiService",
     additionalType: "https://schema.org/TravelAgency",
     name: "Aviora Ceylon",
-    alternateName: "Aviora Ceylon Taxi",
-    url: "https://ceylontaxi.lk",
+    alternateName: "Aviora Travels",
+    url: "https://avioraceylon.com",
     telephone: "+94-78-828-7338",
     email: "avioraceylon@gmail.com",
     address: {

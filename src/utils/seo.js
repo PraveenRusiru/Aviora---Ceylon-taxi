@@ -1,6 +1,6 @@
 import { siteConfig } from '../data/siteConfig';
 
-const siteUrl = siteConfig.business?.url || 'https://ceylontaxi.lk';
+const siteUrl = siteConfig.business?.url || 'https://avioraceylon.com';
 
 // ─── Business / Local Schema ────────────────────────────────────────────────
 
@@ -11,12 +11,12 @@ export const buildLocalBusinessSchema = (overrides = {}) => {
     '@type': ['TaxiService', 'TravelAgency'],
     '@id': `${business.url}/#business`,
     name: business.name,
-    alternateName: business.alternateName || 'Aviora Ceylon Taxi',
+    alternateName: business.alternateName || 'Aviora Travels',
     description: siteConfig.company.description,
     url: business.url,
     telephone: business.telephone,
     email: business.email,
-    logo: `${business.url}/favicon.svg`,
+    logo: `${business.url}/logo.svg`,
     image: `${business.url}${siteConfig.seo.ogImage}`,
     address: {
       '@type': 'PostalAddress',
@@ -318,7 +318,7 @@ export const generateMetaTags = (pageData = {}) => {
   const brand = siteConfig.company.name;
   const searchDescription = (description || siteDescription).replace(/\s+/g, ' ').trim().slice(0, 160);
 
-  // Fix: Prevent double brand name in title (e.g. "... | Ceylon Taxi | Ceylon Taxi")
+  // Fix: Prevent double brand name in title (e.g. "... | Aviora Ceylon | Aviora Ceylon")
   const makeTitle = (t) => {
     if (!t) return siteTitle;
     return t.includes(brand) ? t : `${t} | ${brand}`;

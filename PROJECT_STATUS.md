@@ -1,7 +1,7 @@
 # Ceylon Taxi - Travel & Taxi Service Web App
 
 ## Project Overview
-Building a modern, SEO-optimized, highly responsive travel and taxi service web application inspired by ceylontaxi.lk (layout/CTA style only).
+Building a modern, SEO-optimized, highly responsive travel and private chauffeur service web application for Aviora Ceylon (avioraceylon.com).
 
 **Tech Stack:** React (Vite) + Tailwind CSS + Lucide React + Framer Motion
 

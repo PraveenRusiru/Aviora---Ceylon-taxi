@@ -65,15 +65,15 @@ const AboutUs = () => {
     const aboutPageSchema = {
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
-      '@id': 'https://ceylontaxi.lk/about/#webpage',
-      url: 'https://ceylontaxi.lk/about',
+      '@id': 'https://avioraceylon.com/about/#webpage',
+      url: 'https://avioraceylon.com/about',
       name: 'About Aviora Ceylon — Sri Lanka Private Drivers & Chauffeur Tours',
       description: 'Learn about Aviora Ceylon (Aviora Travels Pvt Ltd), Sri Lanka’s premier licensed private driver service for airport transfers, wildlife safaris, and custom island tours.',
       publisher: {
         '@type': 'Organization',
         name: siteConfig.company.name,
         legalName: siteConfig.company.legalName,
-        logo: 'https://ceylontaxi.lk/favicon.svg',
+        logo: 'https://avioraceylon.com/logo.svg',
       },
     };
     injectJsonLd(aboutPageSchema);

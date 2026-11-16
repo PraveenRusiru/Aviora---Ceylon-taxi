@@ -43,7 +43,7 @@ const CustomerFeedbackSection = () => {
             Customer <span className="text-gold-400">Feedback</span>
           </h2>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-            Genuine moments from international travelers who explored Sri Lanka with Ceylon Taxi.
+            Genuine moments from international travelers who explored Sri Lanka with Aviora Ceylon.
           </p>
         </motion.div>
       </Container>

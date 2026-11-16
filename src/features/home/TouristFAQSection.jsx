@@ -7,7 +7,7 @@ import { siteConfig } from '../../data/siteConfig';
 export const touristFaqs = [
   {
     q: 'How do I meet my private driver at Colombo Airport (CMB)?',
-    a: 'After clearing immigration, baggage claim, and customs, walk through into the arrival lobby. Your Ceylon Taxi chauffeur will be waiting right at the exit gate holding a personalized name board with your name. We also send your driver’s name, photo, vehicle details, and WhatsApp number 24 hours before your flight lands.',
+    a: 'After clearing immigration, baggage claim, and customs, walk through into the arrival lobby. Your Aviora Ceylon chauffeur will be waiting right at the exit gate holding a personalized name board with your name. We also send your driver’s name, photo, vehicle details, and WhatsApp number 24 hours before your flight lands.',
     category: 'Airport Arrival',
   },
   {
@@ -17,7 +17,7 @@ export const touristFaqs = [
   },
   {
     q: 'Are expressway tolls, fuel, and parking fees included in the price?',
-    a: 'Yes, 100% all-inclusive. All rates on Ceylon Taxi include expressway and highway toll tickets (Katunayake Expressway, Central Expressway, Southern Expressway), fuel, airport parking fees, and driver allowances. The price you see is the exact price you pay—no hidden fees or unexpected extras.',
+    a: 'Yes, 100% all-inclusive. All rates on Aviora Ceylon include expressway and highway toll tickets (Katunayake Expressway, Central Expressway, Southern Expressway), fuel, airport parking fees, and driver allowances. The price you see is the exact price you pay—no hidden fees or unexpected extras.',
     category: 'Transparent Pricing',
   },
   {
@@ -42,7 +42,7 @@ export const touristFaqs = [
   },
   {
     q: 'Why should I pre-book a private driver instead of taking a street taxi or PickMe/Uber at CMB?',
-    a: 'After a long flight, finding a reliable ride at the airport can be exhausting. On-demand app drivers often cancel long-distance trips to Kandy, Galle, or Sigiriya, or demand higher cash rates outside the app. Pre-booking with Ceylon Taxi ensures a guaranteed modern AC vehicle with sufficient luggage space, an English-speaking vetted driver waiting at the terminal, and fixed upfront pricing with no surge rates.',
+    a: 'After a long flight, finding a reliable ride at the airport can be exhausting. On-demand app drivers often cancel long-distance trips to Kandy, Galle, or Sigiriya, or demand higher cash rates outside the app. Pre-booking with Aviora Ceylon ensures a guaranteed modern AC vehicle with sufficient luggage space, an English-speaking vetted driver waiting at the terminal, and fixed upfront pricing with no surge rates.',
     category: 'Booking Advice',
   },
 ];

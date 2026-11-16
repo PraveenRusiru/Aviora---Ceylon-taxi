@@ -193,7 +193,7 @@ const PopularAirportRoutes = ({ className = '' }) => {
         >
           {popularAirportRoutesData.map((route) => {
             const price = getPrice(route);
-            const whatsappMsg = `Hello Ceylon Taxi! I would like to book an airport transfer from Colombo Airport (CMB) to ${route.destination} for ${getVehicleLabel()}. Please check availability.`;
+            const whatsappMsg = `Hello Aviora Ceylon! I would like to book an airport transfer from Colombo Airport (CMB) to ${route.destination} for ${getVehicleLabel()}. Please check availability.`;
 
             return (
               <motion.article

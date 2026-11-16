@@ -63,7 +63,7 @@ const WhyChooseUs = () => {
         >
           <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-100 text-brand-700 rounded-full text-sm font-semibold mb-4">
             <Star className="h-4 w-4" aria-hidden="true" />
-            Why Choose Ceylon Taxi
+            Why Choose Aviora Ceylon
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-brand-900 leading-tight mb-4">
             Trusted by thousands of{' '}

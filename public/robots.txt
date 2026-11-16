@@ -15,5 +15,5 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Host: https://ceylontaxi.lk
-Sitemap: https://ceylontaxi.lk/sitemap.xml
+Host: https://avioraceylon.com
+Sitemap: https://avioraceylon.com/sitemap.xml

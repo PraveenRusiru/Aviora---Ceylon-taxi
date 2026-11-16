@@ -43,7 +43,7 @@ const safariPerks = [
 
 const SafariShowcaseSection = ({ className = '' }) => {
   const getWhatsAppBookingLink = (parkName) => {
-    const text = `Hello Ceylon Taxi! I am interested in booking a Safari Tour to ${parkName}. Could you please provide vehicle options, jeep availability, and package prices?`;
+    const text = `Hello Aviora Ceylon! I am interested in booking a Safari Tour to ${parkName}. Could you please provide vehicle options, jeep availability, and package prices?`;
     return `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(text)}`;
   };
 
@@ -124,7 +124,7 @@ const SafariShowcaseSection = ({ className = '' }) => {
               <div className="relative aspect-[16/10] overflow-hidden">
                 <img
                   src={park.coverImage}
-                  alt={`${park.name} safari with Ceylon Taxi`}
+                  alt={`${park.name} safari with Aviora Ceylon`}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />

@@ -198,7 +198,7 @@ const PackagesGrid = ({
                     asChild
                   >
                     <a
-                      href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent('Hi Ceylon Taxi, I would like to design a custom tour itinerary for Sri Lanka.')}`}
+                      href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent('Hi Aviora Ceylon, I would like to design a custom tour itinerary for Sri Lanka.')}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -240,7 +240,7 @@ const PackagesGrid = ({
                     asChild
                   >
                     <a
-                      href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent('Hi Ceylon Taxi! I am interested in customizing a private Sri Lanka round tour. Could you help me with a quote and itinerary?')}`}
+                      href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent('Hi Aviora Ceylon! I am interested in customizing a private Sri Lanka round tour. Could you help me with a quote and itinerary?')}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

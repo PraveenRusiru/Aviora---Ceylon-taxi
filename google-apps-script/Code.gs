@@ -16,7 +16,7 @@ function doGet(e) {
     
     // Fetch values safely if sheet exists
     const rowCount = sheet ? sheet.getLastRow() : 0;
-    return createResponse(true, 'Ceylon Taxi Booking API is active. Total rows: ' + rowCount);
+    return createResponse(true, 'Aviora Ceylon Booking API is active. Total rows: ' + rowCount);
   } catch (err) {
     return createResponse(false, 'Failed to connect to sheet: ' + err.toString());
   }
@@ -249,8 +249,8 @@ function testBooking() {
         children: 1,
         luggage: '2',
         vehicleType: 'sedan',
-        whatsappNumber: '+94 77 123 4567',
-        contactNumber: '+94 77 123 4567',
+        whatsappNumber: '+94 78 828 7338',
+        contactNumber: '+94 78 828 7338',
         email: 'traveler@example.com',
         notes: 'Flight UL 504. Child baby seat requested please',
         specialRequests: 'Flight UL 504. Child baby seat requested please'

@@ -22,9 +22,9 @@ const Contact = () => {
 
   useEffect(() => {
     applyMetaTags({
-      title: '24/7 Sri Lanka Tourist Taxi Support & WhatsApp Booking | Ceylon Taxi',
-      description: 'Get in touch with Ceylon Taxi for instant airport transfer quotes, custom multi-day tour planning, or 24/7 tourist support via WhatsApp, phone, or email.',
-      keywords: 'sri lanka taxi contact, ceylon taxi whatsapp, colombo airport taxi phone number, private driver booking support, sri lanka travel inquiry',
+      title: '24/7 Sri Lanka Tourist Taxi Support & WhatsApp Booking | Aviora Ceylon',
+      description: 'Get in touch with Aviora Ceylon for instant airport transfer quotes, custom multi-day tour planning, or 24/7 tourist support via WhatsApp, phone, or email.',
+      keywords: 'sri lanka taxi contact, aviora ceylon whatsapp, colombo airport taxi phone number, private driver booking support, sri lanka travel inquiry',
       url: '/contact',
     });
     

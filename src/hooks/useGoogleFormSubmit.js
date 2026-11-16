@@ -5,7 +5,7 @@ const DEFAULT_GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfyc
 
 const buildWhatsAppMessage = (formData) => {
   const lines = [
-    '🚗 *New Booking Request - Ceylon Taxi*',
+    '🚗 *New Booking Request - Aviora Ceylon*',
     '',
     `📍 *Pickup:* ${formData.pickupLocation}`,
     `📍 *Drop-off:* ${formData.dropoffLocation}`,

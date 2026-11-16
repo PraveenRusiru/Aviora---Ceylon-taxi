@@ -4,13 +4,13 @@
 
   <!-- Hub Pages -->
   <url>
-    <loc>https://ceylontaxi.lk</loc>
+    <loc>https://avioraceylon.com</loc>
     <lastmod>2026-09-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/safari-tours</loc>
+    <loc>https://avioraceylon.com/safari-tours</loc>
     <lastmod>2026-09-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -21,37 +21,37 @@
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/services</loc>
+    <loc>https://avioraceylon.com/services</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/travel-packages</loc>
+    <loc>https://avioraceylon.com/travel-packages</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/things-to-do</loc>
+    <loc>https://avioraceylon.com/things-to-do</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/about</loc>
+    <loc>https://avioraceylon.com/about</loc>
     <lastmod>2026-09-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/book-now</loc>
+    <loc>https://avioraceylon.com/book-now</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/contact</loc>
+    <loc>https://avioraceylon.com/contact</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -59,45 +59,45 @@
 
   <!-- Services -->
   <url>
-    <loc>https://ceylontaxi.lk/services/airport-transfers</loc>
+    <loc>https://avioraceylon.com/services/airport-transfers</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Sri Lanka Airport Transfer Service - Colombo CMB Taxi</image:title>
       <image:caption>Private airport pickup and transfer from Bandaranaike International Airport (CMB) to all major Sri Lankan destinations</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/services/intercity-transfers</loc>
+    <loc>https://avioraceylon.com/services/intercity-transfers</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Sri Lanka Intercity Transfer - Private Car Service</image:title>
       <image:caption>Comfortable city-to-city private car transfers across Sri Lanka with English-speaking drivers</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/services/day-tours</loc>
+    <loc>https://avioraceylon.com/services/day-tours</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Sri Lanka Day Tours - Guided Excursions</image:title>
       <image:caption>Guided day tours to Sigiriya, Kandy, Galle and other top Sri Lankan attractions</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/services/chauffeur-hire</loc>
+    <loc>https://avioraceylon.com/services/chauffeur-hire</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Sri Lanka Chauffeur Hire - Multi-Day Private Driver</image:title>
       <image:caption>Hire an English-speaking private chauffeur for your entire Sri Lanka holiday</image:caption>
     </image:image>
@@ -105,89 +105,89 @@
 
   <!-- Travel Packages -->
   <url>
-    <loc>https://ceylontaxi.lk/travel-packages/sri-lanka-round-tour-3-days</loc>
+    <loc>https://avioraceylon.com/travel-packages/sri-lanka-round-tour-3-days</loc>
     <lastmod>2026-09-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>3-Day Sri Lanka Highlights Round Tour - Galle & Ella</image:title>
       <image:caption>Short 3-day circular tour of Galle Dutch Fort, Mirissa beach, and Ella Nine Arch Bridge with private driver</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/travel-packages/sri-lanka-round-tour-5-days</loc>
+    <loc>https://avioraceylon.com/travel-packages/sri-lanka-round-tour-5-days</loc>
     <lastmod>2026-09-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>5-Day Sri Lanka Classic Round Tour - Sigiriya, Kandy & Nuwara Eliya</image:title>
       <image:caption>Classic 5-day private round tour covering Sigiriya Lion Rock, Dambulla Caves, Matale, Kandy, Nuwara Eliya & Colombo</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/travel-packages/sri-lanka-round-tour-7-days</loc>
+    <loc>https://avioraceylon.com/travel-packages/sri-lanka-round-tour-7-days</loc>
     <lastmod>2026-09-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>7-Day Sri Lanka Heritage, Wildlife & South Coast Round Tour</image:title>
       <image:caption>Comprehensive 7-day circular tour from Anuradhapura and Sigiriya to Kandy, Nuwara Eliya, Kataragama, Hikkaduwa and Galle</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/travel-packages/sri-lanka-round-tour-10-days</loc>
+    <loc>https://avioraceylon.com/travel-packages/sri-lanka-round-tour-10-days</loc>
     <lastmod>2026-09-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>10-Day Sri Lanka Grand Island Round Tour</image:title>
       <image:caption>Grand 10-day tour across Negombo, Anuradhapura, Polonnaruwa, Sigiriya, Kandy, Nuwara Eliya, Yala Safari, Mirissa, Galle and Ratnapura</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/travel-packages/cultural-triangle-explorer</loc>
+    <loc>https://avioraceylon.com/travel-packages/cultural-triangle-explorer</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Cultural Triangle Explorer Tour Package</image:title>
       <image:caption>Multi-day guided tour of Sri Lanka's Cultural Triangle including Sigiriya, Dambulla, Polonnaruwa and Anuradhapura</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/travel-packages/south-coast-wildlife</loc>
+    <loc>https://avioraceylon.com/travel-packages/south-coast-wildlife</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>South Coast & Wildlife Safari Package</image:title>
       <image:caption>Explore Sri Lanka's southern coast with Yala safari, whale watching, and Galle Fort</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/travel-packages/hill-country-tea-trails</loc>
+    <loc>https://avioraceylon.com/travel-packages/hill-country-tea-trails</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Hill Country Tea Trails Tour Package</image:title>
       <image:caption>Journey through Sri Lanka's scenic hill country including Kandy, Nuwara Eliya, and Ella</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/travel-packages/northern-heritage-islands</loc>
+    <loc>https://avioraceylon.com/travel-packages/northern-heritage-islands</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Northern Heritage & Islands Tour Package</image:title>
       <image:caption>Discover Jaffna, the northern islands, and ancient kingdoms of Anuradhapura</image:caption>
     </image:image>
@@ -195,111 +195,111 @@
 
   <!-- Things To Do / Activities -->
   <url>
-    <loc>https://ceylontaxi.lk/things-to-do/sigiriya-rock-fortress</loc>
+    <loc>https://avioraceylon.com/things-to-do/sigiriya-rock-fortress</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Sigiriya Rock Fortress - UNESCO World Heritage Site</image:title>
       <image:caption>Climb the ancient Sigiriya Rock Fortress, a UNESCO World Heritage Site in central Sri Lanka</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/things-to-do/yala-national-park-safari</loc>
+    <loc>https://avioraceylon.com/things-to-do/yala-national-park-safari</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Yala National Park Safari</image:title>
       <image:caption>Spot leopards, elephants and exotic wildlife on a guided safari at Yala National Park</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/things-to-do/mirissa-whale-watching</loc>
+    <loc>https://avioraceylon.com/things-to-do/mirissa-whale-watching</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Mirissa Whale Watching Tour</image:title>
       <image:caption>Blue whale and dolphin watching tours off the coast of Mirissa, southern Sri Lanka</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/things-to-do/ella-hike-nine-arches</loc>
+    <loc>https://avioraceylon.com/things-to-do/ella-hike-nine-arches</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Ella Nine Arches Bridge Hike</image:title>
       <image:caption>Hike to the iconic Nine Arches Bridge in Ella, set among lush tea plantations</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/things-to-do/galle-fort-walking-tour</loc>
+    <loc>https://avioraceylon.com/things-to-do/galle-fort-walking-tour</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Galle Fort Walking Tour</image:title>
       <image:caption>Walk through the historic Dutch-colonial Galle Fort, a UNESCO World Heritage Site</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/things-to-do/nuwara-eliya-tea-factory-tour</loc>
+    <loc>https://avioraceylon.com/things-to-do/nuwara-eliya-tea-factory-tour</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Nuwara Eliya Tea Factory Tour</image:title>
       <image:caption>Visit a working Ceylon tea factory in the hills of Nuwara Eliya and taste fresh tea</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/things-to-do/horton-plains-worlds-end</loc>
+    <loc>https://avioraceylon.com/things-to-do/horton-plains-worlds-end</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Horton Plains World's End Hike</image:title>
       <image:caption>Trek to the dramatic World's End cliff edge at Horton Plains National Park</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/things-to-do/udawalawe-elephant-safari</loc>
+    <loc>https://avioraceylon.com/things-to-do/udawalawe-elephant-safari</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Udawalawe Elephant Safari</image:title>
       <image:caption>See wild elephants in their natural habitat at Udawalawe National Park</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/things-to-do/kandy-temple-tooth-cultural-show</loc>
+    <loc>https://avioraceylon.com/things-to-do/kandy-temple-tooth-cultural-show</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Kandy Temple of the Tooth & Cultural Show</image:title>
       <image:caption>Visit the sacred Temple of the Tooth Relic and enjoy traditional Kandyan dance performance</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://ceylontaxi.lk/things-to-do/dambulla-cave-temple</loc>
+    <loc>https://avioraceylon.com/things-to-do/dambulla-cave-temple</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ceylontaxi.lk/favicon.svg</image:loc>
+      <image:loc>https://avioraceylon.com/logo.svg</image:loc>
       <image:title>Dambulla Cave Temple</image:title>
       <image:caption>Explore the ancient Dambulla Cave Temple with its stunning Buddhist murals and statues</image:caption>
     </image:image>

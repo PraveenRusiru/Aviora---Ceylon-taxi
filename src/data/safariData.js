@@ -206,7 +206,7 @@ export const safariTourPackages = [
 
 export const safariFaqs = [
   {
-    question: 'What is included in Ceylon Taxi’s Safari Tours?',
+    question: 'What is included in Aviora Ceylon’s Safari Tours?',
     answer: 'Every safari booking includes private, air-conditioned door-to-door taxi transfer from your hotel or airport, a reserved 4x4 open-top safari jeep with elevated seating, a licensed national park wildlife tracker/driver, all road tolls and fuel, and assistance with park entrance ticketing.',
   },
   {
@@ -219,7 +219,7 @@ export const safariFaqs = [
   },
   {
     question: 'Can you pick us up from our beach resort or Ella hotel?',
-    answer: 'Yes! Ceylon Taxi provides seamless door-to-door transfers islandwide. We regularly pick up travelers from Galle, Mirissa, Weligama, Tangalle, Bentota, Ella, Kandy, Colombo, and Bandaranaike Airport (CMB) directly to the park gate and back.',
+    answer: 'Yes! Aviora Ceylon provides seamless door-to-door transfers islandwide. We regularly pick up travelers from Galle, Mirissa, Weligama, Tangalle, Bentota, Ella, Kandy, Colombo, and Bandaranaike Airport (CMB) directly to the park gate and back.',
   },
   {
     question: 'What should we wear and bring on a safari?',

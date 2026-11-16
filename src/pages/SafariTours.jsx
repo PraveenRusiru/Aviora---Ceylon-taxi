@@ -32,7 +32,7 @@ const SafariTours = () => {
 
   useEffect(() => {
     applyMetaTags({
-      title: 'Sri Lanka Safari Tours | Yala, Wilpattu & Udawalawe Safari Packages | Ceylon Taxi',
+      title: 'Sri Lanka Safari Tours | Yala, Wilpattu & Udawalawe Safari Packages | Aviora Ceylon',
       description: 'Book private Sri Lanka safari tours to Yala, Wilpattu, and Udawalawe National Parks. Door-to-door hotel transfers, custom 4x4 open safari jeeps, certified wildlife trackers, and all-inclusive transparent rates.',
       keywords: 'sri lanka safari tours, yala national park safari jeep, udawalawe elephant safari taxi, wilpattu leopard safari, yala safari from galle, yala safari from ella, sri lanka wildlife packages, safari taxi transfer sri lanka',
       url: '/safari-tours',
@@ -56,12 +56,12 @@ const SafariTours = () => {
     : safariTourPackages.filter(pkg => pkg.park.toLowerCase().includes(selectedParkFilter.toLowerCase()));
 
   const getWhatsAppPackageLink = (pkgTitle) => {
-    const text = `Hello Ceylon Taxi! I am interested in booking the "${pkgTitle}". Could you please check availability and confirm pickup details?`;
+    const text = `Hello Aviora Ceylon! I am interested in booking the "${pkgTitle}". Could you please check availability and confirm pickup details?`;
     return `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(text)}`;
   };
 
   const getWhatsAppParkLink = (parkName) => {
-    const text = `Hello Ceylon Taxi! I want to organize a safari trip to ${parkName} with private taxi transfer and a 4x4 safari jeep. Could you provide a quote?`;
+    const text = `Hello Aviora Ceylon! I want to organize a safari trip to ${parkName} with private taxi transfer and a 4x4 safari jeep. Could you provide a quote?`;
     return `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(text)}`;
   };
 
@@ -105,7 +105,7 @@ const SafariTours = () => {
 
               <div className="flex flex-wrap items-center gap-4">
                 <a
-                  href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent("Hello Ceylon Taxi! I would like to inquire about booking a Safari Tour in Sri Lanka.")}`}
+                  href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent("Hello Aviora Ceylon! I would like to inquire about booking a Safari Tour in Sri Lanka.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl transition-colors shadow-lg text-sm sm:text-base"
@@ -433,18 +433,18 @@ const SafariTours = () => {
           </Container>
         </section>
 
-        {/* Why Book Safari with Ceylon Taxi */}
+        {/* Why Book Safari with Aviora Ceylon */}
         <section className="py-16 sm:py-20 bg-brand-900 text-white" aria-labelledby="why-safari-heading">
           <Container>
             <div className="text-center max-w-3xl mx-auto mb-14">
               <span className="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-semibold uppercase tracking-wider mb-3 border border-gold-400/30">
-                The Ceylon Taxi Safari Advantage
+                The Aviora Ceylon Safari Advantage
               </span>
               <h2 id="why-safari-heading" className="text-3xl sm:text-4xl font-display font-bold text-white mb-4">
                 Why Travelers Trust Us for Wildlife Safaris
               </h2>
               <p className="text-slate-300 text-base sm:text-lg">
-                Unlike random taxi drivers or unvetted street safari vendors, Ceylon Taxi operates a seamless, professional safari coordination service.
+                Unlike random taxi drivers or unvetted street safari vendors, Aviora Ceylon operates a seamless, professional safari coordination service.
               </p>
             </div>
 
@@ -547,7 +547,7 @@ const SafariTours = () => {
                   <p className="text-xs sm:text-sm text-slate-600">Our safari team responds within minutes on WhatsApp 24/7.</p>
                 </div>
                 <a
-                  href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent("Hello Ceylon Taxi! I have a question regarding booking a Sri Lanka safari.")}`}
+                  href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent("Hello Aviora Ceylon! I have a question regarding booking a Sri Lanka safari.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-lg text-sm transition-colors shrink-0"
@@ -572,7 +572,7 @@ const SafariTours = () => {
               </p>
               <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                 <a
-                  href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent("Hello Ceylon Taxi! I'd like to book a Safari Tour for my upcoming trip.")}`}
+                  href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent("Hello Aviora Ceylon! I'd like to book a Safari Tour for my upcoming trip.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-7 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-base transition-colors shadow-lg"
