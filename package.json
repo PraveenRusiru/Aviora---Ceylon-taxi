@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "rm -rf dist && vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:seo": "node scripts/verify-seo.mjs"
   },
   "dependencies": {
     "@googlemaps/js-api-loader": "^2.1.1",

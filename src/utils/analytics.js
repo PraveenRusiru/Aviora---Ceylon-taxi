@@ -3,16 +3,14 @@ export const trackEvent = (eventName, parameters = {}) => {
 
   if (window.gtag) {
     window.gtag('event', eventName, parameters);
-  }
-
-  if (window.dataLayer) {
+  } else if (window.dataLayer) {
     window.dataLayer.push({
       event: eventName,
       ...parameters,
     });
   }
 
-  console.log('[Analytics]', eventName, parameters);
+
 };
 
 export const trackPageView = (path, title) => {
@@ -31,8 +29,6 @@ export const trackBookingStart = (vehicleType) => {
 export const trackBookingSubmit = (formData, success) => {
   trackEvent('booking_submit', {
     vehicle_type: formData.vehicleType,
-    pickup_location: formData.pickupLocation,
-    dropoff_location: formData.dropoffLocation,
     success,
   });
 };
@@ -42,8 +38,7 @@ export const trackWhatsAppClick = (context, bookingData = null) => {
     context,
     ...(bookingData && {
       vehicle_type: bookingData.vehicleType,
-      pickup_location: bookingData.pickupLocation,
-    }),
+      }),
   });
 };
 

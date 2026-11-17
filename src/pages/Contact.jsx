@@ -1,3 +1,4 @@
+import { trackWhatsAppClick } from '../utils/analytics';
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Clock, MessageSquare, Send, CheckCircle } from 'lucide-react';
@@ -65,7 +66,6 @@ const Contact = () => {
   };
 
   const validateForm = () => {
-    const newErrors = {};
     let isValid = true;
     
     Object.keys(formData).forEach(field => {
@@ -73,7 +73,6 @@ const Contact = () => {
       if (!error) isValid = false;
     });
     
-    setErrors(newErrors);
     setTouched(Object.keys(formData).reduce((acc, key) => ({ ...acc, [key]: true }), {}));
     return isValid;
   };
@@ -85,11 +84,18 @@ const Contact = () => {
     
     setSubmitStatus('submitting');
     
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    const message = `Hello Aviora Ceylon!
+Name: ${formData.name}
+Email: ${formData.email}
+Phone: ${formData.phone}
+Subject: ${formData.subject}
+
+${formData.message}`;
+    window.open(`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    trackWhatsAppClick('contact_form');
     
     setSubmitStatus('success');
     setShowSuccessModal(true);
-    setFormData({ name: '', email: '', phone: '', subject: 'general', message: '' });
     setErrors({});
     setTouched({});
   };
@@ -258,7 +264,7 @@ const Contact = () => {
                       leftIcon={<Send className="h-5 w-5" />}
                       className="min-h-[52px]"
                     >
-                      Send Message
+                      Continue in WhatsApp
                     </Button>
                     <Button
                       type="button"
@@ -418,7 +424,7 @@ const Contact = () => {
       <Modal
         isOpen={showSuccessModal}
         onClose={handleReset}
-        title="Message Sent!"
+        title="Continue in WhatsApp"
         description="We'll get back to you within 24 hours"
         size="md"
       >
@@ -432,7 +438,7 @@ const Contact = () => {
             <CheckCircle className="h-8 w-8 text-emerald-500" aria-hidden="true" />
           </motion.div>
           <h3 className="text-xl font-semibold text-brand-900 mb-2">Thank You!</h3>
-          <p className="text-slate-600 mb-6">Your message has been sent successfully. Our team will respond within 24 hours.</p>
+          <p className="text-slate-600 mb-6">Your enquiry is ready in WhatsApp. Press Send there to deliver it to our team. If WhatsApp did not open, use the WhatsApp contact link on this page.</p>
           <Button variant="primary" onClick={handleReset}>
             Close
           </Button>

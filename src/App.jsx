@@ -1,5 +1,8 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Suspense, lazy, useLayoutEffect } from 'react';
+import { applyMetaTags, removeAllDynamicJsonLd } from './utils/seo';
+import { trackWhatsAppClick } from './utils/analytics';
+import { publicPages } from './data/seoPages';
 import { ErrorBoundary } from './components/ui';
 
 const Home = lazy(() => import('./pages/Home'));
@@ -44,21 +47,35 @@ const NotFound = () => (
 function ScrollToTop() {
   const { pathname } = useLocation();
   useLayoutEffect(() => {
+    document.documentElement.dataset.appReady = 'true';
+    removeAllDynamicJsonLd();
+    const page = publicPages.find(page => page.url === pathname.replace(/\/$/, '') || (page.url === '/' && pathname === '/'));
+    applyMetaTags(page || { title: 'Page Not Found', description: 'The requested page could not be found.', url: pathname, noindex: true });
     window.history.scrollRestoration = 'manual';
     const previousScrollBehavior = document.documentElement.style.scrollBehavior;
     document.documentElement.style.scrollBehavior = 'auto';
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
 
-    requestAnimationFrame(() => {
+    const onClick = (event) => {
+      const anchor = event.target.closest?.('a[href]');
+      if (anchor && new URL(anchor.href).hostname === 'wa.me') trackWhatsAppClick('link');
+    };
+    document.addEventListener('click', onClick);
+    const frame = requestAnimationFrame(() => {
       document.documentElement.style.scrollBehavior = previousScrollBehavior;
     });
+    return () => {
+      cancelAnimationFrame(frame);
+      document.documentElement.style.scrollBehavior = previousScrollBehavior;
+      document.removeEventListener('click', onClick);
+    };
   }, [pathname]);
   return null;
 }
 
-function App() {
+function App({ Router = BrowserRouter, routerProps = {} }) {
   return (
-    <BrowserRouter>
+    <Router {...routerProps}>
       <ScrollToTop />
       <ErrorBoundary>
         <Suspense fallback={<LoadingFallback />}>
@@ -78,7 +95,7 @@ function App() {
           </Routes>
         </Suspense>
       </ErrorBoundary>
-    </BrowserRouter>
+    </Router>
   );
 }
 

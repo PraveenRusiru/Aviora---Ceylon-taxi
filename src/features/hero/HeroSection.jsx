@@ -7,7 +7,7 @@ const HeroSection = ({ onBookingSuccess }) => {
   return (
     <section className="relative min-h-screen flex items-center justify-center" aria-labelledby="hero-title">
       <HeroVideo
-        poster="/images/hero-poster.jpg"
+        poster="/images/og-default.jpg"
         src={heroVideo}
       />
 

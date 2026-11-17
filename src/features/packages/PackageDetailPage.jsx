@@ -70,6 +70,7 @@ const PackageDetailPage = () => {
       applyMetaTags({
         title: `${pkg.title} - Sri Lanka Tour Package with Private Driver`,
         description: pkg.overview,
+        image: pkg.thumbnail,
         keywords: `${pkg.title.toLowerCase()}, sri lanka tour package, sri lanka private driver tour, ${pkg.route.slice(0, 4).join(', ')} tour`,
         url: `/travel-packages/${slug}`,
       });

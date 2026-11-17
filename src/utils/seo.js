@@ -26,11 +26,6 @@ export const buildLocalBusinessSchema = (overrides = {}) => {
       postalCode: business.address.postalCode,
       addressCountry: business.address.addressCountry,
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: business.geo.latitude,
-      longitude: business.geo.longitude,
-    },
     openingHours: business.openingHours,
     priceRange: business.priceRange,
     currenciesAccepted: business.currenciesAccepted,
@@ -43,14 +38,7 @@ export const buildLocalBusinessSchema = (overrides = {}) => {
       '@type': 'Audience',
       audienceType: 'International Tourists & Travelers visiting Sri Lanka',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: business.rating?.ratingValue || '4.9',
-      reviewCount: business.rating?.reviewCount || '250',
-      bestRating: '5',
-      worstRating: '1',
-    },
-    sameAs: Object.values(siteConfig.social),
+    sameAs: Object.values(siteConfig.social).filter(Boolean),
     knowsAbout: [
       'Sri Lanka airport transfers',
       'Colombo Bandaranaike International Airport (CMB) taxis',
@@ -71,13 +59,14 @@ export const buildTourSchema = (tourData) => {
     '@type': 'TouristTrip',
     name: tourData.title,
     description: tourData.overview || tourData.summary,
-    image: tourData.image || tourData.thumbnail || tourData.images?.[0],
-    offers: {
-      '@type': 'Offer',
-      price: tourData.priceCue?.match(/[\d,]+/)?.[0]?.replace(',', '') || '0',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-    },
+    image: new URL(tourData.image || tourData.thumbnail || siteConfig.seo.ogImage, siteUrl).href,
+    ...(tourData.priceCue?.match(/\$([\d,]+)/) && {
+      offers: {
+        '@type': 'Offer',
+        price: tourData.priceCue.match(/\$([\d,]+)/)[1].replaceAll(',', ''),
+        priceCurrency: 'USD',
+      },
+    }),
     itinerary: {
       '@type': 'ItemList',
       itemListElement: tourData.route?.map((location, index) => ({
@@ -147,12 +136,7 @@ export const buildProductSchema = (serviceData) => {
       telephone: siteConfig.business.telephone,
     },
     areaServed: siteConfig.business.areaServed,
-    offers: {
-      '@type': 'Offer',
-      price: serviceData.basePrice || '0',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-    },
+
   };
 };
 
@@ -267,14 +251,6 @@ export const buildWebSiteSchema = () => {
     publisher: {
       '@id': `${siteUrl}/#organization`,
     },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${siteUrl}/services?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
     inLanguage: 'en',
   };
 };
@@ -303,7 +279,7 @@ export const buildOrganizationSchema = () => {
       availableLanguage: ['English', 'Sinhala', 'Tamil'],
       areaServed: 'LK',
     },
-    sameAs: Object.values(siteConfig.social),
+    sameAs: Object.values(siteConfig.social).filter(Boolean),
   };
 };
 
@@ -340,12 +316,12 @@ export const generateMetaTags = (pageData = {}) => {
     title: fullTitle,
     description: searchDescription,
     keywords: keywords || siteKeywords,
-    canonical: url ? `${siteUrl}${url}` : siteUrl,
+    canonical: new URL(url || '/', siteUrl).href,
     openGraph: {
       title: fullTitle,
       description: searchDescription,
       type,
-      url: url ? `${siteUrl}${url}` : siteUrl,
+      url: new URL(url || '/', siteUrl).href,
       image: absoluteImage,
       siteName: brand,
       locale: 'en_US',
@@ -395,6 +371,7 @@ export const applyMetaTags = (pageData = {}) => {
     element.setAttribute('href', href);
   };
 
+  setMeta('robots', pageData.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
   setMeta('description', metaTags.description);
   setMeta('keywords', metaTags.keywords);
   setMeta('og:title', metaTags.openGraph.title, 'property');

@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { trackEvent } from '../utils/analytics';
 import { siteConfig } from '../data/siteConfig';
 
 const DEFAULT_GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyq1IZA3ZhmyjTzhs2y8XERIAlAH-f6xucDjXz8LYBnLdPc1_RFrGf6YxTwzkEQLAzFPA/exec';
@@ -58,7 +59,6 @@ export const useGoogleFormSubmit = () => {
         throw new Error('Google Apps Script URL not configured. Set VITE_GOOGLE_APPS_SCRIPT_URL in .env');
       }
 
-      console.log('Sending to Apps Script:', webAppUrl, formData);
 
       const response = await fetch(webAppUrl, {
         method: "POST",
@@ -68,12 +68,11 @@ export const useGoogleFormSubmit = () => {
         body: JSON.stringify(formData),
       });
 
-      console.log('Response status:', response.status);
 
       const result = await response.json();
-      console.log('Response data:', result);
 
-      if (result.success) {
+      if (response.ok && result.success) {
+        trackEvent('generate_lead', { method: 'booking_form', vehicle_type: formData.vehicleType });
         setSubmitStatus('success');
         return { 
           success: true, 

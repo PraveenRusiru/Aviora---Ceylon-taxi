@@ -1,3 +1,4 @@
+import { trackWhatsAppClick } from '../utils/analytics';
 import { useState } from 'react';
 import { MessageSquare, X, Send } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -10,6 +11,7 @@ const WhatsAppWidget = () => {
   const handleWhatsAppClick = (customMessage = null) => {
     const message = customMessage || siteConfig.whatsapp.defaultMessage;
     const url = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(message)}`;
+    trackWhatsAppClick('floating_widget');
     window.open(url, '_blank', 'noopener,noreferrer');
     setIsExpanded(false);
   };

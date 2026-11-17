@@ -18,6 +18,7 @@ const ActivityDetailPage = () => {
       applyMetaTags({
         title: `${activity.title} Tour & Taxi Transfer | Sri Lanka`,
         description: activity.overview,
+        image: activity.image,
         keywords: `${activity.title.toLowerCase()}, ${activity.location.toLowerCase()} taxi, visit ${activity.title.toLowerCase()}, sri lanka day trip, ${activity.location.toLowerCase()} day tour`,
         url: `/things-to-do/${slug}`,
       });

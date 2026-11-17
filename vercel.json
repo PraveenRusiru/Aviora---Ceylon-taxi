@@ -1,9 +1,12 @@
 {
-  "rewrites": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.avioraceylon.com" }],
+      "destination": "https://avioraceylon.com/:path*",
+      "permanent": true
     }
   ]
 }
-
