@@ -207,7 +207,7 @@ const BookingFormLight = ({ onSuccess }) => {
             Book Your Ride in <span className="text-gold-400">Seconds</span>
           </h2>
           <p className="text-base text-slate-200">
-            Enter your travel details below for instant confirmation & guaranteed best fixed rates
+            Enter your travel details below for availability and a personalised quote
           </p>
         </div>
       </div>
@@ -550,14 +550,7 @@ const BookingFormLight = ({ onSuccess }) => {
           className="text-center mt-8 pt-6 border-t border-slate-200"
         >
           <p className="text-xs text-slate-500">
-            By submitting, you agree to our{' '}
-            <a href="/terms" className="text-brand-600 hover:text-brand-700 font-semibold underline">
-              Terms
-            </a>{' '}
-            and{' '}
-            <a href="/privacy" className="text-brand-600 hover:text-brand-700 font-semibold underline">
-              Privacy Policy
-            </a>
+            Have questions before sending your enquiry? <a href="/contact" className="underline">Contact our team</a>.
           </p>
         </motion.div>
       </form>

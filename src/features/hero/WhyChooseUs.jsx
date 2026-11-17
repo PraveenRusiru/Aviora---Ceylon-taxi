@@ -4,15 +4,15 @@ import { Star, Award, Shield, Globe, Users, Car, Plane } from 'lucide-react';
 import { Container } from '../../components/ui';
 
 const trustStats = [
-  { icon: Star, value: '4.9/5', label: 'International Rating', desc: 'Verified TripAdvisor & Google reviews' },
-  { icon: Award, value: '100%', label: 'English Speaking', desc: 'SLTDA licensed tourist chauffeurs' },
+  { icon: Star, value: 'Custom', label: 'Travel Plans', desc: 'Routes tailored to your itinerary' },
+  { icon: Award, value: '100%', label: 'English Speaking', desc: 'Private tourist chauffeurs' },
   { icon: Shield, value: '0', label: 'Hidden Surcharges', desc: 'Tolls, parking & fuel 100% included' },
   { icon: Globe, value: '60m', label: 'Free Waiting Time', desc: 'Real-time flight delay tracking' },
 ];
 
 const features = [
   { icon: Plane, title: 'CMB Airport Meet & Greet', desc: 'Your private driver awaits inside the arrival terminal holding a personalized name sign, ready to assist with luggage.' },
-  { icon: Users, title: 'Vetted Chauffeur Guides', desc: 'Police background-checked, SLTDA registered drivers trained for winding mountain roads and cultural tour guidance.' },
+  { icon: Users, title: 'Vetted Chauffeur Guides', desc: 'Arrange a private driver for hill-country journeys and cultural sightseeing routes.' },
   { icon: Shield, title: 'All-Inclusive Fixed Fares', desc: 'Expressway toll tickets, taxes, fuel and parking are all included upfront. Pay easily in USD, EUR, GBP.' },
   { icon: Car, title: 'Modern Air-Conditioned Fleet', desc: 'Clean sedans, KDH minivans with surfboard & luggage space, and SUVs. Sanitized child car seats available on request.' },
 ];
@@ -66,8 +66,8 @@ const WhyChooseUs = () => {
             Why Choose Aviora Ceylon
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-brand-900 leading-tight mb-4">
-            Trusted by thousands of{' '}
-            <span className="text-gold-600">travelers worldwide</span>
+            Plan your trip with{' '}
+            <span className="text-gold-600">Aviora Ceylon</span>
           </h2>
           <p className="text-lg text-slate-600 leading-relaxed">
             From solo adventurers to corporate groups, discover why travelers choose us for their Sri Lanka journeys.

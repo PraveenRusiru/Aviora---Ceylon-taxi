@@ -47,7 +47,7 @@ const activityTaglines = {
   'Galle Fort Walking Tour': 'Explore the living UNESCO fortress with colonial charm',
   'Nuwara Eliya Tea Factory & Estate Tour': 'Discover Ceylon tea from leaf to cup in Little England',
   'Horton Plains & World\'s End Trek': 'Trek to the dramatic 870m cliff edge with ocean views',
-  'Udawalawe Elephant Safari': 'Guaranteed elephant sightings in open grasslands',
+  'Udawalawe Elephant Safari': 'Look for elephants in open grasslands; sightings vary',
   'Kandy Temple of the Tooth & Cultural Show': 'Visit Buddhism\'s most sacred relic with Kandyan dance',
   'Dambulla Cave Temple Exploration': 'Ancient cave temples with 153 Buddha statues',
 };

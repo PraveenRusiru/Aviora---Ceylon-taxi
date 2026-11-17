@@ -23,3 +23,22 @@ Local Cloudflare preview returned 200 for the homepage, a tour, sitemap, robots,
 3. Run mobile PageSpeed Insights and browser checks on the homepage and a tour. Performance scores were not measured here.
 4. Verify booking delivery with an agreed test enquiry, WhatsApp handoffs, and GA4 DebugView if analytics and consent handling are configured. No real enquiry was submitted during development.
 5. Confirm optional business claims (address, hours, payment methods) with the owner; source code is not independent verification.
+
+## Additional optimisation pass
+
+- Centralised metadata resolution so static HTML and client-side page effects use the same titles, descriptions, images and canonical URLs. Shortened repetitive tour titles and truncate long descriptions at word boundaries.
+- Added WebPage, WebSite, Organization and detail-page BreadcrumbList structured data using the existing visible breadcrumb hierarchy. Tour schemas retain canonical IDs on navigation; service pages now have service markup in initial HTML.
+- Corrected the duplicated homepage heading and duplicate JSX attributes. The heading now explicitly identifies private drivers and airport transfers; removed the unsupported “#1 Rated” hero label.
+- Replaced links to nonexistent help, cancellation, terms and privacy pages with real contact/about/quote destinations. Form copy no longer claims agreement to unavailable policies. Owner-approved policy content still needs to be supplied before those pages can be published.
+- Preloaded the homepage poster and deferred the background video until after page load. Reduced-motion and data-saving preferences keep the poster instead of downloading the video.
+- Expanded `npm run test:seo` to require unique descriptions, exactly one h1, working internal page links, inbound links for every sitemap page, detail breadcrumbs and deferred video markup.
+
+Reference: [Google title guidance](https://developers.google.com/search/docs/appearance/title-link) and [breadcrumb guidance](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb). These changes do not establish a measured ranking or Core Web Vitals improvement; validate production after deployment.
+
+## Traveller-confidence corrections
+
+- Added explicit package pricing bases: the four round tours are per vehicle; the remaining packages retain their per-person basis. Vehicle option labels use a neutral `priceDisplay` field. No monetary amounts were changed. JSON-LD offers repeat the advertised pricing basis.
+- Individual safari park-card rates cover the jeep and tracker, excluding entrance tickets and hotel transfers. Combined safari/transfer packages are labelled separately as estimates, with ticket costs to be confirmed in an itemised quote. Removed blanket all-inclusive ticket claims.
+- Per the owner's instruction, unconfigured social buttons link to `/`, with accessible labels and tooltips explaining the homepage destination. No social profile URLs were invented.
+- Removed the unverified SLTDA registration number, licensing badges, review-rating statistics, transfer counts, “trusted by thousands” wording and guaranteed elephant sightings. Repository content did not provide substantiation for these claims; this is not a finding that the business lacks credentials. Restore specific credentials or ratings only with owner-supplied evidence.
+- Build and SEO/content checks cover pricing labels, safari exclusions, social fallback destinations and removal of the flagged claims. Google indexing remains unverified.

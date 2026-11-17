@@ -4,7 +4,7 @@ export const siteConfig = {
     legalName: "Aviora Travels (Pvt) Ltd",
     tagline: "Trusted Private Drivers & Airport Transfers Across Sri Lanka",
     description:
-      "Licensed, English-speaking private chauffeurs & fixed-rate airport transfers across Sri Lanka. Colombo Airport (CMB) meet & greet, day tours, hill country transfers, and multi-day travel with transparent pricing.",
+      "English-speaking private chauffeurs & fixed-rate airport transfers across Sri Lanka. Colombo Airport (CMB) meet & greet, day tours, hill country transfers, and multi-day travel with transparent pricing.",
   },
   contact: {
     phone: "+94 78 828 7338",
@@ -65,15 +65,10 @@ export const siteConfig = {
       { label: "Book Taxi", href: "/book-now" },
     ],
     supportLinks: [
-      { label: "Help Center", href: "/help" },
-      { label: "Cancellation Policy", href: "/cancellation" },
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
+      { label: "Contact Us", href: "/contact" },
+      { label: "Request a Quote", href: "/book-now" },
+      { label: "About Aviora Ceylon", href: "/about" },
     ],
-    license: {
-      number: "SLTDA/REG/2024/001234",
-      authority: "Sri Lanka Tourism Development Authority (SLTDA)",
-    },
   },
   seo: {
     defaultTitle:
@@ -116,11 +111,6 @@ export const siteConfig = {
       "Sinhala",
       "Tamil",
     ],
-    rating: {
-      ratingValue: "4.9",
-      reviewCount: "250",
-      bestRating: "5",
-    },
     areaServed: "Sri Lanka",
   },
 };

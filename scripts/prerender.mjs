@@ -5,7 +5,7 @@ import path from 'node:path';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 try {
   await build({ build: { ssr: 'src/entry-server.jsx', outDir: 'dist-ssr', rollupOptions: { output: { manualChunks: undefined } } } });
-  const { render, publicPages, generateMetaTags, buildLocalBusinessSchema, buildTourSchema } = await import('../dist-ssr/entry-server.js');
+  const { render, publicPages, generateMetaTags, buildPageSchemas } = await import('../dist-ssr/entry-server.js');
   const template = await readFile('dist/index.html', 'utf8');
   for (const page of [...publicPages, { url: '/404', title: 'Page Not Found', description: 'The requested page could not be found.', noindex: true }]) {
     const meta = generateMetaTags(page);
@@ -15,8 +15,9 @@ try {
       html = html.replace(new RegExp(`<meta (name|property)="${key}" content="[^"]*"\\s*/?>`), (_, attr) => `<meta ${attr}="${key}" content="${escape(value)}" />`);
     }
     html = html.replace(/(<link rel="(?:canonical|alternate)"[^>]*href=")[^"]*/g, `$1${escape(meta.canonical)}`);
-    const schemas = page.noindex ? [] : [buildLocalBusinessSchema(), ...(page.tour ? [buildTourSchema(page.tour)] : [])];
+    const schemas = buildPageSchemas(page);
     html = html.replace('</head>', `<script type="application/ld+json" data-schema-type="static">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schemas }).replaceAll('<', '\\u003c')}</script>\n<style>/* Keep generated content readable before JavaScript starts. */ html:not([data-app-ready]) #root [style*="opacity:0"] { opacity: 1 !important; }</style></head>`);
+    if (page.url === '/') html = html.replace('</head>', '<link rel="preload" as="image" href="/images/og-default.jpg" fetchpriority="high" /></head>');
     const body = await render(page.url);
     html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
     const target = page.url === '/404' ? 'dist/404.html' : path.join('dist', page.url, 'index.html');

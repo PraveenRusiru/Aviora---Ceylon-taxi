@@ -448,10 +448,7 @@ const HorizontalBookingForm = ({ onSuccess }) => {
             className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-white/10"
           >
             <p className="text-center sm:text-left text-xs text-white/60">
-              By submitting, you agree to our{' '}
-              <a href="/terms" className="text-amber-400 hover:text-amber-300 underline">Terms</a>{' '}
-              and{' '}
-              <a href="/privacy" className="text-amber-400 hover:text-amber-300 underline">Privacy Policy</a>.
+              Have questions before sending your enquiry? <a href="/contact" className="underline">Contact our team</a>.
             </p>
           </motion.div>
         </form>

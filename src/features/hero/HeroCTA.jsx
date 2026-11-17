@@ -26,29 +26,26 @@ const HeroCTA = ({ onBookingSuccess: _onBookingSuccess }) => {
           transition={{ duration: 0.6, delay: 0.4 }}
         >
           <Sparkles className="h-4 w-4 text-amber-300" aria-hidden="true" />
-          <span className="text-sm font-semibold text-white tracking-wide">Sri Lanka's #1 Rated Private Chauffeur & Taxi Service</span>
+          <span className="text-sm font-semibold text-white tracking-wide">Private Drivers & Tours Across Sri Lanka</span>
         </motion.div>
 
         <motion.h1
-          className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-display font-bold text-white leading-tight mb-4"
           className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-display font-bold text-white leading-tight mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          Discover Sri Lanka with{' '}
-          <span className="text-gold-400">Comfort & Style</span>
-          <span className="text-gold-400 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Comfort & Style</span>
+          Sri Lanka Private Drivers &{' '}
+          <span className="text-gold-400 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Airport Transfers</span>
         </motion.h1>
 
         <motion.p
-          className="text-base sm:text-lg text-slate-200 max-w-2xl mb-6 leading-relaxed"
           className="text-base sm:text-lg text-white font-medium max-w-2xl mb-6 leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
-          Licensed, English-speaking drivers. Fixed prices. No hidden fees. Airport transfers, city rides, and day tours — arranged islandwide.
+          English-speaking drivers. Fixed prices. No hidden fees. Airport transfers, city rides, and day tours — arranged islandwide.
         </motion.p>
 
         <motion.div
@@ -95,7 +92,7 @@ const HeroCTA = ({ onBookingSuccess: _onBookingSuccess }) => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
               </span>
-              <span>⭐ Instant Confirmation • Best Rates Guaranteed</span>
+              <span>⭐ Request Availability • Confirm Your Quote</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-black text-white mb-3 tracking-tight">

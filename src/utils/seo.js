@@ -1,3 +1,4 @@
+import { publicPages } from '../data/seoPages';
 import { siteConfig } from '../data/siteConfig';
 
 const siteUrl = siteConfig.business?.url || 'https://avioraceylon.com';
@@ -63,6 +64,7 @@ export const buildTourSchema = (tourData) => {
     ...(tourData.priceCue?.match(/\$([\d,]+)/) && {
       offers: {
         '@type': 'Offer',
+        description: tourData.priceCue,
         price: tourData.priceCue.match(/\$([\d,]+)/)[1].replaceAll(',', ''),
         priceCurrency: 'USD',
       },
@@ -286,13 +288,17 @@ export const buildOrganizationSchema = () => {
 // ─── Meta Tag Generation ────────────────────────────────────────────────────
 
 export const generateMetaTags = (pageData = {}) => {
-  const { title, description, image, url, keywords, type = 'website' } = pageData;
+  const route = publicPages.find(page => page.url === pageData.url);
+  const { title, description, image, url, keywords, type = 'website' } = { ...pageData, ...route };
   const siteTitle = siteConfig.seo.defaultTitle;
   const siteDescription = siteConfig.seo.defaultDescription;
   const siteKeywords = siteConfig.seo.keywords;
   const siteImage = siteConfig.seo.ogImage;
   const brand = siteConfig.company.name;
-  const searchDescription = (description || siteDescription).replace(/\s+/g, ' ').trim().slice(0, 160);
+  const fullDescription = (description || siteDescription).replace(/\s+/g, ' ').trim();
+  const searchDescription = fullDescription.length > 165
+    ? `${fullDescription.slice(0, 162).replace(/\s+\S*$/, '').replace(/[,. ;:]$/, '')}…`
+    : fullDescription;
 
   // Fix: Prevent double brand name in title (e.g. "... | Aviora Ceylon | Aviora Ceylon")
   const makeTitle = (t) => {
@@ -379,6 +385,7 @@ export const applyMetaTags = (pageData = {}) => {
   setMeta('og:type', metaTags.openGraph.type, 'property');
   setMeta('og:url', metaTags.openGraph.url, 'property');
   setMeta('og:image', metaTags.openGraph.image, 'property');
+  setMeta('og:image:alt', metaTags.title, 'property');
   setMeta('og:site_name', metaTags.openGraph.siteName, 'property');
   setMeta('og:locale', metaTags.openGraph.locale, 'property');
   setMeta('twitter:card', metaTags.twitter.card);
@@ -386,6 +393,9 @@ export const applyMetaTags = (pageData = {}) => {
   setMeta('twitter:title', metaTags.twitter.title);
   setMeta('twitter:description', metaTags.twitter.description);
   setMeta('twitter:image', metaTags.twitter.image);
+
+  const route = publicPages.find(page => page.url === pageData.url);
+  if (route) buildPageSchemas(route).forEach(injectJsonLd);
 
   // Update canonical
   setLink('canonical', metaTags.canonical);
@@ -400,6 +410,15 @@ export const applyMetaTags = (pageData = {}) => {
 
 export const injectJsonLd = (schema) => {
   if (typeof window === 'undefined') return;
+
+  // Preserve the canonical identity when a page adds its detailed trip schema.
+  if (schema['@type'] === 'TouristTrip') {
+    const route = publicPages.find(page => page.url === window.location.pathname.replace(/\/$/, ''));
+    if (route?.tour) {
+      const url = new URL(route.url, siteUrl).href;
+      schema = { ...schema, url, '@id': `${url}#tour` };
+    }
+  }
 
   // Normalize @type to string for comparison (handles array types like ['TaxiService', 'TravelAgency'])
   const schemaType = Array.isArray(schema['@type'])
@@ -449,4 +468,31 @@ export const removeJsonLd = (type) => {
       // Ignore JSON parse errors for non-JSON or external scripts
     }
   });
+};
+// Shared by static generation and client navigation so page identity stays consistent.
+export const buildPageSchemas = (page) => {
+  if (page.noindex) return [];
+  const canonical = new URL(page.url, siteUrl).href;
+  const schemas = [buildLocalBusinessSchema(), buildWebSiteSchema(), buildOrganizationSchema(), {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: generateMetaTags(page).title,
+    description: generateMetaTags(page).description,
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `${siteUrl}/#business` },
+    inLanguage: 'en',
+  }];
+  const parentPath = page.url.slice(0, page.url.lastIndexOf('/'));
+  const parent = publicPages.find(candidate => candidate.url === parentPath);
+  const labels = { '/services': 'Services', '/travel-packages': 'Travel Packages', '/things-to-do': 'Things To Do' };
+  if (parent && page.label) schemas.push(buildBreadcrumbSchema([
+    { label: 'Home', href: '/' },
+    { label: labels[parentPath] || parent.title, href: parentPath },
+    { label: page.label, href: page.url },
+  ]));
+  if (page.tour) schemas.push({ ...buildTourSchema(page.tour), url: canonical, '@id': `${canonical}#tour` });
+  if (page.service) schemas.push({ ...buildProductSchema(page.service), url: canonical, '@id': `${canonical}#service` });
+  return schemas;
 };

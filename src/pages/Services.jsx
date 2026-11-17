@@ -10,7 +10,7 @@ const Services = () => {
   useEffect(() => {
     applyMetaTags({
       title: 'Private Driver, Airport Transfers & Chauffeur Services Sri Lanka',
-      description: 'Book licensed private chauffeurs and fixed-price taxi services across Sri Lanka. Colombo Airport (CMB) transfers, intercity rides to Kandy, Galle, Sigiriya & Ella, and custom day tours with English-speaking drivers.',
+      description: 'Book private chauffeurs and fixed-price taxi services across Sri Lanka. Colombo Airport (CMB) transfers, intercity rides to Kandy, Galle, Sigiriya & Ella, and custom day tours with English-speaking drivers.',
       keywords: 'sri lanka private driver, colombo airport transfer, chauffeur hire sri lanka, private car with driver sri lanka, taxi service sri lanka, colombo to kandy taxi, colombo to galle taxi',
       url: '/services',
     });

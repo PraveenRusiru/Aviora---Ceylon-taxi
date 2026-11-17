@@ -26,7 +26,7 @@ const BookNow = () => {
   };
 
   const benefits = [
-    { icon: Shield, title: 'Licensed & Insured', desc: 'SLTDA registered with full insurance coverage' },
+    { icon: Shield, title: 'Private Transfers', desc: 'Airport pickups and island-wide travel' },
     { icon: Car, title: 'Modern Fleet', desc: 'Well-maintained sedans, SUVs, vans & luxury vehicles' },
     { icon: Shield, title: 'Professional Drivers', desc: 'English-speaking, background-checked chauffeurs' },
     { icon: CheckCircle, title: 'Transparent Pricing', desc: 'Fixed rates with no hidden fees or surge pricing' },
@@ -62,7 +62,7 @@ const BookNow = () => {
 
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/20 text-gold-300 text-xs sm:text-sm font-bold uppercase tracking-wider mb-4 border border-gold-400/30 backdrop-blur-md">
                 <Sparkles className="h-4 w-4 text-gold-400" aria-hidden="true" />
-                <span>⭐ Instant Confirmation • Best Rates Guaranteed</span>
+                <span>⭐ Request Availability • Confirm Your Quote</span>
               </div>
 
               <h1 id="page-title" className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold mb-4 leading-tight text-white drop-shadow-md">
@@ -103,7 +103,7 @@ const BookNow = () => {
                 Why Choose <span className="text-gold-600">Aviora Ceylon</span>?
               </h2>
               <p className="text-lg text-slate-600 leading-relaxed">
-                Trusted by thousands of international travelers across Sri Lanka. Experience luxury private driver service with complete peace of mind.
+                Arrange your airport transfer or private driver for travel across Sri Lanka. Share your itinerary and confirm availability and pricing with our team.
               </p>
             </motion.div>
 

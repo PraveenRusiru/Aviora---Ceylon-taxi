@@ -382,7 +382,7 @@ const PackageDetailPage = () => {
                     </div>
                     <div>
                       <p className="font-semibold text-brand-900">{pkg.priceCue}</p>
-                      <p className="text-sm text-slate-600">Per person (twin share)</p>
+                      <p className="text-sm text-slate-600">{pkg.pricingBasis === 'vehicle' ? 'Total per vehicle for the tour' : 'Per person for the tour'}</p>
                     </div>
                   </div>
 
@@ -390,7 +390,7 @@ const PackageDetailPage = () => {
                     <div className="mb-4 p-4 bg-white rounded-xl border border-brand-100">
                       <h4 className="font-semibold text-brand-900 mb-3 flex items-center gap-2">
                         <Car className="h-5 w-5 text-gold-400" aria-hidden="true" />
-                        Vehicle Options
+                        Vehicle Options — {pkg.pricingBasis === 'vehicle' ? 'Total Vehicle Rates' : 'Per-Person Rates'}
                       </h4>
                       <div className="space-y-2">
                         {pkg.vehicleOptions.map((vehicle, vIndex) => (
@@ -402,7 +402,7 @@ const PackageDetailPage = () => {
                               <p className="font-medium text-brand-900">{vehicle.type}</p>
                               <p className="text-xs text-slate-500">{vehicle.capacity}</p>
                             </div>
-                            <span className="font-semibold text-gold-600">{vehicle.pricePerPerson}</span>
+                            <span className="font-semibold text-gold-600">{vehicle.priceDisplay}</span>
                           </button>
                         ))}
                       </div>

@@ -4,8 +4,6 @@ import {
   Phone,
   Mail,
   Clock,
-  Shield,
-  Award,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { siteConfig } from '../data/siteConfig';
@@ -115,11 +113,12 @@ const Footer = () => {
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
-                  href={social.href}
-                  target="_blank"
+                  href={social.href || '/'}
+                  target={social.href ? '_blank' : undefined}
                   rel="noopener noreferrer"
                   className="p-2 text-slate-500 hover:text-gold-400 transition-colors rounded-lg hover:bg-brand-800"
-                  aria-label={social.label}
+                  aria-label={social.href ? social.label : `Home (${social.label} profile not configured)`}
+                  title={social.href ? social.label : 'Back to home'}
                 >
                   <social.icon />
                 </a>
@@ -206,19 +205,11 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="flex items-center gap-4 text-slate-500 text-sm">
               <p>&copy; {currentYear} {siteConfig.company.name}. All rights reserved.</p>
-              <div className="flex items-center gap-2">
-                <Shield className="h-4 w-4" aria-hidden="true" />
-                <span>Licensed by {siteConfig.footer.license.authority}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Award className="h-4 w-4" aria-hidden="true" />
-                <span>Reg: {siteConfig.footer.license.number}</span>
-              </div>
             </div>
             <div className="flex items-center gap-6 text-sm text-slate-500">
-              <Link to="/privacy" className="hover:text-gold-400 transition-colors">Privacy Policy</Link>
-              <Link to="/terms" className="hover:text-gold-400 transition-colors">Terms of Service</Link>
-              <Link to="/cancellation" className="hover:text-gold-400 transition-colors">Cancellation Policy</Link>
+              <Link to="/contact" className="hover:text-gold-400 transition-colors">Contact Us</Link>
+              <Link to="/about" className="hover:text-gold-400 transition-colors">About Us</Link>
+              <Link to="/book-now" className="hover:text-gold-400 transition-colors">Request a Quote</Link>
             </div>
           </div>
         </motion.div>

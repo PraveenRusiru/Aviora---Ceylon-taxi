@@ -547,7 +547,7 @@ const ServiceDetailPage = () => {
                   <h3 className="text-lg font-semibold text-brand-900 mb-4">Why Choose Us?</h3>
                   <ul className="space-y-3" role="list">
                     {[
-                      { icon: Shield, text: 'Licensed & Insured', color: 'text-gold-600' },
+                      { icon: Shield, text: 'Private Transfers', color: 'text-gold-600' },
                       { icon: Clock, text: '24/7 Support', color: 'text-gold-600' },
                       { icon: Star, text: 'Professional Drivers', color: 'text-gold-600' },
                       { icon: Users, text: 'Transparent Pricing', color: 'text-gold-600' },

@@ -358,11 +358,11 @@ The signature 9.5km circular trail begins pre-dawn (6:00 AM entry) to reach Worl
     ],
     image: udawalaweImage,
     priceCue: "From $81 USD per jeep (max 6 pax)",
-    overview: `Visit the best place in Sri Lanka — and arguably Asia — for guaranteed wild elephant sightings. Udawalawe National Park, centered around the Udawalawe Reservoir, supports a resident population of 500–600 elephants that are habituated to vehicles, allowing close, ethical observation of natural behaviors: family herds bathing, calves playing, bulls sparring, and matriarchs leading groups to water.
+    overview: `Explore Udawalawe National Park on an elephant-focused safari. Wildlife sightings cannot be guaranteed. Udawalawe National Park, centered around the Udawalawe Reservoir, supports a resident population of 500–600 elephants that are habituated to vehicles, allowing close, ethical observation of natural behaviors: family herds bathing, calves playing, bulls sparring, and matriarchs leading groups to water.
 
 Unlike Yala's hit-or-miss leopard focus, Udawalawe delivers consistent elephant encounters year-round. The park's open grasslands and scattered trees offer excellent visibility. Other residents include water buffalo, sambar deer, spotted deer, wild boar, jackals, crocodiles, and 180+ bird species (fish eagles, painted storks, grey-headed fish eagles). The Elephant Transit Home (adjacent to the park) rehabilitates orphaned calves for release — feeding times (9 AM, 12 PM, 3 PM, 6 PM) are a heartwarming bonus visit.`,
     highlights: [
-      "Guaranteed elephant sightings",
+      "Opportunities to see wild elephants",
       "Large herds bathing & playing",
       "Elephant Transit Home visit",
       "Rich birdlife & photography",

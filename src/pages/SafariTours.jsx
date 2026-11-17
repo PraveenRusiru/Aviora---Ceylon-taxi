@@ -1,21 +1,21 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { 
-  Compass, 
-  MapPin, 
-  Clock, 
-  ShieldCheck, 
-  ArrowRight, 
-  MessageSquare, 
-  Sparkles, 
-  Binoculars, 
-  TreePine, 
-  CheckCircle2, 
-  Car, 
-  ChevronDown, 
-  Calendar, 
-  Check, 
+import {
+  Compass,
+  MapPin,
+  Clock,
+  ShieldCheck,
+  ArrowRight,
+  MessageSquare,
+  Sparkles,
+  Binoculars,
+  TreePine,
+  CheckCircle2,
+  Car,
+  ChevronDown,
+  Calendar,
+  Check,
   Star,
   Users
 } from 'lucide-react';
@@ -33,7 +33,7 @@ const SafariTours = () => {
   useEffect(() => {
     applyMetaTags({
       title: 'Sri Lanka Safari Tours | Yala, Wilpattu & Udawalawe Safari Packages | Aviora Ceylon',
-      description: 'Book private Sri Lanka safari tours to Yala, Wilpattu, and Udawalawe National Parks. Door-to-door hotel transfers, custom 4x4 open safari jeeps, certified wildlife trackers, and all-inclusive transparent rates.',
+      description: 'Book private Sri Lanka safari tours to Yala, Wilpattu, and Udawalawe National Parks. Door-to-door hotel transfers, custom 4x4 open safari jeeps, local wildlife trackers, and clearly stated jeep rates and separate transfer quotes.',
       keywords: 'sri lanka safari tours, yala national park safari jeep, udawalawe elephant safari taxi, wilpattu leopard safari, yala safari from galle, yala safari from ella, sri lanka wildlife packages, safari taxi transfer sri lanka',
       url: '/safari-tours',
     });
@@ -71,22 +71,22 @@ const SafariTours = () => {
 
       <main id="main-content">
         {/* Hero Section */}
-        <section 
-          className="relative bg-gradient-to-b from-[#06140e] via-brand-950 to-[#0b241b] text-white pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden" 
+        <section
+          className="relative bg-gradient-to-b from-[#06140e] via-brand-950 to-[#0b241b] text-white pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden"
           aria-labelledby="safari-hero-title"
         >
           {/* Ambient Lighting Background */}
           <div className="absolute inset-0 z-0 opacity-45">
-            <img 
-              src={yalaImage} 
-              alt="Sri Lanka Leopard in Yala National Park" 
+            <img
+              src={yalaImage}
+              alt="Sri Lanka Leopard in Yala National Park"
               className="w-full h-full object-cover object-center blur-sm scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-950/55 to-brand-950/20" />
           </div>
 
           <Container className="relative z-10">
-            <motion.div 
+            <motion.div
               className="max-w-3xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -100,7 +100,7 @@ const SafariTours = () => {
                 Sri Lanka Safari Tours & Wildlife Expeditions
               </h1>
               <p className="text-lg sm:text-xl text-slate-200 leading-relaxed mb-8">
-                Spot world-famous leopards at <strong>Yala</strong>, explore secluded natural lake reserves at <strong>Wilpattu</strong>, and witness guaranteed wild elephant herds at <strong>Udawalawe</strong>. Private AC door-to-door hotel transfers, dedicated 4x4 open safari jeeps, and licensed local trackers.
+                Spot world-famous leopards at <strong>Yala</strong>, explore secluded natural lake reserves at <strong>Wilpattu</strong>, and explore wild elephant habitats at <strong>Udawalawe</strong>. Private AC door-to-door hotel transfers, dedicated 4x4 open safari jeeps, and local trackers.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -124,7 +124,7 @@ const SafariTours = () => {
             </motion.div>
 
             {/* Quick Stats Ribbon */}
-            <motion.div 
+            <motion.div
               className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/10"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -135,7 +135,7 @@ const SafariTours = () => {
                   <Star className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-base sm:text-lg font-bold text-white">#1 in Leopards</div>
+                  <div className="text-base sm:text-lg font-bold text-white">Leopard Habitat</div>
                   <div className="text-xs text-slate-300">Yala Block 1 density</div>
                 </div>
               </div>
@@ -190,22 +190,22 @@ const SafariTours = () => {
 
             <div className="space-y-16 lg:space-y-24">
               {nationalParksData.map((park, index) => (
-                <div 
-                  key={park.id} 
+                <div
+                  key={park.id}
                   id={park.id}
                   className={`scroll-mt-28 flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-8 lg:gap-12 items-center`}
                 >
                   {/* Visual Side */}
                   <div className="w-full lg:w-1/2">
                     <div className="relative rounded-2xl overflow-hidden shadow-2xl group">
-                      <img 
-                        src={park.coverImage} 
+                      <img
+                        src={park.coverImage}
                         alt={`${park.name} wildlife safari`}
                         className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                      
+
                       <div className="absolute top-4 left-4 flex gap-2">
                         <span className={`px-3 py-1 text-xs font-bold rounded-md shadow-md ${park.badgeColor}`}>
                           {park.badge}
@@ -240,8 +240,8 @@ const SafariTours = () => {
                       </h4>
                       <div className="flex flex-wrap gap-2">
                         {park.keyWildlife.map((animal, aIdx) => (
-                          <span 
-                            key={aIdx} 
+                          <span
+                            key={aIdx}
                             className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 font-medium border border-slate-200"
                           >
                             ✓ {animal}
@@ -306,7 +306,7 @@ const SafariTours = () => {
           <Container>
             <div className="text-center max-w-3xl mx-auto mb-12">
               <span className="inline-block px-3.5 py-1 rounded-full bg-gold-100 text-gold-800 text-xs font-semibold uppercase tracking-wider mb-3">
-                All-Inclusive Day & Multi-Day Tours
+                Safari & Transfer Packages
               </span>
               <h2 id="packages-title" className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-brand-900 mb-4">
                 Curated Safari Tour Packages
@@ -346,14 +346,14 @@ const SafariTours = () => {
                   className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
                 >
                   <div className="relative aspect-[16/9] overflow-hidden">
-                    <img 
-                      src={pkg.image} 
-                      alt={pkg.title} 
+                    <img
+                      src={pkg.image}
+                      alt={pkg.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
-                    
+
                     <div className="absolute top-3 left-3">
                       <span className="px-3 py-1 bg-brand-900/90 text-white text-xs font-semibold rounded-md backdrop-blur-xs">
                         {pkg.park}
@@ -400,11 +400,11 @@ const SafariTours = () => {
                     {/* Price and CTAs */}
                     <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div>
-                        <span className="text-[11px] text-slate-500 block">All-Inclusive Tour Package</span>
+                        <span className="text-[11px] text-slate-500 block">Safari & Transfer Package Estimate</span>
                         <div className="text-2xl font-bold text-brand-900">
                           {formatSafariRate(pkg.priceLkr)}
                         </div>
-                        <span className="text-[11px] text-emerald-600 font-medium">Vehicle + Jeep + Permits + Fuel</span>
+                        <span className="text-[11px] text-emerald-600 font-medium">Transfer + Jeep • Confirm ticket costs in your quote</span>
                       </div>
 
                       <div className="grid grid-cols-2 gap-2 w-full sm:w-auto">
@@ -473,9 +473,9 @@ const SafariTours = () => {
                 <div className="w-12 h-12 rounded-xl bg-brand-500/20 text-brand-300 flex items-center justify-center mb-4">
                   <ShieldCheck className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-bold text-white mb-2">Permits & Tickets Pre-Arranged</h3>
+                <h3 className="text-lg font-bold text-white mb-2">Park Tickets & Transfer Quotes</h3>
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  Park entrance lines at Yala and Udawalawe can take over an hour during peak morning hours. Our team pre-coordinates park entrance permits and Department of Wildlife Conservation (DWC) vehicle entry so you get inside first.
+                  The individual park-card rates cover the jeep and tracker only. Park entrance tickets and hotel transfers are charged separately. Ask our team for an itemised combined quote and ticket arrangements before booking.
                 </p>
               </div>
             </div>

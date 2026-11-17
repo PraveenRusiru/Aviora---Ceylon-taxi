@@ -31,8 +31,8 @@ export const touristFaqs = [
     category: 'Payment',
   },
   {
-    q: 'Do your drivers speak fluent English and have official licenses?',
-    a: 'Yes. Every driver in our fleet is licensed by the Sri Lanka Tourism Development Authority (SLTDA), police background-checked, and speaks fluent English. Many can also assist in French, German, or Russian on request. They have extensive experience driving international tourists safely across the hill country and cultural heritage sites.',
+    q: 'Can I arrange an English-speaking driver?',
+    a: 'You can request an English-speaking driver when arranging your trip. Ask our team to confirm language availability and any driver or vehicle documentation you need before booking.',
     category: 'Safety & Drivers',
   },
   {

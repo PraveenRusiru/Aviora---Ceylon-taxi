@@ -1,17 +1,17 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { 
-  Compass, 
-  MapPin, 
-  Clock, 
-  ShieldCheck, 
-  ArrowRight, 
-  MessageSquare, 
-  Sparkles, 
-  Binoculars, 
-  TreePine, 
-  CheckCircle2, 
-  Car 
+import {
+  Compass,
+  MapPin,
+  Clock,
+  ShieldCheck,
+  ArrowRight,
+  MessageSquare,
+  Sparkles,
+  Binoculars,
+  TreePine,
+  CheckCircle2,
+  Car
 } from 'lucide-react';
 import { Container, Button, Badge } from '../../components/ui';
 import { nationalParksData } from '../../data/safariData';
@@ -31,13 +31,13 @@ const safariPerks = [
   },
   {
     icon: TreePine,
-    title: 'Licensed Wildlife Trackers',
+    title: 'Local Wildlife Trackers',
     desc: 'Experienced local naturalists who track leopards, bears, and elephant herds.',
   },
   {
     icon: ShieldCheck,
-    title: 'Permits & All-Inclusive Rates',
-    desc: 'Park tickets, vehicle permits, driver meals, and highway tolls handled upfront.',
+    title: 'Clear Safari Pricing',
+    desc: 'Displayed safari rates cover the jeep and tracker only. Park entrance tickets and hotel transfers are quoted separately.',
   },
 ];
 
@@ -48,8 +48,8 @@ const SafariShowcaseSection = ({ className = '' }) => {
   };
 
   return (
-    <section 
-      className={`py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#081812] via-brand-950 to-[#06120e] text-white relative overflow-hidden ${className}`} 
+    <section
+      className={`py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#081812] via-brand-950 to-[#06120e] text-white relative overflow-hidden ${className}`}
       aria-labelledby="safari-showcase-heading"
     >
       {/* Subtle background ambient glow */}
@@ -69,23 +69,23 @@ const SafariShowcaseSection = ({ className = '' }) => {
               <Compass className="h-4 w-4 text-gold-400" aria-hidden="true" />
               <span>Special Safari Tours • Our Core Specialty</span>
             </div>
-            <h2 
-              id="safari-showcase-heading" 
+            <h2
+              id="safari-showcase-heading"
               className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-white tracking-tight mb-4"
             >
               Sri Lanka <span className="text-gold-400">Safari Expeditions</span>
             </h2>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Experience the world’s highest leopard density at <strong className="text-gold-300 font-semibold">Yala</strong>, 
-              untouched deep jungle lakes at <strong className="text-emerald-300 font-semibold">Wilpattu</strong>, and 
-              guaranteed wild elephant herds at <strong className="text-brand-300 font-semibold">Udawalawe</strong>. 
+              Experience the world’s highest leopard density at <strong className="text-gold-300 font-semibold">Yala</strong>,
+              untouched deep jungle lakes at <strong className="text-emerald-300 font-semibold">Wilpattu</strong>, and
+              wild elephant habitats at <strong className="text-brand-300 font-semibold">Udawalawe</strong>.
               Private AC taxi transfers combined with customized 4x4 open safari jeeps.
             </p>
           </motion.div>
         </div>
 
         {/* Feature Highlights Grid */}
-        <motion.div 
+        <motion.div
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12 lg:mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -95,7 +95,7 @@ const SafariShowcaseSection = ({ className = '' }) => {
           {safariPerks.map((perk, idx) => {
             const Icon = perk.icon;
             return (
-              <div 
+              <div
                 key={idx}
                 className="bg-white/[0.04] border border-white/10 rounded-xl p-4 sm:p-5 backdrop-blur-xs hover:bg-white/[0.08] hover:border-gold-400/40 transition-all duration-300"
               >
@@ -129,7 +129,7 @@ const SafariShowcaseSection = ({ className = '' }) => {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-                
+
                 {/* Park Badges */}
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                   <span className={`px-2.5 py-1 text-xs font-bold rounded-md shadow-md ${park.badgeColor}`}>

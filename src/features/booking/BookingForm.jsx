@@ -250,7 +250,7 @@ const BookingFormContent = ({ formRef, formData, errors, touched, submitStatus, 
           </div>
 
           <p className="text-center text-xs text-slate-500">
-            By submitting, you agree to our <a href="/terms" className="text-amber-600 hover:underline">Terms</a> and <a href="/privacy" className="text-amber-600 hover:underline">Privacy Policy</a>.
+            Have questions before sending your enquiry? <a href="/contact" className="underline">Contact our team</a>.
           </p>
         </motion.div>
       )}

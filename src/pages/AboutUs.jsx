@@ -25,9 +25,9 @@ import { applyMetaTags, buildLocalBusinessSchema, injectJsonLd } from '../utils/
 import recLogo from '../assets/rec logo.png';
 
 const companyStats = [
-  { value: '10,000+', label: 'Successful Transfers', desc: 'Airport & intercity rides across Sri Lanka' },
-  { value: '4.9 ★', label: 'Customer Rating', desc: 'Rated excellent on Google & TripAdvisor' },
-  { value: '100%', label: 'English-Speaking Drivers', desc: 'Vetted, licensed private chauffeurs' },
+  { value: 'Islandwide', label: 'Private Transfers', desc: 'Airport & intercity rides across Sri Lanka' },
+  { value: 'Custom', label: 'Travel Plans', desc: 'Plan a route around your itinerary' },
+  { value: '100%', label: 'English-Speaking Drivers', desc: 'Vetted, private chauffeurs' },
   { value: '24/7', label: 'WhatsApp Concierge', desc: 'Instant support & transparent pricing' },
 ];
 
@@ -40,7 +40,7 @@ const coreValues = [
   {
     icon: Users,
     title: 'Vetted Tourist Chauffeurs',
-    desc: 'Every driver in our fleet holds an official Sri Lanka Tourism Development Authority (SLTDA) license with years of long-distance driving experience.',
+    desc: 'Discuss your route and travel needs with our team before arranging a private driver for your trip.',
   },
   {
     icon: Car,
@@ -68,7 +68,7 @@ const AboutUs = () => {
       '@id': 'https://avioraceylon.com/about/#webpage',
       url: 'https://avioraceylon.com/about',
       name: 'About Aviora Ceylon — Sri Lanka Private Drivers & Chauffeur Tours',
-      description: 'Learn about Aviora Ceylon (Aviora Travels Pvt Ltd), Sri Lanka’s premier licensed private driver service for airport transfers, wildlife safaris, and custom island tours.',
+      description: 'Learn about Aviora Ceylon (Aviora Travels Pvt Ltd), Sri Lanka’s private driver service for airport transfers, wildlife safaris, and custom island tours.',
       publisher: {
         '@type': 'Organization',
         name: siteConfig.company.name,
@@ -79,9 +79,9 @@ const AboutUs = () => {
     injectJsonLd(aboutPageSchema);
 
     applyMetaTags({
-      title: 'About Aviora Ceylon | Licensed Private Drivers & Airport Transfers Sri Lanka',
-      description: 'Discover Aviora Ceylon (Aviora Travels Pvt Ltd). Licensed English-speaking private chauffeurs, fixed-rate Colombo Airport (CMB) taxis, Yala & Wilpattu safaris, and multi-day tours across Sri Lanka.',
-      keywords: 'about aviora ceylon, sri lanka private driver company, aviora travels, colombo airport taxi provider, sri lanka chauffeur guide hire, sltda registered taxi sri lanka',
+      title: 'About Aviora Ceylon | Private Drivers & Airport Transfers Sri Lanka',
+      description: 'Discover Aviora Ceylon (Aviora Travels Pvt Ltd). English-speaking private chauffeurs, fixed-rate Colombo Airport (CMB) taxis, Yala & Wilpattu safaris, and multi-day tours across Sri Lanka.',
+      keywords: 'about aviora ceylon, sri lanka private driver company, aviora travels, colombo airport taxi provider, sri lanka chauffeur guide hire',
       url: '/about',
     });
   }, []);
@@ -112,7 +112,7 @@ const AboutUs = () => {
               >
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/20 text-gold-300 text-xs sm:text-sm font-semibold uppercase tracking-wider mb-4 border border-gold-400/30">
                   <Sparkles className="h-4 w-4 text-gold-400" aria-hidden="true" />
-                  <span>Licensed Sri Lanka Tour & Taxi Operator</span>
+                  <span>Sri Lanka Tours & Private Transfers</span>
                 </div>
                 <h1 
                   id="about-hero-title" 
@@ -154,17 +154,13 @@ const AboutUs = () => {
                   Arriving at Bandaranaike International Airport (CMB) or navigating winding mountain roads to Ella and Kandy should be a joy, not a headache. We eliminated hidden fees, unexpected surge pricing, and unvetted street touts by offering fixed upfront rates, 24/7 WhatsApp coordination, and modern air-conditioned vehicles.
                 </p>
                 <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                  Whether you require an executive airport pickup, a 4x4 open jeep safari in Yala or Udawalawe, or a multi-day chauffeur guide for your entire Sri Lanka holiday, our dedicated team ensures absolute safety, punctuality, and warm Sri Lankan hospitality.
+                  Whether you require an executive airport pickup, a 4x4 open jeep safari in Yala or Udawalawe, or a multi-day chauffeur guide for your entire Sri Lanka holiday, our team can help plan your route, pickup times and travel arrangements.
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-4">
                   <div className="flex items-center gap-2 text-xs font-semibold text-brand-800 bg-brand-50 px-3 py-2 rounded-lg border border-brand-100">
-                    <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                    <span>SLTDA Reg: {siteConfig.footer.license.number}</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-brand-800 bg-brand-50 px-3 py-2 rounded-lg border border-brand-100">
                     <Award className="h-4 w-4 text-gold-600" aria-hidden="true" />
-                    <span>100% Licensed Tourist Vehicles</span>
+                    <span>Private Tourist Transfers</span>
                   </div>
                 </div>
               </motion.div>
