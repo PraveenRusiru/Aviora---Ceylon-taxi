@@ -166,12 +166,14 @@ const BookingFormLight = ({ onSuccess }) => {
     const result = await submitBooking(submitData);
 
     if (result.success) {
-      toast.success('Enquiry saved. You can also send the details on WhatsApp.');
+      toast.success('Enquiry saved. Opening WhatsApp—please press Send.');
       onSuccess?.(formData);
       setWhatsappUrl(result.whatsappUrl);
       setFormData(getDefaultFormData());
       setTouched({});
       setErrors({});
+      // Navigate in the current tab so browsers do not block an asynchronous pop-up.
+      window.location.assign(result.whatsappUrl);
     } else {
       setWhatsappUrl(result.whatsappUrl);
       toast.error('Could not confirm the enquiry was saved. Please try again or send it on WhatsApp.');
@@ -517,7 +519,7 @@ const BookingFormLight = ({ onSuccess }) => {
             </>
           ) : (
             <>
-              <span>Confirm Booking</span>
+              <span>Save enquiry and open WhatsApp</span>
               <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </>
           )}
@@ -525,7 +527,7 @@ const BookingFormLight = ({ onSuccess }) => {
 
         {/* WhatsApp Alternative */}
         <div className="mt-6 text-center">
-          <p className="text-sm text-slate-600 mb-4">Open WhatsApp and press Send to share these details with our team.</p>
+          <p className="text-sm text-slate-600 mb-4">After saving, WhatsApp will open with your details. Press Send to share them with our team. If it does not open, use the link below.</p>
           <a
             href={whatsappUrl || buildBookingWhatsAppUrl(formData)}
             target="_blank"
