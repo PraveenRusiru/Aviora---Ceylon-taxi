@@ -61,14 +61,6 @@ export const buildTourSchema = (tourData) => {
     name: tourData.title,
     description: tourData.overview || tourData.summary,
     image: new URL(tourData.image || tourData.thumbnail || siteConfig.seo.ogImage, siteUrl).href,
-    ...(tourData.priceCue?.match(/\$([\d,]+)/) && {
-      offers: {
-        '@type': 'Offer',
-        description: tourData.priceCue,
-        price: tourData.priceCue.match(/\$([\d,]+)/)[1].replaceAll(',', ''),
-        priceCurrency: 'USD',
-      },
-    }),
     itinerary: {
       '@type': 'ItemList',
       itemListElement: tourData.route?.map((location, index) => ({

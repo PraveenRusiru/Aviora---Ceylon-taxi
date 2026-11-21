@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { Container } from '../components/ui';
 import { Navbar, Footer, WhatsAppWidget } from '../layout';
 import { PackagesGrid } from '../features/packages';
@@ -35,10 +36,10 @@ const TravelPackages = () => {
                 Private Driver & Chauffeur Hire
               </span>
               <h1 id="page-title" className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold mb-6">
-                Sri Lanka Travel Packages
+                Sri Lanka Private Tour Packages
               </h1>
               <p className="text-lg sm:text-xl text-slate-300 leading-relaxed">
-                Choose from our popular 3, 5, 7, and 10-day island round tours or specialty themed circuits. Every tour includes a dedicated AC vehicle, English-speaking driver, and 100% customizable routes.
+                Choose from our popular 3, 5, 7, and 10-day island round tours or specialty themed circuits. Compare destinations, durations and inclusions in each itinerary, or contact us to discuss a custom trip.
               </p>
             </motion.div>
           </Container>
@@ -50,6 +51,13 @@ const TravelPackages = () => {
           showViewAll={false}
           showFilters={true}
         />
+        <section className="bg-brand-50 py-12 text-center">
+          <Container>
+            <h2 className="text-2xl font-display font-semibold text-brand-900 mb-3">Planning a different route?</h2>
+            <p className="text-slate-700 mb-5">Share your dates and preferred destinations to discuss a custom itinerary.</p>
+            <Link to="/book-now" className="inline-flex items-center justify-center rounded-xl bg-gold-500 px-6 py-3 font-bold text-brand-950 hover:bg-gold-400">Request a custom tour quote</Link>
+          </Container>
+        </section>
       </main>
 
       <Footer />

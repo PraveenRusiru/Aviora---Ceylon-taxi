@@ -56,6 +56,8 @@ console.log(`SEO checks passed for ${urls.length} pages, share images, JSON-LD, 
 
 const sevenDay = await readFile('dist/travel-packages/sri-lanka-round-tour-7-days/index.html', 'utf8');
 assert.match(sevenDay, /Total per vehicle for the tour/);
+assert.match(sevenDay, /Meet your chauffeur at CMB Airport or Colombo/);
+assert.match(sevenDay, /7-Day Sri Lanka Tour with a Private Driver/);
 assert.doesNotMatch(sevenDay, /Per person \(twin share\)/);
 assert.match(await readFile('dist/travel-packages/cultural-triangle-explorer/index.html', 'utf8'), /Per person for the tour/);
 for (const url of urls) {
@@ -66,6 +68,6 @@ for (const url of urls) {
 }
 assert.match(home, /Displayed safari rates cover the jeep and tracker only/);
 for (const platform of ['Facebook', 'Instagram', 'Twitter', 'YouTube']) {
-  assert.ok(home.includes(`aria-label="Home (${platform} profile not configured)"`));
+  assert.ok(!home.includes(`aria-label="Home (${platform} profile not configured)"`));
 }
 console.log('Content checks passed: pricing basis, safari exclusions, homepage social links and unsupported claims.');

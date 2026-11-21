@@ -110,15 +110,15 @@ const Footer = () => {
             <p className="text-slate-400 max-w-xs mb-6 leading-relaxed">{siteConfig.company.tagline}</p>
             <p className="text-slate-500 text-sm max-w-xs">{siteConfig.company.description}</p>
             <div className="mt-6 flex gap-4">
-              {socialLinks.map((social) => (
+              {socialLinks.filter((social) => social.href).map((social) => (
                 <a
                   key={social.label}
-                  href={social.href || '/'}
-                  target={social.href ? '_blank' : undefined}
+                  href={social.href}
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="p-2 text-slate-500 hover:text-gold-400 transition-colors rounded-lg hover:bg-brand-800"
-                  aria-label={social.href ? social.label : `Home (${social.label} profile not configured)`}
-                  title={social.href ? social.label : 'Back to home'}
+                  aria-label={social.label}
+                  title={social.label}
                 >
                   <social.icon />
                 </a>

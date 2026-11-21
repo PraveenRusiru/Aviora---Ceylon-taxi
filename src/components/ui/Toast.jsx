@@ -7,6 +7,10 @@ const ToastContext = createContext(null);
 export const ToastProvider = ({ children }) => {
   const [toasts, setToasts] = useState([]);
 
+  const removeToast = useCallback((id) => {
+    setToasts(prev => prev.filter(t => t.id !== id));
+  }, []);
+
   const showToast = useCallback((message, type = 'info', duration = 5000) => {
     const id = Date.now();
     setToasts(prev => [...prev, { id, message, type }]);
@@ -14,11 +18,7 @@ export const ToastProvider = ({ children }) => {
       setTimeout(() => removeToast(id), duration);
     }
     return id;
-  }, []);
-
-  const removeToast = useCallback((id) => {
-    setToasts(prev => prev.filter(t => t.id !== id));
-  }, []);
+  }, [removeToast]);
 
   const toast = {
     success: (msg, dur) => showToast(msg, 'success', dur),

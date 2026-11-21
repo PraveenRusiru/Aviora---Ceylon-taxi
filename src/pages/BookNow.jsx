@@ -21,10 +21,6 @@ const BookNow = () => {
     injectJsonLd(schema);
   }, []);
 
-  const handleBookingSuccess = (formData) => {
-    console.log('Booking submitted:', formData);
-  };
-
   const benefits = [
     { icon: Shield, title: 'Private Transfers', desc: 'Airport pickups and island-wide travel' },
     { icon: Car, title: 'Modern Fleet', desc: 'Well-maintained sedans, SUVs, vans & luxury vehicles' },
@@ -85,7 +81,7 @@ const BookNow = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <BookingFormLight onSuccess={handleBookingSuccess} />
+              <BookingFormLight />
             </motion.div>
           </Container>
         </section>

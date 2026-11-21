@@ -4,7 +4,7 @@ import { siteConfig } from '../data/siteConfig';
 
 const DEFAULT_GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyq1IZA3ZhmyjTzhs2y8XERIAlAH-f6xucDjXz8LYBnLdPc1_RFrGf6YxTwzkEQLAzFPA/exec';
 
-const buildWhatsAppMessage = (formData) => {
+export const buildWhatsAppMessage = (formData) => {
   const lines = [
     '🚗 *New Booking Request - Aviora Ceylon*',
     '',
@@ -42,6 +42,9 @@ const buildWhatsAppMessage = (formData) => {
   return encodeURIComponent(lines.join('\n'));
 };
 
+export const buildBookingWhatsAppUrl = (formData) =>
+  `https://wa.me/${siteConfig.contact.whatsapp}?text=${buildWhatsAppMessage(formData)}`;
+
 export const useGoogleFormSubmit = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState('idle');
@@ -76,7 +79,7 @@ export const useGoogleFormSubmit = () => {
         setSubmitStatus('success');
         return { 
           success: true, 
-          whatsappUrl: `https://wa.me/${siteConfig.contact.whatsapp}?text=${buildWhatsAppMessage(formData)}` 
+          whatsappUrl: buildBookingWhatsAppUrl(formData)
         };
       } else {
         throw new Error(result.error || 'Submission failed');
@@ -87,7 +90,7 @@ export const useGoogleFormSubmit = () => {
       setErrorMessage('Unable to submit form. Please use WhatsApp to complete your booking.');
       return {
         success: false,
-        whatsappUrl: `https://wa.me/${siteConfig.contact.whatsapp}?text=${buildWhatsAppMessage(formData)}`,
+        whatsappUrl: buildBookingWhatsAppUrl(formData),
         error: error.message,
       };
     } finally {

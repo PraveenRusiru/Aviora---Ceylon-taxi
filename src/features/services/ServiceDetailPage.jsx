@@ -238,7 +238,7 @@ const ServiceDetailPage = () => {
                   </div>
                 </div>
                 <h1 id="service-title" className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-brand-900 mb-4">
-                  {service.title}
+                  {slug === 'chauffeur-hire' ? 'Hire a Private Driver in Sri Lanka' : service.title}
                 </h1>
                 <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mb-6">
                   {service.overview}
@@ -307,6 +307,14 @@ const ServiceDetailPage = () => {
                   ))}
                 </div>
               </motion.div>
+
+              {slug === 'chauffeur-hire' && (
+                <section className="space-y-4" aria-labelledby="driver-planning-heading">
+                  <h2 id="driver-planning-heading" className="text-2xl font-display font-semibold text-brand-900">Plan your journey with a private driver</h2>
+                  <p className="text-slate-700">A driver can help with a day of sightseeing or a multi-day journey. For a quote, share your travel dates, pickup and drop-off points, destinations, passenger count and luggage needs. Ask us to confirm vehicle availability and the costs included for your itinerary, including fuel, tolls, waiting time, driver accommodation and entrance fees.</p>
+                  <p className="text-slate-700">Explore our <Link className="text-brand-700 underline" to="/travel-packages/sri-lanka-round-tour-5-days">5-day itinerary</Link>, <Link className="text-brand-700 underline" to="/travel-packages/sri-lanka-round-tour-7-days">7-day itinerary</Link> or <Link className="text-brand-700 underline" to="/travel-packages/sri-lanka-round-tour-10-days">10-day itinerary</Link>, then <Link className="text-brand-700 underline" to="/book-now">request a personalised quote</Link>.</p>
+                </section>
+              )}
 
               {service.faq && service.faq.length > 0 && (
                 <motion.div

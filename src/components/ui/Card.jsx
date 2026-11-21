@@ -32,13 +32,13 @@ const CardHeader = ({ children, className = '', ...props }) => (
 );
 
 const CardTitle = ({ children, className = '', ...props }) => (
-  <h3 className="text-lg font-semibold text-brand-900 ${className}" {...props}>
+  <h3 className={`text-lg font-semibold text-brand-900 ${className}`} {...props}>
     {children}
   </h3>
 );
 
 const CardDescription = ({ children, className = '', ...props }) => (
-  <p className="mt-1 text-sm text-slate-600 ${className}" {...props}>
+  <p className={`mt-1 text-sm text-slate-600 ${className}`} {...props}>
     {children}
   </p>
 );

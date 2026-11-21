@@ -1,0 +1,828 @@
+{
+  "pages": [
+    {
+      "url": "https://avioraceylon.com/",
+      "status": 200,
+      "final": "https://avioraceylon.com/",
+      "canonical": [
+        "https://avioraceylon.com/"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Sri Lanka Airport Transfers &amp; Private Driver Hire | Aviora Ceylon",
+      "description": "Book Sri Lanka airport transfers, private drivers and custom tours with Aviora Ceylon. Plan your route and request a personalised travel quote.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/safari-tours",
+      "status": 200,
+      "final": "https://avioraceylon.com/safari-tours",
+      "canonical": [
+        "https://avioraceylon.com/safari-tours"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Sri Lanka Safari Tours | Aviora Ceylon",
+      "description": "Explore Yala, Wilpattu and Udawalawe with private safari jeeps and hotel transfers in Sri Lanka.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/services",
+      "status": 200,
+      "final": "https://avioraceylon.com/services",
+      "canonical": [
+        "https://avioraceylon.com/services"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Private Driver &amp; Taxi Services in Sri Lanka | Aviora Ceylon",
+      "description": "Explore airport transfers, intercity journeys, day tours and private chauffeur hire across Sri Lanka.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/travel-packages",
+      "status": 200,
+      "final": "https://avioraceylon.com/travel-packages",
+      "canonical": [
+        "https://avioraceylon.com/travel-packages"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Sri Lanka Travel Packages &amp; Private Tours | Aviora Ceylon",
+      "description": "Browse Sri Lanka round tours, cultural journeys, hill country trips and coastal itineraries with a private driver.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/things-to-do",
+      "status": 200,
+      "final": "https://avioraceylon.com/things-to-do",
+      "canonical": [
+        "https://avioraceylon.com/things-to-do"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Things to Do in Sri Lanka | Aviora Ceylon",
+      "description": "Discover Sri Lanka attractions, wildlife safaris, cultural sites and day trips with private transfers.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/about",
+      "status": 200,
+      "final": "https://avioraceylon.com/about",
+      "canonical": [
+        "https://avioraceylon.com/about"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "About Aviora Ceylon",
+      "description": "Meet Aviora Ceylon and learn about our private driver, airport transfer and tour services across Sri Lanka.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/contact",
+      "status": 200,
+      "final": "https://avioraceylon.com/contact",
+      "canonical": [
+        "https://avioraceylon.com/contact"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Contact Aviora Ceylon",
+      "description": "Contact Aviora Ceylon to discuss your Sri Lanka itinerary, private transfers or a personalised travel quote.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/book-now",
+      "status": 200,
+      "final": "https://avioraceylon.com/book-now",
+      "canonical": [
+        "https://avioraceylon.com/book-now"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Book a Sri Lanka Transfer or Private Driver | Aviora Ceylon",
+      "description": "Request your Sri Lanka airport transfer or private driver. Share your route, travel date and vehicle preference.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/services/airport-transfers",
+      "status": 200,
+      "final": "https://avioraceylon.com/services/airport-transfers",
+      "canonical": [
+        "https://avioraceylon.com/services/airport-transfers"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Airport Transfers in Sri Lanka | Aviora Ceylon",
+      "description": "Reliable, punctual airport pickups and drop-offs to/from Bandaranaike International Airport (CMB) and domestic airports island-wide.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/services/intercity-transfers",
+      "status": 200,
+      "final": "https://avioraceylon.com/services/intercity-transfers",
+      "canonical": [
+        "https://avioraceylon.com/services/intercity-transfers"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Intercity Transfers in Sri Lanka | Aviora Ceylon",
+      "description": "Comfortable point-to-point travel between any cities in Sri Lanka \u2014 Colombo, Kandy, Galle, Ella, Nuwara Eliya, Jaffna, and beyond.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/services/day-tours",
+      "status": 200,
+      "final": "https://avioraceylon.com/services/day-tours",
+      "canonical": [
+        "https://avioraceylon.com/services/day-tours"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Day Tours in Sri Lanka | Aviora Ceylon",
+      "description": "Curated full-day and half-day excursions to Sri Lanka's top attractions \u2014 cultural sites, wildlife parks, tea estates, and coastal gems.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/services/chauffeur-hire",
+      "status": 200,
+      "final": "https://avioraceylon.com/services/chauffeur-hire",
+      "canonical": [
+        "https://avioraceylon.com/services/chauffeur-hire"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Chauffeur Hire in Sri Lanka | Aviora Ceylon",
+      "description": "Professional chauffeur-driven vehicles for daily hire \u2014 ideal for business travel, multi-day tours, weddings, and special occasions.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/travel-packages/sri-lanka-round-tour-3-days",
+      "status": 200,
+      "final": "https://avioraceylon.com/travel-packages/sri-lanka-round-tour-3-days",
+      "canonical": [
+        "https://avioraceylon.com/travel-packages/sri-lanka-round-tour-3-days"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Sri Lanka Round Tour - 3 Days | Aviora Ceylon",
+      "description": "Explore Airport / Colombo, Galle Fort, Mirissa Beach on a 3-day Sri Lanka tour with a private driver. View the itinerary and request a quote.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/travel-packages/sri-lanka-round-tour-5-days",
+      "status": 200,
+      "final": "https://avioraceylon.com/travel-packages/sri-lanka-round-tour-5-days",
+      "canonical": [
+        "https://avioraceylon.com/travel-packages/sri-lanka-round-tour-5-days"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Sri Lanka Round Tour - 5 Days | Aviora Ceylon",
+      "description": "Explore Airport, Sigiriya, Dambulla on a 5-day Sri Lanka tour with a private driver. View the itinerary and request a quote.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/travel-packages/sri-lanka-round-tour-7-days",
+      "status": 200,
+      "final": "https://avioraceylon.com/travel-packages/sri-lanka-round-tour-7-days",
+      "canonical": [
+        "https://avioraceylon.com/travel-packages/sri-lanka-round-tour-7-days"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Sri Lanka Round Tour - 7 Days | Aviora Ceylon",
+      "description": "Explore Airport, Anuradhapura, Sigiriya on a 7-day Sri Lanka tour with a private driver. View the itinerary and request a quote.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/travel-packages/sri-lanka-round-tour-10-days",
+      "status": 200,
+      "final": "https://avioraceylon.com/travel-packages/sri-lanka-round-tour-10-days",
+      "canonical": [
+        "https://avioraceylon.com/travel-packages/sri-lanka-round-tour-10-days"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Sri Lanka Round Tour - 10 Days | Aviora Ceylon",
+      "description": "Explore Airport, Negombo, Anuradhapura on a 10-day Sri Lanka tour with a private driver. View the itinerary and request a quote.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/travel-packages/cultural-triangle-explorer",
+      "status": 200,
+      "final": "https://avioraceylon.com/travel-packages/cultural-triangle-explorer",
+      "canonical": [
+        "https://avioraceylon.com/travel-packages/cultural-triangle-explorer"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Cultural Triangle Explorer | Aviora Ceylon",
+      "description": "Explore Colombo, Dambulla, Sigiriya on a 4-day Sri Lanka tour with a private driver. View the itinerary and request a quote.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/travel-packages/south-coast-wildlife",
+      "status": 200,
+      "final": "https://avioraceylon.com/travel-packages/south-coast-wildlife",
+      "canonical": [
+        "https://avioraceylon.com/travel-packages/south-coast-wildlife"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "South Coast &amp; Wildlife Safari | Aviora Ceylon",
+      "description": "Explore Colombo, Galle, Mirissa on a 5-day Sri Lanka tour with a private driver. View the itinerary and request a quote.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/travel-packages/hill-country-tea-trails",
+      "status": 200,
+      "final": "https://avioraceylon.com/travel-packages/hill-country-tea-trails",
+      "canonical": [
+        "https://avioraceylon.com/travel-packages/hill-country-tea-trails"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Hill Country Tea &amp; Trails | Aviora Ceylon",
+      "description": "Explore Colombo, Kandy, Nuwara Eliya on a 4-day Sri Lanka tour with a private driver. View the itinerary and request a quote.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/travel-packages/northern-heritage-islands",
+      "status": 200,
+      "final": "https://avioraceylon.com/travel-packages/northern-heritage-islands",
+      "canonical": [
+        "https://avioraceylon.com/travel-packages/northern-heritage-islands"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Northern Heritage &amp; Islands | Aviora Ceylon",
+      "description": "Explore Colombo, Anuradhapura, Jaffna on a 5-day Sri Lanka tour with a private driver. View the itinerary and request a quote.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/things-to-do/sigiriya-rock-fortress",
+      "status": 200,
+      "final": "https://avioraceylon.com/things-to-do/sigiriya-rock-fortress",
+      "canonical": [
+        "https://avioraceylon.com/things-to-do/sigiriya-rock-fortress"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Sigiriya Rock Fortress Climb | Aviora Ceylon",
+      "description": "Plan your visit to Sigiriya, Central Province. Explore sigiriya rock fortress climb, travel details and private transfer options.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/things-to-do/yala-national-park-safari",
+      "status": 200,
+      "final": "https://avioraceylon.com/things-to-do/yala-national-park-safari",
+      "canonical": [
+        "https://avioraceylon.com/things-to-do/yala-national-park-safari"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Yala National Park Safari | Aviora Ceylon",
+      "description": "Plan your visit to Yala, Southern Province. Explore yala national park safari, travel details and private transfer options.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/things-to-do/mirissa-whale-watching",
+      "status": 200,
+      "final": "https://avioraceylon.com/things-to-do/mirissa-whale-watching",
+      "canonical": [
+        "https://avioraceylon.com/things-to-do/mirissa-whale-watching"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Mirissa Whale Watching | Aviora Ceylon",
+      "description": "Plan your visit to Mirissa, Southern Province. Explore mirissa whale watching, travel details and private transfer options.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/things-to-do/ella-hike-nine-arches",
+      "status": 200,
+      "final": "https://avioraceylon.com/things-to-do/ella-hike-nine-arches",
+      "canonical": [
+        "https://avioraceylon.com/things-to-do/ella-hike-nine-arches"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Ella Hike: Little Adam's Peak &amp; Nine Arches Bridge | Aviora Ceylon",
+      "description": "Plan your visit to Ella, Uva Province. Explore ella hike: little adam's peak & nine arches bridge, travel details and private transfer options.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/things-to-do/galle-fort-walking-tour",
+      "status": 200,
+      "final": "https://avioraceylon.com/things-to-do/galle-fort-walking-tour",
+      "canonical": [
+        "https://avioraceylon.com/things-to-do/galle-fort-walking-tour"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Galle Fort Walking Tour | Aviora Ceylon",
+      "description": "Plan your visit to Galle, Southern Province. Explore galle fort walking tour, travel details and private transfer options.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/things-to-do/nuwara-eliya-tea-factory-tour",
+      "status": 200,
+      "final": "https://avioraceylon.com/things-to-do/nuwara-eliya-tea-factory-tour",
+      "canonical": [
+        "https://avioraceylon.com/things-to-do/nuwara-eliya-tea-factory-tour"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Nuwara Eliya Tea Factory &amp; Estate Tour | Aviora Ceylon",
+      "description": "Plan your visit to Nuwara Eliya, Central Province. Explore nuwara eliya tea factory & estate tour, travel details and private transfer options.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/things-to-do/horton-plains-worlds-end",
+      "status": 200,
+      "final": "https://avioraceylon.com/things-to-do/horton-plains-worlds-end",
+      "canonical": [
+        "https://avioraceylon.com/things-to-do/horton-plains-worlds-end"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Horton Plains &amp; World's End Trek | Aviora Ceylon",
+      "description": "Plan your visit to Horton Plains, Central Province. Explore horton plains & world's end trek, travel details and private transfer options.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/things-to-do/udawalawe-elephant-safari",
+      "status": 200,
+      "final": "https://avioraceylon.com/things-to-do/udawalawe-elephant-safari",
+      "canonical": [
+        "https://avioraceylon.com/things-to-do/udawalawe-elephant-safari"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Udawalawe Elephant Safari | Aviora Ceylon",
+      "description": "Plan your visit to Udawalawe, Sabaragamuwa Province. Explore udawalawe elephant safari, travel details and private transfer options.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/things-to-do/kandy-temple-tooth-cultural-show",
+      "status": 200,
+      "final": "https://avioraceylon.com/things-to-do/kandy-temple-tooth-cultural-show",
+      "canonical": [
+        "https://avioraceylon.com/things-to-do/kandy-temple-tooth-cultural-show"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Kandy Temple of the Tooth &amp; Cultural Show | Aviora Ceylon",
+      "description": "Plan your visit to Kandy, Central Province. Explore kandy temple of the tooth & cultural show, travel details and private transfer options.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    },
+    {
+      "url": "https://avioraceylon.com/things-to-do/dambulla-cave-temple",
+      "status": 200,
+      "final": "https://avioraceylon.com/things-to-do/dambulla-cave-temple",
+      "canonical": [
+        "https://avioraceylon.com/things-to-do/dambulla-cave-temple"
+      ],
+      "robots": "index, follow, max-image-preview:large",
+      "x_robots": null,
+      "title": "Dambulla Cave Temple Exploration | Aviora Ceylon",
+      "description": "Plan your visit to Dambulla, Central Province. Explore dambulla cave temple exploration, travel details and private transfer options.",
+      "h1": 1,
+      "schema_types": [
+        [
+          "TaxiService",
+          "TravelAgency"
+        ],
+        "WebSite",
+        "Organization",
+        "WebPage",
+        "BreadcrumbList",
+        "TouristTrip"
+      ],
+      "scripts": [
+        "/assets/index-B2KQ08O8.js"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "requested": "https://www.avioraceylon.com/",
+      "status": 200,
+      "final": "https://avioraceylon.com/"
+    },
+    {
+      "requested": "http://avioraceylon.com/",
+      "status": 200,
+      "final": "https://avioraceylon.com/"
+    },
+    {
+      "requested": "https://avioraceylon.com/not-a-real-page-seo-check",
+      "status": 404,
+      "final": "https://avioraceylon.com/not-a-real-page-seo-check"
+    },
+    {
+      "requested": "https://avioraceylon.com/travel-packages/not-a-real-tour",
+      "status": 404,
+      "final": "https://avioraceylon.com/travel-packages/not-a-real-tour"
+    },
+    {
+      "requested": "https://avioraceylon.com/robots.txt",
+      "status": 200,
+      "final": "https://avioraceylon.com/robots.txt",
+      "body": "User-agent: *\nAllow: /\nDisallow: /api/\n\n# AI Crawlers - Allowed for citation visibility\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: CCBot\nAllow: /\n\nUser-agent: Bytespider\nAllow: /\n\nHost: https://avioraceylon.com\nSitemap: https://avioraceylon.com/sitemap.xml\n"
+    }
+  ],
+  "main_bundle_analytics_ids": [],
+  "main_bundle_has_gtag_loader": false
+}

@@ -1,7 +1,7 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Clock, Star, Check, Phone, MessageSquare, Car, Calendar, MapPin as MapPinIcon, DollarSign, Utensils, Mountain, Camera, HelpCircle, ChevronDown, ArrowRight } from 'lucide-react';
+import { Clock, Star, Check, Phone, MessageSquare, Car, Calendar, MapPin as MapPinIcon, DollarSign, Utensils, Mountain, Camera, HelpCircle, ArrowRight } from 'lucide-react';
 import { Button, Badge, Container, Card } from '../../components/ui';
 import { Navbar, Footer, WhatsAppWidget } from '../../layout';
 import { packagesData } from '../../data/packagesData';
@@ -32,7 +32,6 @@ const activityColors = {
 const PackageDetailPage = () => {
   const { slug } = useParams();
   const pkg = packagesData.find(p => p.slug === slug);
-  const [expandedDay, setExpandedDay] = useState(null);
 
   // Intelligently rank similar packages based on duration, category, route, and bestFor tags
   const similarPackages = useMemo(() => {
@@ -150,7 +149,7 @@ const PackageDetailPage = () => {
                   </Badge>
                 </div>
                 <h1 id="package-title" className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-brand-900 mb-4">
-                  {pkg.title}
+                  {slug === 'sri-lanka-round-tour-7-days' ? '7-Day Sri Lanka Tour with a Private Driver' : pkg.title}
                 </h1>
                 <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mb-6">
                   {pkg.overview}
@@ -190,9 +189,7 @@ const PackageDetailPage = () => {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
                     >
-                      <div className="flex items-center gap-4 p-4 bg-brand-50 border-b border-brand-100 cursor-pointer"
-                        onClick={() => setExpandedDay(expandedDay === index ? null : index)}
-                      >
+                      <div className="flex items-center gap-4 p-4 bg-brand-50 border-b border-brand-100">
                         <div className="shrink-0 w-10 h-10 bg-gold-500 rounded-full flex items-center justify-center text-brand-950 font-bold text-sm">
                           Day {dayPlan.day || index + 1}
                         </div>
@@ -208,17 +205,9 @@ const PackageDetailPage = () => {
                             </span>
                           )}
                         </div>
-                        <span className={`transition-transform duration-200 ${expandedDay === index ? 'rotate-180' : ''}`}>
-                          <ChevronDown className="h-5 w-5 text-slate-400" aria-hidden="true" />
-                        </span>
                       </div>
 
-                      {expandedDay === index && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          transition={{ duration: 0.3 }}
-                        >
+                        <div>
                           <div className="p-4 space-y-3">
                             {dayPlan.accommodation && (
                               <div className="flex items-center gap-2 text-sm font-medium text-brand-700 px-3 py-2 bg-gold-50 rounded-xl">
@@ -255,8 +244,7 @@ const PackageDetailPage = () => {
                               ))}
                             </div>
                           </div>
-                        </motion.div>
-                      )}
+                        </div>
                     </motion.div>
                   ))}
                 </div>
@@ -357,7 +345,7 @@ const PackageDetailPage = () => {
                       >
                         <img
                           src={image}
-                          alt={`${pkg.title} - Image ${index + 1}`}
+                          alt=""
                           className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                           loading="lazy"
                         />

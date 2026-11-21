@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Calendar, Clock, Users, MapPin, MessageSquare, Car, ArrowRight, Phone, Luggage, FileText, Loader2 } from 'lucide-react';
 import { Input, Select } from '../../components/ui';
 import { useGoogleFormSubmit } from '../../hooks';
+import { buildBookingWhatsAppUrl } from '../../hooks/useGoogleFormSubmit';
 import { validateBookingForm, getDefaultFormData, normalizePhoneNumber, countryCodeOptions, luggageOptions } from './validation';
 import { vehicleTypes } from '../../data/siteConfig';
 import { useToast } from '../../components/ui';
@@ -95,6 +96,7 @@ const BookingFormLight = ({ onSuccess }) => {
 
   const handleChange = (field, value) => {
     const updated = { ...formData, [field]: value };
+    setWhatsappUrl('');
     setFormData(updated);
 
     const validation = validateBookingForm(updated);
@@ -164,25 +166,17 @@ const BookingFormLight = ({ onSuccess }) => {
     const result = await submitBooking(submitData);
 
     if (result.success) {
-      toast.success('Booking saved to Google Sheets! Redirecting to WhatsApp...');
+      toast.success('Enquiry saved. You can also send the details on WhatsApp.');
       onSuccess?.(formData);
       setWhatsappUrl(result.whatsappUrl);
       setFormData(getDefaultFormData());
       setTouched({});
       setErrors({});
-      setTimeout(() => {
-        if (result.whatsappUrl) window.open(result.whatsappUrl, '_blank', 'noopener,noreferrer');
-      }, 1500);
     } else {
-      toast.error('Failed to save booking. Please try again or use WhatsApp.');
+      setWhatsappUrl(result.whatsappUrl);
+      toast.error('Could not confirm the enquiry was saved. Please try again or send it on WhatsApp.');
     }
     setIsSubmitting(false);
-  };
-
-  const handleWhatsAppFallback = () => {
-    if (whatsappUrl) {
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    }
   };
 
   useEffect(() => {
@@ -531,15 +525,16 @@ const BookingFormLight = ({ onSuccess }) => {
 
         {/* WhatsApp Alternative */}
         <div className="mt-6 text-center">
-          <p className="text-sm text-slate-600 mb-4">Prefer to book via WhatsApp?</p>
-          <button
-            type="button"
-            onClick={handleWhatsAppFallback}
+          <p className="text-sm text-slate-600 mb-4">Open WhatsApp and press Send to share these details with our team.</p>
+          <a
+            href={whatsappUrl || buildBookingWhatsAppUrl(formData)}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold rounded-lg transition-all duration-300 border-2 border-emerald-200 hover:border-emerald-300"
           >
             <MessageSquare className="h-5 w-5" />
-            Chat on WhatsApp
-          </button>
+            Continue to WhatsApp
+          </a>
         </div>
 
         {/* Terms & Privacy */}

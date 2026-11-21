@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createPortal } from 'react-dom';
@@ -82,7 +82,7 @@ const Modal = ({
           tabIndex={-1}
           className={`
             relative w-full ${sizeStyles[size]} bg-white rounded-2xl shadow-xl
-            overflow-hidden transform
+            overflow-hidden transform ${className}
           `}
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

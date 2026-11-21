@@ -30,12 +30,13 @@ const HeroCTA = ({ onBookingSuccess: _onBookingSuccess }) => {
         </motion.div>
 
         <motion.h1
+          id="hero-title"
           className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-display font-bold text-white leading-tight mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          Sri Lanka Private Drivers &{' '}
+          Private Sri Lanka Tours, Drivers &{' '}
           <span className="text-gold-400 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Airport Transfers</span>
         </motion.h1>
 
@@ -45,7 +46,7 @@ const HeroCTA = ({ onBookingSuccess: _onBookingSuccess }) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
-          English-speaking drivers. Fixed prices. No hidden fees. Airport transfers, city rides, and day tours — arranged islandwide.
+          Explore Sri Lanka at your own pace with a private driver. Plan airport transfers, day trips and customised multi-day tours, and request a personalised quote.
         </motion.p>
 
         <motion.div

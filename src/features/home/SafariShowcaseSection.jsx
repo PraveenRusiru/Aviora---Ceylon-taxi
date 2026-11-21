@@ -76,10 +76,10 @@ const SafariShowcaseSection = ({ className = '' }) => {
               Sri Lanka <span className="text-gold-400">Safari Expeditions</span>
             </h2>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Experience the world’s highest leopard density at <strong className="text-gold-300 font-semibold">Yala</strong>,
-              untouched deep jungle lakes at <strong className="text-emerald-300 font-semibold">Wilpattu</strong>, and
+              Explore wildlife habitats at <strong className="text-gold-300 font-semibold">Yala</strong>,
+              forest and lakes at <strong className="text-emerald-300 font-semibold">Wilpattu</strong>, and
               wild elephant habitats at <strong className="text-brand-300 font-semibold">Udawalawe</strong>.
-              Private AC taxi transfers combined with customized 4x4 open safari jeeps.
+              Private AC taxi transfers can be combined with 4x4 safari jeeps. Wildlife sightings are not guaranteed.
             </p>
           </motion.div>
         </div>
