@@ -55,16 +55,17 @@ assert.equal(missing.status, 404);
 console.log(`SEO checks passed for ${urls.length} pages, share images, JSON-LD, verification file and worker responses.`);
 
 const sevenDay = await readFile('dist/travel-packages/sri-lanka-round-tour-7-days/index.html', 'utf8');
-assert.match(sevenDay, /Total per vehicle for the tour/);
+assert.doesNotMatch(sevenDay, /Total per vehicle for the tour|Ticket Prices|\$[0-9]/);
 assert.match(sevenDay, /Meet your chauffeur at CMB Airport or Colombo/);
 assert.match(sevenDay, /7-Day Sri Lanka Tour with a Private Driver/);
 assert.doesNotMatch(sevenDay, /Per person \(twin share\)/);
-assert.match(await readFile('dist/travel-packages/cultural-triangle-explorer/index.html', 'utf8'), /Per person for the tour/);
+assert.doesNotMatch(await readFile('dist/travel-packages/cultural-triangle-explorer/index.html', 'utf8'), /Per person for the tour|Ticket Prices|\$[0-9]/);
 for (const url of urls) {
   const pathname = new URL(url).pathname;
   const html = await readFile(`dist${pathname === '/' ? '' : pathname}/index.html`, 'utf8');
   assert.doesNotMatch(html, /SLTDA\/REG\/2024\/001234|#1 Rated|Trusted by thousands|100% Elephant Guarantee|guaranteed wild elephant herds/i);
   assert.doesNotMatch(html, /<a[^>]*href=""/);
+  if (pathname.startsWith('/travel-packages')) assert.doesNotMatch(html, /\$\d|Ticket Prices|Estimated Total Ticket Cost|Price: (?:Low|High)/i, `Unexpected price on ${url}`);
 }
 assert.match(home, /Displayed safari rates cover the jeep and tracker only/);
 for (const platform of ['Facebook', 'Instagram', 'Twitter', 'YouTube']) {

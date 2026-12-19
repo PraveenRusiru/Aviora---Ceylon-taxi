@@ -1,6 +1,5 @@
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { MapPin, Clock, Star, ArrowRight } from 'lucide-react';
+import { MapPin, Clock, ArrowRight } from 'lucide-react';
 import { Card, Badge } from '../../components/ui';
 
 const categoryLabels = {
@@ -18,14 +17,7 @@ const PackageCard = ({ pkg, priority = false }) => {
   };
 
   return (
-    <motion.article
-      className="h-full"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5 }}
-      layout
-    >
+    <article className="h-full">
       <Link to={`/travel-packages/${pkg.slug}`} className="block h-full group">
         <Card className="h-full min-h-[560px] flex flex-col overflow-hidden transition-all duration-300 group-hover:shadow-lg group-hover:border-brand-300" hover>
           <div className="relative aspect-video overflow-hidden">
@@ -37,9 +29,10 @@ const PackageCard = ({ pkg, priority = false }) => {
               loading="lazy"
               aria-hidden="true"
             />
+            {pkg.illustrativeImage && <span className="absolute top-3 right-3 z-20 rounded-md bg-brand-950/80 px-2 py-1 text-xs text-white">Sri Lanka scenery</span>}
             <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2 z-20">
               <Badge variant="primary" size="sm" className="bg-brand-900/90 backdrop-blur-xs text-white border border-brand-700/50">
-                {pkg.durationDays} Days / {pkg.durationNights} Nights
+                {pkg.durationLabel || `${pkg.durationDays} Days / ${pkg.durationNights} Nights`}
               </Badge>
               {pkg.category && (
                 <Badge variant="outline" size="sm" className="bg-gold-400 text-brand-950 font-bold border-gold-300">
@@ -79,10 +72,6 @@ const PackageCard = ({ pkg, priority = false }) => {
             </div>
 
             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-brand-900 font-bold">
-                <Star className="h-4.5 w-4.5 text-gold-500 fill-current shrink-0" aria-hidden="true" />
-                <span className="text-base sm:text-sm">{pkg.priceCue}</span>
-              </div>
               <span className="text-sm sm:text-xs font-bold text-brand-600 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                 View Plan <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -90,7 +79,7 @@ const PackageCard = ({ pkg, priority = false }) => {
           </Card.Content>
         </Card>
       </Link>
-    </motion.article>
+    </article>
   );
 };
 

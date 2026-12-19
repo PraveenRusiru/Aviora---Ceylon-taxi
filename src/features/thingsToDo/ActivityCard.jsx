@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Check, Clock, Users, Car, Shield, MapPin } from 'lucide-react';
 import { Card, Badge } from '../../components/ui';
@@ -123,28 +122,22 @@ const difficultyColors = {
 
 const ActivityCard = ({ activity, priority = false }) => {
   const categoryLabel = categoryLabels[activity.category] || 'Activity';
-  const tagline = activityTaglines[activity.title] || activity.overview.slice(0, 100) + '...';
+  const tagline = activityTaglines[activity.title] || activity.overview;
   const highlights = activityHighlights[activity.title] || [];
 
   return (
-    <motion.article
-      className="h-full"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5 }}
-    >
+    <article className="h-full">
       <Link to={`/things-to-do/${activity.slug}`} className="block">
         <Card className="h-full min-h-[553px] flex flex-col overflow-hidden" hover>
           <div className="relative aspect-video overflow-hidden">
               <div className="absolute inset-0 bg-linear-to-t from-brand-900/80 via-transparent to-transparent" />
-            <img
+            {activity.image ? <img
               src={activity.image}
               alt=""
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
               aria-hidden="true"
-            />
+            /> : <div className="w-full h-full bg-gradient-to-br from-brand-100 to-brand-300 flex items-center justify-center"><MapPin className="h-12 w-12 text-brand-600" aria-hidden="true" /></div>}
             <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
               <Badge variant="primary" size="sm" className="bg-brand-600 text-white">
                 {activity.duration}
@@ -177,14 +170,14 @@ const ActivityCard = ({ activity, priority = false }) => {
               </div>
             </div>
 
-            <div className="mt-4 flex items-center gap-2">
+            {activity.priceCue && <div className="mt-4 flex items-center gap-2">
               <Shield className="h-4.5 w-4.5 text-gold-500 shrink-0" aria-hidden="true" />
               <span className="text-base sm:text-sm font-bold text-slate-900 sm:text-slate-700">{activity.priceCue}</span>
-            </div>
+            </div>}
           </Card.Content>
         </Card>
       </Link>
-    </motion.article>
+    </article>
   );
 };
 

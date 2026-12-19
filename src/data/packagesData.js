@@ -1,3 +1,4 @@
+import { additionalPackages } from './additionalPackages';
 import yalaImage from '../assets/yala national park.jpeg';
 
 export const packagesData = [
@@ -1178,6 +1179,7 @@ export const packagesData = [
       { type: 'Van', capacity: '5–7 pax', priceDisplay: '$355 USD' },
     ],
   },
+  ...additionalPackages,
 ];
 
 export const packageCategories = [
@@ -1190,9 +1192,6 @@ export const packageCategories = [
 
 export const durationFilterOptions = [
   { value: 'all', label: 'All Durations' },
-  { value: '3', label: '3 Days', days: 3 },
-  { value: '4', label: '4 Days', days: 4 },
-  { value: '5', label: '5 Days', days: 5 },
-  { value: '7', label: '7 Days', days: 7 },
-  { value: '10', label: '10 Days', days: 10 },
+  ...[...new Set(packagesData.map(pkg => pkg.durationDays))].sort((a, b) => a - b)
+    .map(days => ({ value: String(days), label: days === 1 ? '1 Day or Less' : `${days} Days`, days })),
 ];

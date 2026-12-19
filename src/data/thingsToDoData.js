@@ -1,3 +1,4 @@
+import { moreActivities } from './moreActivities';
 import activityImage7 from '../assets/dambulla-cave-temple.jpeg';
 import activityImage6 from '../assets/kandy-temple-tooth-cultural-show.jpeg';
 import activityImage5 from '../assets/horton-plains-worlds-end.jpeg';
@@ -487,6 +488,7 @@ King Valagamba (1st century BCE) took refuge here during a 14-year exile, later 
       "polonnaruwa-ancient-city",
     ],
   },
+  ...moreActivities,
 ];
 
 export const activityCategories = [
@@ -504,19 +506,12 @@ export const categoryTypes = [
   { value: 'pilgrimage', label: 'Pilgrimage' },
   { value: 'cultural', label: 'Cultural' },
   { value: 'entertainment', label: 'Entertainment' },
+  { value: 'wellness', label: 'Wellness' },
 ];
 
 export const places = [
   { value: 'all', label: 'All Places' },
-  { value: 'sigiriya', label: 'Sigiriya' },
-  { value: 'yala', label: 'Yala' },
-  { value: 'mirissa', label: 'Mirissa' },
-  { value: 'ella', label: 'Ella' },
-  { value: 'galle', label: 'Galle' },
-  { value: 'nuwara-eliya', label: 'Nuwara Eliya' },
-  { value: 'udawalawe', label: 'Udawalawe' },
-  { value: 'kandy', label: 'Kandy' },
-  { value: 'dambulla', label: 'Dambulla' },
+  ...[...new Set(thingsToDoData.map(activity => activity.place))].sort((a, b) => a.localeCompare(b)).map(place => ({ value: place.toLowerCase(), label: place })),
 ];
 
 export const months = [
