@@ -8,6 +8,7 @@ import { servicesData, serviceCategories } from '../../data/servicesData';
 const ServicesGrid = ({ 
   title = 'Our Services', 
   subtitle = 'Comprehensive travel solutions tailored for your Sri Lanka journey',
+  horizontal = false,
   showViewAll = true,
   limit,
   className = ''
@@ -52,7 +53,7 @@ const ServicesGrid = ({
         </motion.div>
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className={`grid grid-cols-1 gap-6 ${horizontal ? '' : 'md:grid-cols-2 lg:grid-cols-4'}`}
           initial="hidden"
           animate="show"
           variants={{
@@ -67,6 +68,7 @@ const ServicesGrid = ({
             <ServiceCard
               key={service.slug}
               service={service}
+              horizontal={horizontal}
               priority={index === 0}
             />
           ))}
