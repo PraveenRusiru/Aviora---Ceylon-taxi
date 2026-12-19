@@ -1,86 +1,43 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Clock, ArrowRight } from 'lucide-react';
-import { Card, Badge } from '../../components/ui';
+import { ArrowRight, Clock, MapPin, Sparkles } from 'lucide-react';
 
 const categoryLabels = {
   'round-tours': 'Round Tour',
-  'cultural': 'Cultural & Heritage',
-  'wildlife': 'Wildlife & Nature',
-  'hill': 'Hill Country',
+  cultural: 'Cultural & Heritage',
+  wildlife: 'Wildlife & Nature',
+  hill: 'Hill Country',
 };
 
-const PackageCard = ({ pkg, priority = false }) => {
-  const difficultyColors = {
-    Easy: 'bg-brand-100 text-brand-700',
-    Moderate: 'bg-gold-100 text-gold-800',
-    Hard: 'bg-red-100 text-red-700',
-  };
-
-  return (
-    <article className="h-full">
-      <Link to={`/travel-packages/${pkg.slug}`} className="block h-full group">
-        <Card className="h-full min-h-[560px] flex flex-col overflow-hidden transition-all duration-300 group-hover:shadow-lg group-hover:border-brand-300" hover>
-          <div className="relative aspect-video overflow-hidden">
-            <div className="absolute inset-0 bg-linear-to-t from-brand-950/80 via-transparent to-transparent z-10" />
-            <img
-              src={pkg.thumbnail}
-              alt=""
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              loading="lazy"
-              aria-hidden="true"
-            />
-            {pkg.illustrativeImage && <span className="absolute top-3 right-3 z-20 rounded-md bg-brand-950/80 px-2 py-1 text-xs text-white">Sri Lanka scenery</span>}
-            <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2 z-20">
-              <Badge variant="primary" size="sm" className="bg-brand-900/90 backdrop-blur-xs text-white border border-brand-700/50">
-                {pkg.durationLabel || `${pkg.durationDays} Days / ${pkg.durationNights} Nights`}
-              </Badge>
-              {pkg.category && (
-                <Badge variant="outline" size="sm" className="bg-gold-400 text-brand-950 font-bold border-gold-300">
-                  {categoryLabels[pkg.category] || pkg.category}
-                </Badge>
-              )}
-              <Badge variant="outline" size="sm" className={`backdrop-blur-xs ${difficultyColors[pkg.difficulty] || 'bg-brand-100 text-brand-700'}`}>
-                {pkg.difficulty}
-              </Badge>
-              {priority && <Badge variant="warning" size="sm" className="bg-brand-600 text-white">Popular</Badge>}
-            </div>
-          </div>
-
-          <Card.Content className="flex-1 flex flex-col p-6">
-            <div className="mb-3 flex flex-wrap gap-2">
-              <Badge variant="outline" size="sm" className="text-brand-700 bg-brand-50 border-brand-200">
-                {pkg.bestFor.slice(0, 2).join(', ')}
-              </Badge>
-            </div>
-
-            <Card.Title className="text-xl sm:text-2xl font-bold text-brand-900 mb-2 line-clamp-2 min-h-12 group-hover:text-brand-600 transition-colors">
-              {pkg.title}
-            </Card.Title>
-            <Card.Description className="flex-1 line-clamp-3 text-slate-600 text-base sm:text-sm leading-relaxed">
-              {pkg.overview}
-            </Card.Description>
-
-            <div className="mt-4 space-y-2.5 pt-3 border-t border-slate-100 text-sm sm:text-xs text-slate-700 sm:text-slate-600">
-              <div className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
-                <span className="line-clamp-2 leading-tight">{pkg.route.join(' → ')}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-slate-400 shrink-0" aria-hidden="true" />
-                <span>Best: {pkg.bestTime}</span>
-              </div>
-            </div>
-
-            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-sm sm:text-xs font-bold text-brand-600 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                View Plan <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </span>
-            </div>
-          </Card.Content>
-        </Card>
-      </Link>
-    </article>
-  );
-};
+const PackageCard = ({ pkg, priority = false }) => (
+  <article className="h-full">
+    <Link to={`/travel-packages/${pkg.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-md shadow-brand-900/5 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-400 hover:shadow-xl hover:shadow-brand-900/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-600">
+      <div className="relative aspect-[4/3] overflow-hidden bg-brand-800">
+        <img src={pkg.thumbnail} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-950/10 to-brand-950/30" aria-hidden="true" />
+        <div className="absolute left-4 right-4 top-4 flex items-start justify-between gap-2">
+          {pkg.category && <span className="rounded-full bg-gold-400 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-950 shadow-lg">{categoryLabels[pkg.category] || pkg.category}</span>}
+          {priority && <span className="flex items-center gap-1 rounded-full bg-brand-950/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm"><Sparkles className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" /> Popular</span>}
+        </div>
+        {pkg.illustrativeImage && <span className="absolute bottom-12 left-5 rounded-full bg-brand-950/80 px-3 py-1 text-xs text-white">Sri Lanka scenery</span>}
+        <div className="absolute bottom-4 left-5 right-5 flex items-start gap-2 text-sm font-semibold text-white">
+          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
+          <span className="line-clamp-2">{pkg.route.join(' → ')}</span>
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-brand-800"><Clock className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />{pkg.durationLabel || `${pkg.durationDays} Days / ${pkg.durationNights} Nights`}</span>
+          {pkg.difficulty && <span className="rounded-full bg-gold-100 px-3 py-1.5 text-gold-800">{pkg.difficulty}</span>}
+        </div>
+        <h3 className="font-display text-xl font-bold leading-snug text-brand-950 transition-colors group-hover:text-brand-700 sm:text-2xl">{pkg.title}</h3>
+        <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">{pkg.overview}</p>
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-brand-100 pt-4">
+          <span className="text-xs font-medium text-slate-600">Best: {pkg.bestTime}</span>
+          <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-brand-800">View Plan <span className="rounded-full bg-brand-900 p-2 text-gold-400 transition-colors group-hover:bg-gold-400 group-hover:text-brand-950"><ArrowRight className="h-4 w-4" aria-hidden="true" /></span></span>
+        </div>
+      </div>
+    </Link>
+  </article>
+);
 
 export default PackageCard;

@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Container } from '../components/ui';
+import { Compass } from 'lucide-react';
+import PageHero from '../components/PageHero';
+import sigiriya from '../assets/sigiriya-rock-fortress.jpg';
 import { Navbar, Footer, WhatsAppWidget } from '../layout';
 import { ThingsToDoGrid } from '../features/thingsToDo';
-import { siteConfig } from '../data/siteConfig';
 import { applyMetaTags, buildLocalBusinessSchema, injectJsonLd } from '../utils/seo';
 
 const ThingsToDo = () => {
@@ -24,23 +24,16 @@ const ThingsToDo = () => {
       <Navbar />
       
       <main id="main-content">
-        <section className="bg-brand-900 text-white py-20 lg:py-28" aria-labelledby="page-title">
-          <Container>
-            <motion.div
-              className="max-w-3xl"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <h1 id="page-title" className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold mb-6">
-                Things To Do in Sri Lanka
-              </h1>
-              <p className="text-lg sm:text-xl text-slate-300 leading-relaxed">
-                Discover unforgettable experiences across Sri Lanka's diverse landscapes. Filter by place, month, or experience type to find your perfect adventure.
-              </p>
-            </motion.div>
-          </Container>
-        </section>
+        <PageHero
+          image={sigiriya}
+          icon={Compass}
+          eyebrow="Discover Sri Lanka"
+          title="Things To Do in Sri Lanka"
+          description="Discover unforgettable experiences across Sri Lanka's diverse landscapes. Filter by place, month, or experience type to find your perfect adventure."
+          target="#activities-heading"
+          linkLabel="Explore Activities"
+          message="Hello Aviora Ceylon! I would like to explore activities in Sri Lanka."
+        />
 
         <ThingsToDoGrid 
           title="All Activities"

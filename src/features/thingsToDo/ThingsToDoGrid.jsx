@@ -220,6 +220,7 @@ const ThingsToDoGrid = ({
                 key={activity.slug}
                 activity={activity}
                 priority={index === 0}
+                featured
               />
             ))}
           </Carousel>

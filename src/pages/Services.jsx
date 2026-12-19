@@ -6,17 +6,15 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Car, Check, MessageSquare } from 'lucide-react';
 import { servicesData, serviceCategories } from '../data/servicesData';
 import colombo from '../assets/colombo.jpg';
-import ella from '../assets/ella-hike-nine-arches.jpeg';
-import galle from '../assets/galle-fort-walking-tour.jpg';
 import { PopularAirportRoutes } from '../features/services';
 import { siteConfig } from '../data/siteConfig';
 import { applyMetaTags, buildLocalBusinessSchema, injectJsonLd } from '../utils/seo';
 
 const presentation = {
-  'airport-transfers': { category: 'transfers', image: 'https://images.unsplash.com/photo-1556388158-158ea5ccacbd?w=1000&q=80' },
-  'intercity-transfers': { category: 'transfers', image: ella },
-  'day-tours': { category: 'tours', image: galle },
-  'chauffeur-hire': { category: 'hire', image: colombo },
+  'airport-transfers': { category: 'transfers' },
+  'intercity-transfers': { category: 'transfers' },
+  'day-tours': { category: 'tours' },
+  'chauffeur-hire': { category: 'hire' },
 };
 
 const Services = () => {
@@ -135,7 +133,7 @@ const Services = () => {
                 >
                   <div className="relative w-1/3 sm:w-2/5 shrink-0 overflow-hidden">
                     <img
-                      src={presentation[service.slug].image}
+                      src={service.images[0]}
                       alt=""
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"

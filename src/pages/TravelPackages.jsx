@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { Compass } from 'lucide-react';
+import PageHero from '../components/PageHero';
+import ella from '../assets/ella-hike-nine-arches.jpeg';
 import { Link } from 'react-router-dom';
 import { Container } from '../components/ui';
 import { Navbar, Footer, WhatsAppWidget } from '../layout';
@@ -24,26 +26,16 @@ const TravelPackages = () => {
       <Navbar />
       
       <main id="main-content">
-        <section className="bg-brand-900 text-white py-20 lg:py-28" aria-labelledby="page-title">
-          <Container>
-            <motion.div
-              className="max-w-3xl"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-semibold uppercase tracking-wider mb-4 border border-gold-400/30">
-                Private Driver & Chauffeur Hire
-              </span>
-              <h1 id="page-title" className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold mb-6">
-                Sri Lanka Private Tour Packages
-              </h1>
-              <p className="text-lg sm:text-xl text-slate-300 leading-relaxed">
-                Explore city tours, day trips and multi-day journeys across Sri Lanka. Compare routes and tour styles, or contact us to plan a trip around your interests.
-              </p>
-            </motion.div>
-          </Container>
-        </section>
+        <PageHero
+          image={ella}
+          icon={Compass}
+          eyebrow="Private Driver & Chauffeur Hire"
+          title="Sri Lanka Private Tour Packages"
+          description="Explore city tours, day trips and multi-day journeys across Sri Lanka. Compare routes and tour styles, or contact us to plan a trip around your interests."
+          target="#packages-heading"
+          linkLabel="Browse Packages"
+          message="Hello Aviora Ceylon! I would like to inquire about a Sri Lanka tour package."
+        />
 
         <PackagesGrid 
           title="Browse Tours & Itineraries"
