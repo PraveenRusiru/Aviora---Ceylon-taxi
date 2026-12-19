@@ -1,3 +1,8 @@
+import airportImage from '../assets/Aviora Ceylon Taxi airport pickup-1.png';
+import chauffeurImage from '../assets/Luxury Colombo Chauffeur Service-2.png';
+import dayTourImage from '../assets/Sigiriya day tour adventure-3.png';
+import intercityImage from '../assets/Scenic intercity transfers through Sri Lanka-4.png';
+
 export const servicesData = [
   {
     title: 'Airport Transfers',
@@ -17,10 +22,7 @@ Whether you're arriving for a holiday, business trip, or returning home, our air
       'Multiple vehicle options (Sedan, Van, SUV)',
       'Corporate accounts & invoicing available',
     ],
-    images: [
-      '/images/services/airport-1.jpg',
-      '/images/services/airport-2.jpg',
-    ],
+    images: [airportImage],
     faq: [
       {
         q: 'What happens if my flight is delayed?',
@@ -54,10 +56,7 @@ Travel in air-conditioned comfort with experienced drivers who know the best rou
       'Available 24/7, 365 days a year',
       'Multi-city itineraries supported',
     ],
-    images: [
-      '/images/services/intercity-1.jpg',
-      '/images/services/intercity-2.jpg',
-    ],
+    images: [intercityImage],
     faq: [
       {
         q: 'Can I stop for meals or sightseeing?',
@@ -91,10 +90,7 @@ Your private driver-guide doubles as a knowledgeable companion, sharing stories,
       'Half-day (6hr) & full-day (10hr) options',
       'Multilingual guides available',
     ],
-    images: [
-      '/images/services/daytours-1.jpg',
-      '/images/services/daytours-2.jpg',
-    ],
+    images: [dayTourImage],
     faq: [
       {
         q: 'Are entrance fees included?',
@@ -128,10 +124,7 @@ Our chauffeurs are carefully vetted, licensed, and trained in hospitality. They 
       'Airport standby & hotel transfers included',
       'Corporate billing & long-term contracts',
     ],
-    images: [
-      '/images/services/chauffeur-1.jpg',
-      '/images/services/chauffeur-2.jpg',
-    ],
+    images: [chauffeurImage],
     faq: [
       {
         q: 'What\'s included in the daily rate?',

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MapPin, Clock, Star, Check, Shield, Phone, MessageSquare, Car, Calendar, Users, MapPin as MapPinIcon } from 'lucide-react';
+import { MapPin, Clock, Check, Shield, Phone, MessageSquare, Car, Calendar, Users, MapPin as MapPinIcon } from 'lucide-react';
 import { Button, Badge, Container, Card } from '../../components/ui';
 import { thingsToDoData } from '../../data/thingsToDoData';
 import { siteConfig, vehicleTypes } from '../../data/siteConfig';
@@ -42,20 +42,6 @@ const ActivityDetailPage = () => {
     );
   }
 
-  const categoryColors = {
-    'Cultural & Heritage': 'bg-brand-100 text-brand-700',
-    'Wildlife & Nature': 'bg-brand-100 text-brand-700',
-    'Marine Wildlife': 'bg-brand-100 text-brand-700',
-    'Hiking & Nature': 'bg-gold-100 text-gold-800',
-    'Wellness & Relaxation': 'bg-brand-100 text-brand-700',
-  };
-
-  const difficultyColors = {
-    Easy: 'bg-brand-100 text-brand-700',
-    Moderate: 'bg-gold-100 text-gold-800',
-    Hard: 'bg-red-100 text-red-700',
-  };
-
   const handleBookNow = () => {
     const bookingSection = document.getElementById('booking');
     if (bookingSection) {
@@ -68,19 +54,29 @@ const ActivityDetailPage = () => {
   return (
     <>
       <Navbar />
-      <section className="bg-brand-50 py-12 lg:py-16" aria-label="Breadcrumb">
-        <Container>
-          <nav className="flex items-center gap-2 text-sm" aria-label="Breadcrumb">
-            <Link to="/" className="text-slate-500 hover:text-brand-400">Home</Link>
-            <span className="text-slate-400" aria-hidden="true">/</span>
-            <Link to="/things-to-do" className="text-slate-500 hover:text-brand-400">Things To Do</Link>
-            <span className="text-slate-400" aria-hidden="true">/</span>
-            <span className="font-medium text-brand-900" aria-current="page">{activity.title}</span>
+      <section className="relative overflow-hidden bg-brand-950 text-white" aria-labelledby="activity-title">
+        {activity.image && <img src={activity.image} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-950/75 to-brand-950/35" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-transparent to-brand-950/35" aria-hidden="true" />
+        <Container className="relative pt-32 pb-16 lg:pt-40 lg:pb-24">
+          <nav className="mb-10 flex flex-wrap items-center gap-2 text-sm text-white/75" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-gold-300">Home</Link><span aria-hidden="true">/</span>
+            <Link to="/things-to-do" className="hover:text-gold-300">Things To Do</Link><span aria-hidden="true">/</span>
+            <span className="text-white" aria-current="page">{activity.title}</span>
           </nav>
+          <motion.div className="max-w-3xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <span className="inline-flex rounded-full border border-gold-400/40 bg-gold-500/20 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-gold-300">{activity.category}</span>
+            <h1 id="activity-title" className="mt-5 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{activity.title}</h1>
+            <div className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-brand-950/60 px-4 py-2"><MapPinIcon className="h-4 w-4 text-gold-400" aria-hidden="true" />{activity.location}</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-brand-950/60 px-4 py-2"><Clock className="h-4 w-4 text-gold-400" aria-hidden="true" />{activity.duration}</span>
+              {activity.difficulty && <span className="rounded-full bg-gold-400 px-4 py-2 text-brand-950">{activity.difficulty}</span>}
+            </div>
+          </motion.div>
         </Container>
       </section>
 
-      <section className="py-16 lg:py-20" aria-labelledby="activity-title">
+      <section className="bg-brand-50/50 py-16 lg:py-20" aria-label="Activity details">
         <Container>
           <motion.div
             className="grid lg:grid-cols-3 gap-10 lg:gap-12"
@@ -94,39 +90,12 @@ const ActivityDetailPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <Badge variant="outline" size="sm" className={categoryColors[activity.category] || 'bg-brand-100 text-brand-700'}>
-                    {activity.category}
-                  </Badge>
-                  <Badge variant="primary" size="sm">{activity.duration}</Badge>
-                  <Badge variant="outline" size="sm" className={difficultyColors[activity.difficulty] || 'bg-brand-100 text-brand-700'}>
-                    {activity.difficulty}
-                  </Badge>
-                </div>
-                <h1 id="activity-title" className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-brand-900 mb-4">
-                  {activity.title}
-                </h1>
-                <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mb-6">
-                  {activity.overview}
-                </p>
-
-                <div className="grid md:grid-cols-3 gap-4 text-sm">
-                  <div className="flex items-center gap-2 p-3 bg-brand-50 rounded-xl">
-                    <Clock className="h-5 w-5 text-brand-400" aria-hidden="true" />
-                    <span className="font-medium text-brand-900">{activity.duration}</span>
-                  </div>
-                  <div className="flex items-center gap-2 p-3 bg-brand-50 rounded-xl">
-                    <MapPinIcon className="h-5 w-5 text-brand-400" aria-hidden="true" />
-                    <span className="font-medium text-brand-900">{activity.location}</span>
-                  </div>
-                  <div className="flex items-center gap-2 p-3 bg-brand-50 rounded-xl">
-                    <Star className="h-5 w-5 text-gold-400 fill-current" aria-hidden="true" />
-                    <span className="font-medium text-brand-900">{activity.priceCue}</span>
-                  </div>
-                </div>
+                <span className="text-xs font-bold uppercase tracking-widest text-gold-700">Discover the experience</span>
+                <h2 className="mt-2 mb-4 font-display text-3xl font-bold text-brand-950">About this activity</h2>
+                <p className="max-w-2xl text-lg leading-relaxed text-slate-700">{activity.overview}</p>
               </motion.div>
 
-              <motion.div
+              {activity.highlights.length > 0 && <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
@@ -136,19 +105,19 @@ const ActivityDetailPage = () => {
                   {activity.highlights.map((highlight, index) => (
                     <motion.div
                       key={index}
-                      className="flex items-start gap-3 p-4 bg-white rounded-xl border border-brand-100 hover:border-brand-200 transition-colors"
+                      className="flex items-start gap-3 rounded-2xl border border-brand-100 bg-white p-4 shadow-sm transition-colors hover:border-gold-400"
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
                     >
-                      <div className="flex-shrink-0 p-2 bg-brand-100 rounded-lg">
-                        <Check className="h-5 w-5 text-brand-400" aria-hidden="true" />
+                      <div className="flex-shrink-0 p-2 bg-gold-100 rounded-lg">
+                        <Check className="h-5 w-5 text-gold-700" aria-hidden="true" />
                       </div>
                       <p className="text-slate-700">{highlight}</p>
                     </motion.div>
                   ))}
                 </div>
-              </motion.div>
+              </motion.div>}
 
               {activity.includes && activity.includes.length > 0 && (
                 <motion.div
@@ -224,16 +193,10 @@ const ActivityDetailPage = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               <div className="sticky top-24 space-y-6">
-                <Card className="p-6 bg-gradient-to-br from-brand-100 to-brand-50 border-brand-200">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-3 bg-brand-400 rounded-xl">
-                      <Star className="h-6 w-6 text-brand-950 fill-current" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-brand-900">{activity.priceCue}</p>
-                      <p className="text-sm text-slate-600">Per person</p>
-                    </div>
-                  </div>
+                <Card className="bg-gradient-to-br from-brand-900 to-brand-950 border-brand-800 shadow-xl" padding="p-6">
+                  <h2 className="mb-2 font-display text-2xl font-bold text-white">Plan your experience</h2>
+                  <p className="mb-6 text-sm leading-relaxed text-brand-100">Let us help you arrange your visit and transport.</p>
+
                   <div className="space-y-4">
                     <Button
                       variant="primary"
@@ -258,7 +221,7 @@ const ActivityDetailPage = () => {
                     </Button>
                     <a
                       href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
-                      className="w-full flex items-center justify-center gap-2 px-4 py-3 border-2 border-brand-200 text-brand-900 rounded-lg font-medium hover:border-brand-300 hover:text-brand-400 transition-colors min-h-[52px]"
+                      className="w-full flex items-center justify-center gap-2 px-4 py-3 border-2 border-white/30 text-white rounded-lg font-medium hover:border-gold-400 hover:text-gold-300 transition-colors min-h-[52px]"
                     >
                       <Phone className="h-5 w-5" aria-hidden="true" />
                       Call Us

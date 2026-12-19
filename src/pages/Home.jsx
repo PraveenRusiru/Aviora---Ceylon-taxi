@@ -79,7 +79,9 @@ const Home = () => {
         <PopularAirportRoutes />
 
         <ServicesGrid 
-          title="Private Driver & Travel Services"
+          className="bg-brand-900"
+          dark
+          title={<>Private Driver &amp; <span className="text-gold-400">Travel Services</span></>}
           subtitle="Airport transfers, scenic intercity journeys, day excursions, and private multi-day chauffeurs"
           limit={4}
         />

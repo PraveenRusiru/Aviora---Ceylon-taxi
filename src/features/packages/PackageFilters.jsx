@@ -2,6 +2,8 @@ import { Search, X, SlidersHorizontal, Calendar, Tag, ArrowUpDown } from 'lucide
 import { packageCategories, durationFilterOptions } from '../../data/packagesData';
 
 const PackageFilters = ({
+  selectedTourType,
+  onSelectTourType,
   selectedDuration,
   onSelectDuration,
   selectedCategory,
@@ -60,14 +62,21 @@ const PackageFilters = ({
             className="w-full sm:w-auto py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
           >
             <option value="recommended">Featured / Recommended</option>
-            <option value="duration-asc">Duration: Low to High (3 → 10 Days)</option>
-            <option value="duration-desc">Duration: High to Low (10 → 3 Days)</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
+            <option value="duration-asc">Duration: Shortest First</option>
+            <option value="duration-desc">Duration: Longest First</option>
           </select>
         </div>
       </div>
 
+      <div className="pt-4 pb-2">
+        <span className="text-xs font-bold uppercase tracking-wider text-slate-600">Tour type:</span>
+        <div className="flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by tour type">
+          {[["all", "All Tours"], ["city", "City Tours"], ["day", "Day Tours"], ["multi", "Multi-Day Tours"]].map(([value, label]) => (
+            <button key={value} type="button" onClick={() => onSelectTourType(value)} aria-pressed={selectedTourType === value}
+              className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold ${selectedTourType === value ? 'bg-brand-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>{label}</button>
+          ))}
+        </div>
+      </div>
       {/* Middle Row: Duration Pills (Day Count) */}
       <div className="pt-4 pb-3">
         <div className="flex items-center gap-2 mb-2.5">

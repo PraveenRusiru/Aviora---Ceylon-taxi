@@ -35,7 +35,7 @@ const ThingsToDoGrid = ({
       const categoryMatch = activeCategory === 'all' || activity.category === categoryMap[activeCategory];
       const categoryTypeMatch = activeCategoryType === 'all' || activity.categoryType === activeCategoryType;
       const placeMatch = activePlace === 'all' || activity.place?.toLowerCase() === activePlace;
-      const monthMatch = activeMonth === 'all' || activity.months?.includes(activeMonth);
+      const monthMatch = activeMonth === 'all' || !activity.months?.length || activity.months.includes(activeMonth);
       return categoryMatch && categoryTypeMatch && placeMatch && monthMatch;
     });
   }, [activeCategory, activeCategoryType, activePlace, activeMonth]);
@@ -66,7 +66,19 @@ const ThingsToDoGrid = ({
     setActiveMonth(month);
   };
 
-  const activitiesToShow = limit ? applyFilters.slice(0, limit) : applyFilters;
+  // Mix newer experiences into the limited homepage preview so they are easy to find.
+  const previewActivities = limit && !hasActiveFilters
+    ? applyFilters.reduce((items, activity) => {
+        const group = activity.image ? items.withImages : items.newExperiences;
+        group.push(activity);
+        return items;
+      }, { withImages: [], newExperiences: [] })
+    : null;
+  const activitiesToShow = previewActivities
+    ? Array.from({ length: Math.max(previewActivities.withImages.length, previewActivities.newExperiences.length) }, (_, index) => [
+        previewActivities.withImages[index], previewActivities.newExperiences[index],
+      ]).flat().filter(Boolean).slice(0, limit)
+    : limit ? applyFilters.slice(0, limit) : applyFilters;
 
   const FilterSection = ({ label, options, activeValue, onChange, icon: Icon }) => (
     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-4">
@@ -143,6 +155,12 @@ const ThingsToDoGrid = ({
             />
           </div>
 
+          {activeMonth !== 'all' && (
+            <p className="mt-2 text-sm text-slate-600">
+              Activities with unconfirmed seasonal timing are also shown. Please check availability before booking.
+            </p>
+          )}
+
           {hasActiveFilters && (
             <div className="mt-4 flex items-center gap-3">
               <span className="text-sm text-slate-500">Active filters:</span>
@@ -202,6 +220,7 @@ const ThingsToDoGrid = ({
                 key={activity.slug}
                 activity={activity}
                 priority={index === 0}
+                featured
               />
             ))}
           </Carousel>
@@ -215,7 +234,7 @@ const ThingsToDoGrid = ({
               hidden: { opacity: 0 },
               show: {
                 opacity: 1,
-                transition: { staggerChildren: 0.1 },
+                transition: { staggerChildren: 0 },
               },
             }}
           >

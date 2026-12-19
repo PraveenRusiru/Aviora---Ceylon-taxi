@@ -1,3 +1,5 @@
+import { activityImages } from './activityImages';
+import { moreActivities } from './moreActivities';
 import activityImage7 from '../assets/dambulla-cave-temple.jpeg';
 import activityImage6 from '../assets/kandy-temple-tooth-cultural-show.jpeg';
 import activityImage5 from '../assets/horton-plains-worlds-end.jpeg';
@@ -35,13 +37,13 @@ Your climb begins at the water gardens, where symmetrical pools and fountains st
     includes: [
       "Private AC transport from your hotel",
       "Expert local guide with historical insights",
-      "Sigiriya entrance fee (${1} USD)",
+      "Sigiriya entrance fee",
       "Bottled water & refreshments",
       "Hotel pickup & drop-off",
     ],
     excludes: [
       "Meals (local lunch options available nearby)",
-      "Camera permit ($2 USD for professional gear)",
+      "Camera permit for professional gear",
       "Personal expenses & tips",
       "Pidurangala Rock hike (separate activity)",
     ],
@@ -315,7 +317,7 @@ The signature 9.5km circular trail begins pre-dawn (6:00 AM entry) to reach Worl
     bestTime: "January – March (clearest mornings), July – September",
     difficulty: "Moderate (9.5km loop, uneven terrain, early start)",
     includes: [
-      "Park entrance fee (${1} USD)",
+      "Park entrance fee",
       "Experienced naturalist guide",
       "Hotel pickup & drop-off (Nuwara Eliya/Ohiya)",
       "Packed breakfast & water",
@@ -325,7 +327,7 @@ The signature 9.5km circular trail begins pre-dawn (6:00 AM entry) to reach Worl
       "Meals beyond packed breakfast",
       "Transport from distant locations",
       "Personal expenses & tips",
-      "Camera permit ($2 USD for professional)",
+      "Camera permit for professional use",
       "Travel insurance",
     ],
     related: [
@@ -412,7 +414,7 @@ Your visit coincides with the daily *thevava* (ritual offering) — drummers, co
     bestTime: "Year-round (Esala Perahera: July/August)",
     difficulty: "Easy (temple complex, moderate walking)",
     includes: [
-      "Temple entrance fee ($5 USD / ~USD 5)",
+      "Temple entrance fee",
       "Cultural show tickets (premium seating)",
       "Knowledgeable guide for temple history",
       "Hotel pickup & drop-off (Kandy area)",
@@ -468,7 +470,7 @@ King Valagamba (1st century BCE) took refuge here during a 14-year exile, later 
     bestTime: "Year-round (mornings best for light in caves)",
     difficulty: "Easy to Moderate (stairs to rock base, then gentle)",
     includes: [
-      "Temple entrance fee ($5 USD / ~USD 5)",
+      "Temple entrance fee",
       "Expert guide on Buddhist art & history",
       "Bottled water",
       "Hotel pickup & drop-off (Dambulla/Sigiriya area)",
@@ -478,7 +480,7 @@ King Valagamba (1st century BCE) took refuge here during a 14-year exile, later 
       "Meals",
       "Transport from outside area",
       "Personal expenses & tips",
-      "Camera permit ($2 USD for professional)",
+      "Camera permit for professional use",
     ],
     related: [
       "sigiriya-rock-fortress",
@@ -487,7 +489,8 @@ King Valagamba (1st century BCE) took refuge here during a 14-year exile, later 
       "polonnaruwa-ancient-city",
     ],
   },
-];
+  ...moreActivities,
+].map(activity => ({ ...activity, image: activityImages[activity.title] || activity.image }));
 
 export const activityCategories = [
   { value: 'all', label: 'All Activities' },
@@ -504,19 +507,12 @@ export const categoryTypes = [
   { value: 'pilgrimage', label: 'Pilgrimage' },
   { value: 'cultural', label: 'Cultural' },
   { value: 'entertainment', label: 'Entertainment' },
+  { value: 'wellness', label: 'Wellness' },
 ];
 
 export const places = [
   { value: 'all', label: 'All Places' },
-  { value: 'sigiriya', label: 'Sigiriya' },
-  { value: 'yala', label: 'Yala' },
-  { value: 'mirissa', label: 'Mirissa' },
-  { value: 'ella', label: 'Ella' },
-  { value: 'galle', label: 'Galle' },
-  { value: 'nuwara-eliya', label: 'Nuwara Eliya' },
-  { value: 'udawalawe', label: 'Udawalawe' },
-  { value: 'kandy', label: 'Kandy' },
-  { value: 'dambulla', label: 'Dambulla' },
+  ...[...new Set(thingsToDoData.map(activity => activity.place))].sort((a, b) => a.localeCompare(b)).map(place => ({ value: place.toLowerCase(), label: place })),
 ];
 
 export const months = [
