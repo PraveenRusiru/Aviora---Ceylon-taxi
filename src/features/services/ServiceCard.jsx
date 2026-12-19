@@ -87,7 +87,7 @@ const getCategory = (title) => {
   return 'Hire';
 };
 
-const ServiceCard = ({ service, priority = false }) => {
+const ServiceCard = ({ service, priority = false, horizontal = false }) => {
   const category = getCategory(service.title);
   const CategoryIcon = categoryIcons[category] || MapPinIcon;
   const categoryLabel = categoryLabels[category] || 'Service';
@@ -104,10 +104,10 @@ const ServiceCard = ({ service, priority = false }) => {
       transition={{ duration: 0.5 }}
     >
       <Link to={`/services/${service.slug}`} className="block">
-        <Card className="h-full flex flex-col group relative overflow-hidden bg-white border-brand-100 hover:border-gold-200 hover:shadow-2xl hover:shadow-gold-100/50 transition-all duration-500" hover>
+        <Card padding={horizontal ? "grid grid-cols-[5rem_minmax(0,1fr)] sm:grid-cols-[32%_minmax(0,1fr)]" : undefined} className="h-full flex flex-col group relative overflow-hidden bg-white border-brand-100 hover:border-gold-200 hover:shadow-2xl hover:shadow-gold-100/50 transition-all duration-500" hover>
           <div className="absolute inset-0 bg-gradient-to-br from-gold-500/5 via-transparent to-brand-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true" />
           
-          <div className="relative h-44 overflow-hidden flex items-center justify-center" style={{ backgroundImage: backgroundImage ? `url(${backgroundImage})` : 'none' }}>
+          <div className={`relative overflow-hidden flex items-center justify-center ${horizontal ? 'bg-cover bg-center' : 'h-44'}`} style={{ backgroundImage: backgroundImage ? `url(${backgroundImage})` : 'none' }}>
             <div className="absolute inset-0 bg-gradient-to-b from-brand-900/60 via-brand-900/30 to-brand-900/70" aria-hidden="true" />
             
             <div className="relative z-10 w-18 h-18 bg-white/95 backdrop-blur-sm rounded-2xl flex items-center justify-center shadow-xl shadow-brand-200/50 group-hover:scale-110 group-hover:shadow-gold-200/50 transition-all duration-500">
@@ -117,16 +117,16 @@ const ServiceCard = ({ service, priority = false }) => {
             </div>
             
             {priority && (
-              <div className="absolute top-4 left-4">
+              <div className={horizontal ? "absolute top-2 inset-x-1 text-center sm:top-4" : "absolute top-4 left-4"}>
                 <Badge variant="primary" size="sm" className="shadow-lg bg-brand-600 text-white">Most Popular</Badge>
               </div>
             )}
             
-            <div className="absolute top-4 right-4">
+            <div className={horizontal ? "absolute bottom-3 inset-x-1 flex justify-center text-center" : "absolute top-4 right-4"}>
               <Badge 
                 variant="outline" 
                 size="sm" 
-                className={`bg-gold-50 text-gold-700 border-gold-200 group-hover:bg-gold-100 transition-all`}
+                className={`${horizontal ? 'max-sm:flex-col max-sm:px-1 max-sm:leading-tight' : ''} bg-gold-50 text-gold-700 border-gold-200 group-hover:bg-gold-100 transition-all`}
               >
                 <CategoryIcon className="h-3 w-3 mr-1.5 text-gold-600" aria-hidden="true" />
                 <span className="text-gold-700">{categoryLabel}</span>
@@ -134,7 +134,7 @@ const ServiceCard = ({ service, priority = false }) => {
             </div>
           </div>
 
-          <Card.Content className="relative z-10 flex-1 flex flex-col p-6">
+          <Card.Content className={`relative z-10 flex-1 flex flex-col ${horizontal ? 'p-4 sm:p-6' : 'p-6'}`}>
             <h3 className="text-xl sm:text-2xl font-display font-bold text-brand-900 mb-2 group-hover:text-gold-600 transition-colors duration-300">
               {service.title}
             </h3>

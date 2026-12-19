@@ -19,22 +19,26 @@ const PackagesGrid = ({
 }) => {
   // Filter States (active when showFilters = true)
   const [selectedDuration, setSelectedDuration] = useState('all');
+  const [selectedTourType, setSelectedTourType] = useState('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('recommended');
 
   const handleResetFilters = () => {
     setSelectedDuration('all');
+    setSelectedTourType('all');
     setSelectedCategory('all');
     setSearchQuery('');
     setSortBy('recommended');
   };
 
-  const hasActiveFilters = selectedDuration !== 'all' || selectedCategory !== 'all' || searchQuery.trim() !== '' || sortBy !== 'recommended';
+  const hasActiveFilters = selectedTourType !== 'all' || selectedDuration !== 'all' || selectedCategory !== 'all' || searchQuery.trim() !== '' || sortBy !== 'recommended';
 
   // Compute filtered & sorted packages
   const filteredAndSortedPackages = useMemo(() => {
     let result = [...packagesData];
+
+    if (selectedTourType !== 'all') result = result.filter(pkg => (pkg.tourType || 'multi') === selectedTourType);
 
     // Filter by duration (days)
     if (selectedDuration !== 'all') {
@@ -63,14 +67,10 @@ const PackagesGrid = ({
       result.sort((a, b) => a.durationDays - b.durationDays);
     } else if (sortBy === 'duration-desc') {
       result.sort((a, b) => b.durationDays - a.durationDays);
-    } else if (sortBy === 'price-asc') {
-      result.sort((a, b) => (a.priceUsd || 0) - (b.priceUsd || 0));
-    } else if (sortBy === 'price-desc') {
-      result.sort((a, b) => (b.priceUsd || 0) - (a.priceUsd || 0));
     }
 
     return result;
-  }, [selectedDuration, selectedCategory, searchQuery, sortBy]);
+  }, [selectedDuration, selectedTourType, selectedCategory, searchQuery, sortBy]);
 
   const packagesToShow = limit ? filteredAndSortedPackages.slice(0, limit) : filteredAndSortedPackages;
 
@@ -96,6 +96,8 @@ const PackagesGrid = ({
         {/* Filter Bar (Only when showFilters is enabled, e.g. /travel-packages page) */}
         {showFilters && (
           <PackageFilters
+            selectedTourType={selectedTourType}
+            onSelectTourType={setSelectedTourType}
             selectedDuration={selectedDuration}
             onSelectDuration={setSelectedDuration}
             selectedCategory={selectedCategory}
@@ -223,7 +225,7 @@ const PackagesGrid = ({
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/20 text-gold-300 text-xs font-semibold uppercase tracking-wider">
                     ★ 100% Tailor-Made Private Tours
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-display font-bold">
+                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-gold-400">
                     Need to Change the Route or Day Count?
                   </h3>
                   <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">

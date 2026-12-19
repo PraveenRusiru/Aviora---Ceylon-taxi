@@ -119,14 +119,14 @@ const ActivityDetailPage = () => {
                     <MapPinIcon className="h-5 w-5 text-brand-400" aria-hidden="true" />
                     <span className="font-medium text-brand-900">{activity.location}</span>
                   </div>
-                  <div className="flex items-center gap-2 p-3 bg-brand-50 rounded-xl">
+                  {activity.priceCue && <div className="flex items-center gap-2 p-3 bg-brand-50 rounded-xl">
                     <Star className="h-5 w-5 text-gold-400 fill-current" aria-hidden="true" />
                     <span className="font-medium text-brand-900">{activity.priceCue}</span>
-                  </div>
+                  </div>}
                 </div>
               </motion.div>
 
-              <motion.div
+              {activity.highlights.length > 0 && <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
@@ -148,7 +148,7 @@ const ActivityDetailPage = () => {
                     </motion.div>
                   ))}
                 </div>
-              </motion.div>
+              </motion.div>}
 
               {activity.includes && activity.includes.length > 0 && (
                 <motion.div
@@ -225,7 +225,7 @@ const ActivityDetailPage = () => {
             >
               <div className="sticky top-24 space-y-6">
                 <Card className="p-6 bg-gradient-to-br from-brand-100 to-brand-50 border-brand-200">
-                  <div className="flex items-center gap-3 mb-4">
+                  {activity.priceCue && <div className="flex items-center gap-3 mb-4">
                     <div className="p-3 bg-brand-400 rounded-xl">
                       <Star className="h-6 w-6 text-brand-950 fill-current" aria-hidden="true" />
                     </div>
@@ -233,7 +233,7 @@ const ActivityDetailPage = () => {
                       <p className="font-semibold text-brand-900">{activity.priceCue}</p>
                       <p className="text-sm text-slate-600">Per person</p>
                     </div>
-                  </div>
+                  </div>}
                   <div className="space-y-4">
                     <Button
                       variant="primary"

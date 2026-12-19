@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Clock, Star, Check, Phone, MessageSquare, Car, Calendar, MapPin as MapPinIcon, DollarSign, Utensils, Mountain, Camera, HelpCircle, ArrowRight } from 'lucide-react';
+import { Clock, Star, Check, Phone, MessageSquare, Car, Calendar, MapPin as MapPinIcon, Utensils, Mountain, Camera, HelpCircle, ArrowRight } from 'lucide-react';
 import { Button, Badge, Container, Card } from '../../components/ui';
 import { Navbar, Footer, WhatsAppWidget } from '../../layout';
 import { packagesData } from '../../data/packagesData';
@@ -103,6 +103,7 @@ const PackageDetailPage = () => {
   };
 
   const getDifficultyColor = (difficulty) => {
+    if (difficulty === 'Ask for details') return 'bg-brand-100 text-brand-700';
     if (difficulty.includes('Easy')) return 'bg-brand-100 text-brand-700';
     if (difficulty.includes('Moderate')) return 'bg-gold-100 text-gold-800';
     return 'bg-red-100 text-red-700';
@@ -139,7 +140,7 @@ const PackageDetailPage = () => {
               >
                 <div className="flex flex-wrap gap-2 mb-4">
                   <Badge variant="primary" size="sm">
-                    {pkg.durationDays} Days / {pkg.durationNights} Nights
+                    {pkg.durationLabel || `${pkg.durationDays} Days / ${pkg.durationNights} Nights`}
                   </Badge>
                   <Badge variant="outline" size="sm" className={getDifficultyColor(pkg.difficulty)}>
                     {pkg.difficulty}
@@ -158,16 +159,13 @@ const PackageDetailPage = () => {
                 <div className="grid md:grid-cols-3 gap-4 text-sm">
                   <div className="flex items-center gap-2 p-3 bg-brand-50 rounded-xl">
                     <Calendar className="h-5 w-5 text-gold-400" aria-hidden="true" />
-                    <span className="font-medium text-brand-900">{pkg.durationDays} Days / {pkg.durationNights} Nights</span>
+                    <span className="font-medium text-brand-900">{pkg.durationLabel || `${pkg.durationDays} Days / ${pkg.durationNights} Nights`}</span>
                   </div>
                   <div className="flex items-center gap-2 p-3 bg-brand-50 rounded-xl">
                     <MapPinIcon className="h-5 w-5 text-gold-400" aria-hidden="true" />
                     <span className="font-medium text-brand-900">{pkg.route.length} Destinations</span>
                   </div>
-                  <div className="flex items-center gap-2 p-3 bg-brand-50 rounded-xl">
-                    <DollarSign className="h-5 w-5 text-gold-400" aria-hidden="true" />
-                    <span className="font-medium text-brand-900">{pkg.priceCue}</span>
-                  </div>
+
                 </div>
               </motion.div>
 
@@ -178,7 +176,7 @@ const PackageDetailPage = () => {
               >
                 <h2 className="text-2xl font-display font-semibold text-brand-900 mb-6 flex items-center gap-2">
                   <MapPinIcon className="h-6 w-6 text-gold-400" aria-hidden="true" />
-                  Route & Day-by-Day Itinerary
+                  {pkg.flexibleItinerary ? 'Suggested Route' : 'Route & Day-by-Day Itinerary'}
                 </h2>
                 <div className="space-y-4">
                   {(pkg.itinerary || []).map((dayPlan, index) => (
@@ -191,7 +189,7 @@ const PackageDetailPage = () => {
                     >
                       <div className="flex items-center gap-4 p-4 bg-brand-50 border-b border-brand-100">
                         <div className="shrink-0 w-10 h-10 bg-gold-500 rounded-full flex items-center justify-center text-brand-950 font-bold text-sm">
-                          Day {dayPlan.day || index + 1}
+                          {pkg.flexibleItinerary ? '•' : `Day ${dayPlan.day || index + 1}`}
                         </div>
                         <div className="flex-1">
                           <h3 className="font-semibold text-brand-900">{dayPlan.title}</h3>
@@ -231,12 +229,7 @@ const PackageDetailPage = () => {
                                     <div className="flex items-center gap-2 flex-wrap">
                                       <span className="text-sm font-semibold text-brand-900">{activity.time}</span>
                                       <span className="px-2 py-0.5 text-xs bg-brand-100 text-brand-700 rounded font-medium capitalize">{activity.type}</span>
-                                      {activity.ticketPrice && (
-                                        <span className="px-2 py-0.5 text-xs bg-gold-50 text-gold-900 border border-gold-200 rounded flex items-center gap-1 font-medium">
-                                          <DollarSign className="h-3 w-3" aria-hidden="true" />
-                                          {activity.ticketPrice}
-                                        </span>
-                                      )}
+
                                     </div>
                                     <p className="text-sm text-slate-700 mt-1 leading-relaxed">{activity.description}</p>
                                   </div>
@@ -258,7 +251,7 @@ const PackageDetailPage = () => {
                 >
                   <h2 className="text-2xl font-display font-semibold text-brand-900 mb-6 flex items-center gap-2">
                     <Star className="h-6 w-6 text-gold-400 fill-current" aria-hidden="true" />
-                    Places to Visit & Ticket Prices
+                    Places to Visit
                   </h2>
                   <div className="grid md:grid-cols-2 gap-4">
                     {pkg.placesToVisit.map((place, index) => (
@@ -273,10 +266,6 @@ const PackageDetailPage = () => {
                         <p className="text-sm text-slate-600 mb-3">{place.description}</p>
                         <div className="flex flex-wrap gap-2 text-xs">
                           <span className="px-2 py-1 bg-brand-100 text-brand-700 rounded-full flex items-center gap-1">
-                            <DollarSign className="h-3 w-3" aria-hidden="true" />
-                            {place.ticketPrice}
-                          </span>
-                          <span className="px-2 py-1 bg-brand-100 text-brand-700 rounded-full flex items-center gap-1">
                             <Clock className="h-3 w-3" aria-hidden="true" />
                             {place.visitDuration}
                           </span>
@@ -284,12 +273,7 @@ const PackageDetailPage = () => {
                       </motion.div>
                     ))}
                   </div>
-                  <div className="mt-4 p-4 bg-gold-50 border border-gold-200 rounded-xl">
-                    <p className="text-sm text-gold-800 flex items-center gap-2">
-                      <DollarSign className="h-4 w-4" aria-hidden="true" />
-                      <strong>Estimated Total Ticket Cost:</strong> {pkg.estimatedTotalTicketCost}
-                    </p>
-                  </div>
+
                 </motion.div>
               )}
 
@@ -369,8 +353,8 @@ const PackageDetailPage = () => {
                       <Star className="h-6 w-6 text-brand-950 fill-current" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="font-semibold text-brand-900">{pkg.priceCue}</p>
-                      <p className="text-sm text-slate-600">{pkg.pricingBasis === 'vehicle' ? 'Total per vehicle for the tour' : 'Per person for the tour'}</p>
+                      <p className="font-semibold text-brand-900">Plan this tour</p>
+
                     </div>
                   </div>
 
@@ -378,7 +362,7 @@ const PackageDetailPage = () => {
                     <div className="mb-4 p-4 bg-white rounded-xl border border-brand-100">
                       <h4 className="font-semibold text-brand-900 mb-3 flex items-center gap-2">
                         <Car className="h-5 w-5 text-gold-400" aria-hidden="true" />
-                        Vehicle Options — {pkg.pricingBasis === 'vehicle' ? 'Total Vehicle Rates' : 'Per-Person Rates'}
+                        Vehicle Options
                       </h4>
                       <div className="space-y-2">
                         {pkg.vehicleOptions.map((vehicle, vIndex) => (
@@ -390,7 +374,6 @@ const PackageDetailPage = () => {
                               <p className="font-medium text-brand-900">{vehicle.type}</p>
                               <p className="text-xs text-slate-500">{vehicle.capacity}</p>
                             </div>
-                            <span className="font-semibold text-gold-600">{vehicle.priceDisplay}</span>
                           </button>
                         ))}
                       </div>

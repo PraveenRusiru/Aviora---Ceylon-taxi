@@ -39,7 +39,7 @@ const TravelPackages = () => {
                 Sri Lanka Private Tour Packages
               </h1>
               <p className="text-lg sm:text-xl text-slate-300 leading-relaxed">
-                Choose from our popular 3, 5, 7, and 10-day island round tours or specialty themed circuits. Compare destinations, durations and inclusions in each itinerary, or contact us to discuss a custom trip.
+                Explore city tours, day trips and multi-day journeys across Sri Lanka. Compare routes and tour styles, or contact us to plan a trip around your interests.
               </p>
             </motion.div>
           </Container>
