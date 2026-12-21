@@ -17,8 +17,8 @@ export const siteConfig = {
     },
   },
   social: {
-    facebook: "",
-    instagram: "",
+    facebook: "https://www.facebook.com/profile.php?id=61596879585693&mibextid=wwXIfr",
+    instagram: "https://www.instagram.com/avioraceylontours?lqvp=dXIxa2MwcWR1dmM5",
     twitter: "",
     youtube: "",
   },
@@ -50,10 +50,10 @@ export const siteConfig = {
     { label: "Things To Do", href: "/things-to-do" },
     { label: "Travel Packages", href: "/travel-packages" },
     { label: "About Us", href: "/about" },
-    { label: "Book Now", href: "/book-now" },
   ],
   footer: {
     quickLinks: [
+      { label: "Book Now", href: "/book-now" },
       { label: "About Us", href: "/about" },
       { label: "Safari Tours", href: "/safari-tours" },
       { label: "Airport Transfers", href: "/services/airport-transfers" },
@@ -62,7 +62,6 @@ export const siteConfig = {
       { label: "Day Tours", href: "/services/day-tours" },
       { label: "Travel Packages", href: "/travel-packages" },
       { label: "Things To Do", href: "/things-to-do" },
-      { label: "Book Taxi", href: "/book-now" },
     ],
     supportLinks: [
       { label: "Contact Us", href: "/contact" },

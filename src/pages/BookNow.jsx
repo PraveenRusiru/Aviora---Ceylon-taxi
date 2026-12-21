@@ -1,3 +1,4 @@
+import SocialLinks from '../components/SocialLinks';
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, MessageSquare, Car, Shield, CheckCircle, Sparkles } from 'lucide-react';
@@ -82,6 +83,10 @@ const BookNow = () => {
               transition={{ duration: 0.5 }}
             >
               <BookingFormLight />
+              <div className="mt-6 text-center">
+                <p className="text-sm font-medium text-gold-300">Follow us for Sri Lanka trip ideas</p>
+                <SocialLinks centered />
+              </div>
             </motion.div>
           </Container>
         </section>

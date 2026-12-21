@@ -243,6 +243,7 @@ const ThingsToDoGrid = ({
                 key={activity.slug}
                 activity={activity}
                 priority={index === 0}
+                      eager={index < 3}
               />
             ))}
           </motion.div>

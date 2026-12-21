@@ -1,41 +1,33 @@
-import sigiriya from '../assets/sigiriya-rock-fortress.jpg';
-import dambulla from '../assets/dambulla-cave-temple.jpeg';
-import kandy from '../assets/kandy-temple-tooth-cultural-show.jpeg';
-import galle from '../assets/galle-fort-walking-tour.jpg';
-import ella from '../assets/ella-hike-nine-arches.jpeg';
-import tea from '../assets/nuwara-eliya-tea-factory-tour.jpeg';
-import mirissa from '../assets/mirissa-whale-watching.jpg';
-import yala from '../assets/yala national park.jpeg';
-import udawalawe from '../assets/udawalawa national park.jpeg';
+import * as photos from './packageImages';
 
 // These are suggested routes; timing and services are confirmed with each traveller.
 const tours = [
-  ['Colombo City Discovery', 'city', 'cultural', 'Half or full day', 1, ['Colombo', 'Pettah', 'Galle Face', 'Independence Square'], 'Explore busy markets, local temples and historic streets, then enjoy the sea breeze at Galle Face.', galle],
-  ['Kandy City and Temple', 'city', 'cultural', 'Half day', 1, ['Kandy', 'Temple of the Tooth', 'Kandy Lake'], 'See the Temple of the Tooth, walk beside Kandy Lake and discover the city’s local crafts.', kandy],
-  ['Galle Fort City Walk', 'city', 'cultural', '3 hours', 1, ['Galle Fort', 'Galle Lighthouse'], 'Walk the old fort streets, see the lighthouse and enjoy views from the walls above the sea.', galle],
-  ['Jaffna Cultural City Tour', 'city', 'cultural', 'Full day', 1, ['Jaffna', 'Nallur', 'Jaffna Market'], 'Discover Jaffna’s temples, busy markets and northern Sri Lankan food and traditions.', sigiriya],
-  ['Anuradhapura Sacred City Tour', 'city', 'cultural', 'Full day', 1, ['Anuradhapura', 'Sri Maha Bodhi', 'Ruwanwelisaya'], 'Explore the ancient city’s sacred tree, great stupas and remains of old monasteries.', sigiriya],
-  ['Nuwara Eliya Hill City Tour', 'city', 'hill', 'Half or full day', 1, ['Nuwara Eliya', 'Gregory Lake', 'Tea Country'], 'Enjoy the cool hill town, its gardens and lake, with time to see the surrounding tea country.', tea],
-  ['Ella Town and Tea Country', 'city', 'hill', 'Half day', 1, ['Ella', 'Nine Arch Bridge'], 'Explore Ella’s relaxed town centre and visit a viewpoint near the famous Nine Arch Bridge.', ella],
-  ['Trincomalee Coastal City Tour', 'city', 'cultural', 'Full day', 1, ['Trincomalee', 'Koneswaram Temple', 'East Coast'], 'Visit the clifftop Koneswaram Temple and discover the harbour and beaches around Trincomalee.', mirissa],
-  ['Polonnaruwa Ancient City Tour', 'city', 'cultural', 'Full day', 1, ['Polonnaruwa', 'Gal Vihara', 'Royal Palace'], 'Explore the remains of an old capital, including stone Buddha statues and royal buildings.', sigiriya],
-  ['Mirissa Beach Town Tour', 'city', 'wildlife', 'Half day', 1, ['Mirissa', 'Coconut Tree Hill', 'Mirissa Harbour'], 'Spend time around Mirissa’s beach, fishing harbour and palm-covered coastal viewpoint.', mirissa],
-  ['Bentota River and Beach Tour', 'city', 'wildlife', 'Half or full day', 1, ['Bentota', 'Madu River'], 'Pair time on the south-west coast with an optional boat ride through the Madu River mangroves.', galle],
-  ['Hikkaduwa Beach Town Tour', 'city', 'wildlife', 'Half day', 1, ['Hikkaduwa', 'Hikkaduwa Beach'], 'Explore the beach town, enjoy the coast and ask about optional snorkelling or surfing.', galle],
-  ['Sigiriya and Dambulla Day Tour', 'day', 'cultural', '1 day', 1, ['Dambulla', 'Sigiriya'], 'Visit Dambulla’s cave temples and climb Sigiriya Rock for views over the surrounding countryside.', sigiriya],
-  ['Kandy Highlights Day Tour', 'day', 'cultural', '1 day', 1, ['Kandy', 'Peradeniya'], 'Discover the Temple of the Tooth, the botanical gardens and Kandy’s cultural sights in a day.', kandy],
-  ['Galle Fort and South Coast Day Tour', 'day', 'cultural', '1 day', 1, ['Galle', 'Koggala', 'South Coast'], 'Explore Galle Fort and the coast, with possible stops to see stilt fishing and a turtle hatchery.', galle],
-  ['Yala Safari Day Trip', 'day', 'wildlife', '1 day', 1, ['Yala National Park'], 'Take a jeep safari through Yala and look for elephants, leopards, birds and other wild animals.', yala],
-  ['12-Day Island Explorer', 'multi', 'round-tours', '12 days / 11 nights', 12, ['Colombo', 'Anuradhapura', 'Sigiriya', 'Kandy', 'Ella', 'East Coast'], 'Discover ancient cities, the hill country, wildlife and the east coast on an extended island journey.', sigiriya],
-  ['Wildlife and Beach 9-Day Tour', 'multi', 'wildlife', '9 days / 8 nights', 9, ['Yala', 'Udawalawe', 'Mirissa'], 'Combine wildlife watching in Yala and Udawalawe with relaxed time on the south coast.', udawalawe],
-  ['10-Day Honeymoon Escape', 'multi', 'round-tours', '10 days / 9 nights', 10, ['Kandy', 'Nuwara Eliya', 'Ella', 'South Coast'], 'Enjoy a couple’s journey through green hills, tea country and beaches, with time for optional safaris.', ella],
-  ['5-Day Cultural Triangle Tour', 'multi', 'cultural', '5 days / 4 nights', 5, ['Anuradhapura', 'Dambulla', 'Sigiriya', 'Polonnaruwa'], 'Spend five days exploring ancient capitals, cave temples, sacred places and Sigiriya Rock.', dambulla],
-  ['8-Day Hill Country and Tea Tour', 'multi', 'hill', '8 days / 7 nights', 8, ['Kandy', 'Nuwara Eliya', 'Ella'], 'Travel at an easy pace through tea estates, mountain towns and the scenic hill country.', tea],
-  ['14-Day North to South Tour', 'multi', 'round-tours', '14 days / 13 nights', 14, ['Colombo', 'Jaffna', 'Trincomalee', 'Sigiriya', 'Kandy', 'Ella', 'Galle'], 'Travel from the northern peninsula to the south coast, with time for history, hills and wildlife.', galle],
-  ['6-Day Family Adventure', 'multi', 'round-tours', '6 days / 5 nights', 6, ['Colombo', 'Kandy', 'Udawalawe', 'Bentota', 'Galle'], 'Plan a family trip with cultural stops, an optional elephant safari and time by the sea.', udawalawe],
+  ['Colombo City Discovery', 'city', 'cultural', 'Half or full day', 1, ['Colombo', 'Pettah', 'Galle Face', 'Independence Square'], `Start in Pettah’s market lanes and cool off by the sea at Galle Face on a private Colombo city tour.`, `Choose a half day or a full day with your driver and make time for a walk around Independence Square.`, photos.colomboLotusTower, [photos.independenceSquare]],
+  ['Kandy City and Temple', 'city', 'cultural', 'Half day', 1, ['Kandy', 'Temple of the Tooth', 'Kandy Lake'], `Visit the Temple of the Tooth and take a quiet walk beside Kandy Lake on a half-day Kandy city tour.`, `If you’re curious about local crafts, ask your driver to leave time for a stop in town.`, photos.kandyTempleLake],
+  ['Galle Fort City Walk', 'city', 'cultural', '3 hours', 1, ['Galle Fort', 'Galle Lighthouse'], `Follow the ramparts to Galle Lighthouse on a three-hour walk through Galle Fort.`, `Step into the narrow streets behind the sea walls for a closer look at the old houses and shaded verandas.`, photos.galleLighthouse],
+  ['Jaffna Cultural City Tour', 'city', 'cultural', 'Full day', 1, ['Jaffna', 'Nallur', 'Jaffna Market'], `Spend a day in Jaffna visiting Nallur Kandaswamy Temple and browsing the stalls at Jaffna Market.`, `Leave room for lunch so you can try some of the northern Sri Lankan dishes you spot along the way.`, photos.jaffnaNallur],
+  ['Anuradhapura Sacred City Tour', 'city', 'cultural', 'Full day', 1, ['Anuradhapura', 'Sri Maha Bodhi', 'Ruwanwelisaya'], `Walk between the sacred Jaya Sri Maha Bodhi tree and the white dome of Ruwanwelisaya in Anuradhapura.`, `A full day in the ancient capital gives you time to pause at the shrines and wander through the monastery ruins.`, photos.jayaSriMahaBodhi],
+  ['Nuwara Eliya Hill City Tour', 'city', 'hill', 'Half or full day', 1, ['Nuwara Eliya', 'Gregory Lake', 'Tea Country'], `Take a lakeside break at Gregory Lake and see the tea gardens around Nuwara Eliya on a half-day tour.`, `Tell your driver whether you’d like more time by the water or out among the hills.`, photos.gregoryLake, [photos.teaPlucking]],
+  ['Ella Town and Tea Country', 'city', 'hill', 'Half day', 1, ['Ella', 'Nine Arch Bridge'], `Spend a morning or afternoon in Ella with a walk to a Nine Arch Bridge viewpoint.`, `Follow the railway arches across the valley with your eyes, then head back into town through tea country.`, photos.ellaGap, [photos.littleAdamsPeak]],
+  ['Trincomalee Coastal City Tour', 'city', 'cultural', 'Full day', 1, ['Trincomalee', 'Koneswaram Temple', 'East Coast'], `Look out over the Indian Ocean from Koneswaram Temple on a Trincomalee city tour.`, `Spend the rest of your day around the harbour and beaches of Sri Lanka’s east coast.`, photos.koneswaramTemple],
+  ['Polonnaruwa Ancient City Tour', 'city', 'cultural', 'Full day', 1, ['Polonnaruwa', 'Gal Vihara', 'Royal Palace'], `See the rock carvings at Gal Vihara and walk among the Royal Palace ruins in Polonnaruwa.`, `With a full day in the ancient city, you can linger over the details carved into the stone.`, photos.galVihara],
+  ['Mirissa Beach Town Tour', 'city', 'wildlife', 'Half day', 1, ['Mirissa', 'Coconut Tree Hill', 'Mirissa Harbour'], `Walk up Coconut Tree Hill for a view along Mirissa Beach, then watch the boats in the harbour.`, `This half-day tour leaves you time to enjoy the beach at your own pace.`, photos.coconutTreeHill],
+  ['Bentota River and Beach Tour', 'city', 'wildlife', 'Half or full day', 1, ['Bentota', 'Madu River'], `Spend a day on Bentota Beach and add a Madu River boat ride through the mangroves.`, `Let your driver know if you’d like to split the day between the river and the coast.`, photos.maduRiver],
+  ['Hikkaduwa Beach Town Tour', 'city', 'wildlife', 'Half day', 1, ['Hikkaduwa', 'Hikkaduwa Beach'], `Make Hikkaduwa Beach your base for a half day of swimming, surfing or snorkelling.`, `Ask about local lessons and reef trips before you go. Water activities depend on sea conditions.`, photos.hikkaduwaTurtle],
+  ['Sigiriya and Dambulla Day Tour', 'day', 'cultural', '1 day', 1, ['Dambulla', 'Sigiriya'], `Climb Sigiriya Lion Rock and step inside the painted caves of Dambulla on a private day tour.`, `Plan the climb for the cooler part of the day and leave time to look up at the temple ceilings.`, photos.sigiriyaLionsPaw],
+  ['Kandy Highlights Day Tour', 'day', 'cultural', '1 day', 1, ['Kandy', 'Peradeniya'], `Pair Kandy’s Temple of the Tooth with a walk beneath the palms at Peradeniya Royal Botanical Gardens.`, `This one-day route gives you time for both the temple precinct and the garden paths.`, photos.peradeniyaGardens],
+  ['Galle Fort and South Coast Day Tour', 'day', 'cultural', '1 day', 1, ['Galle', 'Koggala', 'South Coast'], `Walk through Galle Fort and follow Sri Lanka’s south coast to the stilt fishing poles at Koggala.`, `Ask about a turtle hatchery visit if you’d like another stop along the coast.`, photos.koggalaFishermen],
+  ['Yala Safari Day Trip', 'day', 'wildlife', '1 day', 1, ['Yala National Park'], `Look for elephant herds, birds and the occasional leopard on a Yala National Park jeep safari.`, `Share your pickup location so we can plan the drive around park entry times. What you see depends on the day.`, photos.yalaSafariJeep],
+  ['12-Day Island Explorer', 'multi', 'round-tours', '12 days / 11 nights', 12, ['Colombo', 'Anuradhapura', 'Sigiriya', 'Kandy', 'Ella', 'East Coast'], `Travel from Anuradhapura’s ancient stupas to the beaches of Sri Lanka’s east coast on a 12-day private tour.`, `Between the two, climb Sigiriya, spend time in Kandy and enjoy Ella’s hill country views.`, photos.pidurangalaSigiriya, [photos.jayaSriMahaBodhi, photos.kandyTempleLake, photos.ellaGap]],
+  ['Wildlife and Beach 9-Day Tour', 'multi', 'wildlife', '9 days / 8 nights', 9, ['Yala', 'Udawalawe', 'Mirissa'], `Give yourself nine days for wildlife drives in Yala and Udawalawe and slow mornings on Mirissa Beach.`, `Watch for elephants in the grasslands, then swap early safari starts for time by the ocean.`, photos.udawalaweElephants, [photos.yalaSafariJeep, photos.coconutTreeHill]],
+  ['10-Day Honeymoon Escape', 'multi', 'round-tours', '10 days / 9 nights', 10, ['Kandy', 'Nuwara Eliya', 'Ella', 'South Coast'], `Plan a 10-day Sri Lanka honeymoon with lakeside walks in Kandy, tea hills in Ella and sunsets on the south coast.`, `Stay a little longer in cool Nuwara Eliya or ask about adding a safari for two.`, photos.honeymoonSunset, [photos.kandyTempleLake, photos.gregoryLake, photos.ellaNineArchBridge]],
+  ['5-Day Cultural Triangle Tour', 'multi', 'cultural', '5 days / 4 nights', 5, ['Anuradhapura', 'Dambulla', 'Sigiriya', 'Polonnaruwa'], `Trace two ancient capitals on a 5-day Cultural Triangle tour from Anuradhapura to Polonnaruwa.`, `Between the capitals, step inside Dambulla Cave Temple and climb Sigiriya for views across the forest.`, photos.dambullaCave, [photos.jayaSriMahaBodhi, photos.sigiriyaLionsPaw, photos.galVihara]],
+  ['8-Day Hill Country and Tea Tour', 'multi', 'hill', '8 days / 7 nights', 8, ['Kandy', 'Nuwara Eliya', 'Ella'], `Follow the tea trail from Kandy through Nuwara Eliya to Ella on an 8-day hill country tour.`, `The slower pace leaves room for tea estate visits, short walks and stops wherever the valley opens up.`, photos.hillCountryTrain, [photos.kandyTempleLake, photos.teaPlucking, photos.ellaGap]],
+  ['14-Day North to South Tour', 'multi', 'round-tours', '14 days / 13 nights', 14, ['Colombo', 'Jaffna', 'Trincomalee', 'Sigiriya', 'Kandy', 'Ella', 'Galle'], `Cross Sri Lanka in 14 days, from Jaffna’s temple streets to the lighthouse at Galle Fort.`, `The route takes in Trincomalee’s coast before turning inland through Sigiriya, Kandy and Ella.`, photos.galleFortAerial, [photos.jaffnaNallur, photos.koneswaramTemple, photos.galleLighthouse]],
+  ['6-Day Family Adventure', 'multi', 'round-tours', '6 days / 5 nights', 6, ['Colombo', 'Kandy', 'Udawalawe', 'Bentota', 'Galle'], `Plan six days of family time in Sri Lanka with a stop in Kandy, an optional Udawalawe safari and a beach break in Bentota.`, `Finish with a walk around Galle Fort. Tell us your children’s ages so we can suggest a comfortable pace.`, photos.udawalaweFamilySafari, [photos.kandyTempleLake, photos.maduRiver, photos.galleLighthouse]],
 ];
 
-export const additionalPackages = tours.map(([title, tourType, category, durationLabel, durationDays, route, overview, thumbnail]) => ({
+export const additionalPackages = tours.map(([title, tourType, category, durationLabel, durationDays, route, caption, details, thumbnail, gallery]) => ({
   title,
   slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
   tourType,
@@ -44,9 +36,10 @@ export const additionalPackages = tours.map(([title, tourType, category, duratio
   durationDays,
   durationNights: tourType === 'multi' ? durationDays - 1 : 0,
   route,
-  overview,
+  caption,
+  overview: `${caption} ${details}`,
   thumbnail,
-  illustrativeImage: ['Colombo City Discovery', 'Jaffna Cultural City Tour', 'Anuradhapura Sacred City Tour', 'Trincomalee Coastal City Tour', 'Polonnaruwa Ancient City Tour', 'Bentota River and Beach Tour', 'Hikkaduwa Beach Town Tour'].includes(title),
+  gallery,
   highlights: route.map(place => `Explore ${place}`),
   bestFor: tourType === 'city' ? ['City discovery', 'Sightseeing'] : tourType === 'day' ? ['Day trips', 'Sightseeing'] : ['Private tours', 'Exploring Sri Lanka'],
   difficulty: 'Ask for details',

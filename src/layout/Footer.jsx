@@ -10,42 +10,10 @@ import { siteConfig } from '../data/siteConfig';
 import { formatPhoneNumber } from '../utils';
 import recLogo from '../assets/rec logo.png';
 
-const Facebook = () => (
-  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-  </svg>
-);
-
-const Instagram = () => (
-  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" strokeWidth="2" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" strokeWidth="2" />
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" strokeWidth="2" />
-  </svg>
-);
-
-const Twitter = () => (
-  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
-  </svg>
-);
-
-const Youtube = () => (
-  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.93 33.58 33.58 0 0 1 17.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.93 33.58 33.58 0 0 1-17.2 0A2 2 0 0 1 2.5 17" />
-    <path d="m10 15 5-3-5-3z" />
-  </svg>
-);
+import SocialLinks from '../components/SocialLinks';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-
-  const socialLinks = [
-    { icon: Facebook, href: siteConfig.social.facebook, label: 'Facebook' },
-    { icon: Instagram, href: siteConfig.social.instagram, label: 'Instagram' },
-    { icon: Twitter, href: siteConfig.social.twitter, label: 'Twitter' },
-    { icon: Youtube, href: siteConfig.social.youtube, label: 'YouTube' },
-  ];
 
   const contactItems = [
     {
@@ -109,21 +77,8 @@ const Footer = () => {
             </Link>
             <p className="text-slate-400 max-w-xs mb-6 leading-relaxed">{siteConfig.company.tagline}</p>
             <p className="text-slate-500 text-sm max-w-xs">{siteConfig.company.description}</p>
-            <div className="mt-6 flex gap-4">
-              {socialLinks.filter((social) => social.href).map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 text-slate-500 hover:text-gold-400 transition-colors rounded-lg hover:bg-brand-800"
-                  aria-label={social.label}
-                  title={social.label}
-                >
-                  <social.icon />
-                </a>
-              ))}
-            </div>
+            <p className="mt-6 text-sm font-semibold text-gold-400">Follow us</p>
+            <SocialLinks />
           </motion.div>
 
           <motion.div

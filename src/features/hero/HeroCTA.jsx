@@ -1,5 +1,7 @@
+import SocialLinks from '../../components/SocialLinks';
+import logo from '../../assets/rec logo.png';
 import { Link } from 'react-router-dom';
-import { MapPin, Clock, Users, Car, MessageSquare, ArrowRight, Check, Sparkles } from 'lucide-react';
+import { MapPin, Clock, Users, Car, MessageSquare, ArrowRight, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { siteConfig } from '../../data/siteConfig';
 
@@ -19,15 +21,12 @@ const HeroCTA = ({ onBookingSuccess: _onBookingSuccess }) => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.3 }}
       >
-        <motion.div
-          className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/15 backdrop-blur-md rounded-full border border-white/25 mb-4 shadow-sm"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <Sparkles className="h-4 w-4 text-amber-300" aria-hidden="true" />
-          <span className="text-sm font-semibold text-white tracking-wide">Private Drivers & Tours Across Sri Lanka</span>
-        </motion.div>
+        <div className="mb-5 flex flex-wrap items-center gap-3 sm:gap-5">
+          <img src={logo} alt="Aviora Ceylon" className="h-14 w-auto max-w-[48%] rounded-xl bg-white px-3 py-1 object-contain shadow-lg sm:h-20" />
+          <div className="border-l border-gold-400/70 pl-3 sm:pl-5">
+            <SocialLinks compact />
+          </div>
+        </div>
 
         <motion.h1
           id="hero-title"

@@ -29,7 +29,7 @@ const ThingsToDo = () => {
           icon={Compass}
           eyebrow="Discover Sri Lanka"
           title="Things To Do in Sri Lanka"
-          description="Discover unforgettable experiences across Sri Lanka's diverse landscapes. Filter by place, month, or experience type to find your perfect adventure."
+          description="Climb Sigiriya Rock, learn to make curry in Kandy or spend a morning on the water in Mirissa. What would you like to try?"
           target="#activities-heading"
           linkLabel="Explore Activities"
           message="Hello Aviora Ceylon! I would like to explore activities in Sri Lanka."
@@ -37,7 +37,7 @@ const ThingsToDo = () => {
 
         <ThingsToDoGrid 
           title="All Activities"
-          subtitle="Filter by place, month, or experience type to find your perfect Sri Lanka adventure"
+          subtitle="Choose a place, month or activity to see what fits your trip."
           showViewAll={false}
           isServicesPage={false}
         />

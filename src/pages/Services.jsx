@@ -5,7 +5,7 @@ import { Navbar, Footer, WhatsAppWidget } from '../layout';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Car, Check, MessageSquare } from 'lucide-react';
 import { servicesData, serviceCategories } from '../data/servicesData';
-import colombo from '../assets/colombo.jpg';
+import colombo from '../assets/colombo-optimized.jpg';
 import { PopularAirportRoutes } from '../features/services';
 import { siteConfig } from '../data/siteConfig';
 import { applyMetaTags, buildLocalBusinessSchema, injectJsonLd } from '../utils/seo';
@@ -46,6 +46,7 @@ const Services = () => {
           <div className="absolute inset-0 z-0 opacity-45">
             <img
               src={colombo}
+              fetchPriority="high"
               alt=""
               className="w-full h-full object-cover object-center blur-sm scale-105"
             />
@@ -67,7 +68,7 @@ const Services = () => {
                 Our Services
               </h1>
               <p className="text-lg sm:text-xl text-slate-200 leading-relaxed mb-8">
-                Book airport transfers, intercity rides, private day tours, and chauffeur hire across Sri Lanka.
+                From a Colombo Airport pickup to a week with a private driver, tell us where you’d like to go in Sri Lanka.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -103,7 +104,7 @@ const Services = () => {
                 All Services
               </h2>
               <p className="text-slate-600 text-base sm:text-lg">
-                Choose the service that best fits your travel needs.
+                Compare airport transfers, city-to-city rides, day tours and chauffeur hire.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-2 mt-6">

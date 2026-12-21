@@ -1,14 +1,17 @@
 import { motion } from 'framer-motion';
 import HeroVideo from './HeroVideo';
 import HeroCTA from './HeroCTA';
-import heroVideo from '../../assets/editted (1) (1).mp4';
+import heroVideo from '../../assets/hero/hero.mp4';
+import mobileVideo from '../../assets/hero/hero-mobile.mp4';
+import heroPoster from '../../assets/hero/hero.jpg';
 
 const HeroSection = ({ onBookingSuccess }) => {
   return (
     <section className="relative min-h-screen flex items-center justify-center" aria-labelledby="hero-title">
       <HeroVideo
-        poster="/images/og-default.jpg"
+        poster={heroPoster}
         src={heroVideo}
+        mobileSrc={mobileVideo}
       />
 
       <div className="relative z-10 container-custom px-4 py-10 lg:py-14">

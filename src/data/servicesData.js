@@ -8,10 +8,8 @@ export const servicesData = [
     title: 'Airport Transfers',
     slug: 'airport-transfers',
     icon: 'Plane',
-    summary: 'Reliable, punctual airport pickups and drop-offs to/from Bandaranaike International Airport (CMB) and domestic airports island-wide.',
-    overview: `Travel stress-free with our premium airport transfer service. Our professional drivers monitor your flight status in real-time, ensuring they're there when you land — even if your flight is delayed. We offer meet-and-greet service with personalized name boards, assistance with luggage, and comfortable, air-conditioned vehicles suited to your group size.
-
-Whether you're arriving for a holiday, business trip, or returning home, our airport transfer service covers all major entry points including Bandaranaike International Airport (CMB), Mattala Rajapaksa International Airport (HRI), and all domestic airports. Pre-book your ride and skip the taxi queues — your driver will be waiting at the arrival hall with a smile.`,
+    summary: "Meet your driver at Colombo Airport (CMB) for a private transfer to your hotel, or arrange a pickup for your flight home.",
+    overview: "Send us your flight number, arrival time and drop-off address. We track the flight and meet you in the arrivals hall at Bandaranaike International Airport with a name board. Let us know how many bags you have so we can suggest a vehicle. We also arrange transfers at other Sri Lankan airports.",
     features: [
       '24/7 flight tracking & delay monitoring',
       'Free 60-minute waiting time after landing',
@@ -42,10 +40,8 @@ Whether you're arriving for a holiday, business trip, or returning home, our air
     title: 'Intercity Transfers',
     slug: 'intercity-transfers',
     icon: 'MapPin',
-    summary: 'Comfortable point-to-point travel between any cities in Sri Lanka — Colombo, Kandy, Galle, Ella, Nuwara Eliya, Jaffna, and beyond.',
-    overview: `Skip the hassle of public transport and enjoy door-to-door intercity travel in comfort. Our intercity transfer service connects all major cities and tourist destinations across Sri Lanka. Whether you're heading from Colombo to the cultural triangle, the south coast beaches, the hill country tea plantations, or the northern peninsula, we've got you covered.
-
-Travel in air-conditioned comfort with experienced drivers who know the best routes, scenic stops, and local insights. Perfect for tourists wanting flexibility, families with luggage, or business travelers needing reliable point-to-point transport. Book one-way or return journeys with the option to add sightseeing stops along the way.`,
+    summary: "Book a private intercity transfer in Sri Lanka, from a coastal drive to Galle to a hill country trip between Kandy and Ella.",
+    overview: "Tell us where to pick you up and when you need to arrive. If you’d like to break the journey for lunch, photos or sightseeing, we can plan those stops into your route and quote the trip before you leave.",
     features: [
       'Door-to-door service from any address',
       'Experienced drivers with local knowledge',
@@ -76,10 +72,8 @@ Travel in air-conditioned comfort with experienced drivers who know the best rou
     title: 'Day Tours',
     slug: 'day-tours',
     icon: 'Sunrise',
-    summary: 'Curated full-day and half-day excursions to Sri Lanka\'s top attractions — cultural sites, wildlife parks, tea estates, and coastal gems.',
-    overview: `Discover Sri Lanka's highlights with our expertly crafted day tours. Each tour is designed by local travel specialists to showcase the best of what the island offers — from ancient UNESCO World Heritage sites and thrilling wildlife safaris to lush tea plantations and pristine beaches.
-
-Your private driver-guide doubles as a knowledgeable companion, sharing stories, history, and insider tips throughout the day. Tours include comfortable transport, hotel pickup/drop-off, and the flexibility to customize the pace. Popular options include the Cultural Triangle circuit, Yala/Wilpattu safari, Nuwara Eliya tea country, Galle Fort & south coast, and Sigiriya + Dambulla combo.`,
+    summary: "Choose a half-day or full-day Sri Lanka tour with a private driver, from a walk in Galle Fort to a climb up Sigiriya.",
+    overview: "Start with the place you most want to see and your hotel location. We can suggest nearby stops that fit the time you have, such as Dambulla Cave Temple on a Sigiriya trip. Ask us about entrance tickets or a lunch stop when you book.",
     features: [
       'Private vehicle & driver-guide',
       'Hotel pickup & drop-off included',
@@ -110,10 +104,8 @@ Your private driver-guide doubles as a knowledgeable companion, sharing stories,
     title: 'Chauffeur Hire',
     slug: 'chauffeur-hire',
     icon: 'UserCheck',
-    summary: 'Professional chauffeur-driven vehicles for daily hire — ideal for business travel, multi-day tours, weddings, and special occasions.',
-    overview: `Experience the ultimate in convenience with our chauffeur hire service. Rent a premium vehicle with a professional, English-speaking driver for as long as you need — by the day, week, or month. Perfect for business executives requiring reliable transport between meetings, families exploring Sri Lanka at their own pace, wedding parties, or anyone who wants the freedom to travel without the stress of driving.
-
-Our chauffeurs are carefully vetted, licensed, and trained in hospitality. They know the roads, traffic patterns, and best routes across the island. Vehicles are maintained to the highest standards with comprehensive insurance. Simply tell us your schedule and destinations — your chauffeur handles the rest.`,
+    summary: "Hire an English-speaking private driver in Sri Lanka for a day of meetings, a wedding or a multi-day holiday.",
+    overview: "Share your dates, group size and first pickup location. We’ll help you choose a car, van or SUV and agree on a daily schedule. For longer trips, ask about weekly or monthly chauffeur hire and what the rate covers.",
     features: [
       'Professional English-speaking chauffeurs',
       'Daily, weekly & monthly rates available',

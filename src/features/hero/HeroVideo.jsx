@@ -1,6 +1,6 @@
 import { useRef, useEffect } from 'react';
 
-const HeroVideo = ({ poster, src }) => {
+const HeroVideo = ({ poster, src, mobileSrc }) => {
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -8,23 +8,25 @@ const HeroVideo = ({ poster, src }) => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!video || reducedMotion.matches || navigator.connection?.saveData) return;
 
-    let timer;
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const playVideo = () => {
+      video.src = desktop.matches ? src : mobileSrc;
+      video.play().catch(() => { /* Autoplay may be disabled. */ });
+    };
     const start = () => {
-      timer = window.setTimeout(() => {
-        video.src = src;
-        video.play().catch(() => { /* Keep the poster when autoplay is unavailable. */ });
-      }, 1200);
+      playVideo();
+      desktop.addEventListener('change', playVideo);
     };
     if (document.readyState === 'complete') start();
     else window.addEventListener('load', start, { once: true });
     return () => {
-      window.clearTimeout(timer);
+      desktop.removeEventListener('change', playVideo);
       window.removeEventListener('load', start);
       video.pause();
       video.removeAttribute('src');
       video.load();
     };
-  }, [src]);
+  }, [src, mobileSrc]);
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">

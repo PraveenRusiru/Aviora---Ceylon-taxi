@@ -68,7 +68,7 @@ const PackageDetailPage = () => {
     if (pkg) {
       applyMetaTags({
         title: `${pkg.title} - Sri Lanka Tour Package with Private Driver`,
-        description: pkg.overview,
+        description: pkg.caption,
         image: pkg.thumbnail,
         keywords: `${pkg.title.toLowerCase()}, sri lanka tour package, sri lanka private driver tour, ${pkg.route.slice(0, 4).join(', ')} tour`,
         url: `/travel-packages/${slug}`,
@@ -102,29 +102,40 @@ const PackageDetailPage = () => {
     }
   };
 
-  const getDifficultyColor = (difficulty) => {
-    if (difficulty === 'Ask for details') return 'bg-brand-100 text-brand-700';
-    if (difficulty.includes('Easy')) return 'bg-brand-100 text-brand-700';
-    if (difficulty.includes('Moderate')) return 'bg-gold-100 text-gold-800';
-    return 'bg-red-100 text-red-700';
-  };
+  const duration = pkg.durationLabel || `${pkg.durationDays} Days / ${pkg.durationNights} Nights`;
 
   return (
     <>
       <Navbar />
-      <section className="bg-brand-50 py-8 lg:py-12" aria-label="Breadcrumb">
-        <Container>
-          <nav className="flex items-center gap-2 text-sm" aria-label="Breadcrumb">
-            <Link to="/" className="text-slate-500 hover:text-brand-400">Home</Link>
-            <span className="text-slate-400" aria-hidden="true">/</span>
-            <Link to="/travel-packages" className="text-slate-500 hover:text-brand-400">Travel Packages</Link>
-            <span className="text-slate-400" aria-hidden="true">/</span>
-            <span className="font-medium text-brand-900" aria-current="page">{pkg.title}</span>
+      <section className="relative overflow-hidden bg-brand-950 text-white border-b-4 border-gold-400" aria-labelledby="package-title">
+        <div className="absolute inset-0 lg:left-1/3">
+          <img src={pkg.thumbnail} alt="" fetchPriority="high" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-linear-to-r from-brand-950 via-brand-950/65 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-brand-950 via-brand-950/40 to-brand-950/30 lg:via-transparent" />
+        </div>
+        <Container className="relative pt-28 pb-12 lg:pt-36 lg:pb-20">
+          <nav className="mb-12 flex flex-wrap gap-2 text-sm text-white/90" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-gold-300">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link to="/travel-packages" className="hover:text-gold-300">Travel Packages</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="text-gold-300">{pkg.title}</span>
           </nav>
+          <div className="inline-flex items-center gap-2 rounded-full bg-gold-400 px-4 py-2 text-sm font-bold text-brand-950">
+            <Calendar className="size-4" aria-hidden="true" />{duration}
+          </div>
+          <h1 id="package-title" className="mt-5 max-w-3xl text-balance font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            {slug === 'sri-lanka-round-tour-7-days' ? '7-Day Sri Lanka Tour with a Private Driver' : pkg.title}
+          </h1>
+          <p className="mt-6 flex max-w-3xl items-start gap-3 font-medium leading-7 text-gold-200">
+            <MapPinIcon className="mt-1 size-5 shrink-0 text-gold-400" aria-hidden="true" />
+            {pkg.route.join(' → ')}
+          </p>
+          {pkg.illustrativeImage && <span className="absolute bottom-3 right-6 text-xs text-white/80">Sri Lanka scenery</span>}
         </Container>
       </section>
 
-      <section className="py-16 lg:py-20" aria-labelledby="package-title">
+      <section className="bg-brand-50/60 py-10 lg:py-14" aria-label="Tour details">
         <Container>
           <motion.div
             className="grid lg:grid-cols-3 gap-10 lg:gap-12"
@@ -133,41 +144,15 @@ const PackageDetailPage = () => {
             transition={{ duration: 0.5 }}
           >
             <div className="lg:col-span-2 space-y-8">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-              >
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <Badge variant="primary" size="sm">
-                    {pkg.durationLabel || `${pkg.durationDays} Days / ${pkg.durationNights} Nights`}
-                  </Badge>
-                  <Badge variant="outline" size="sm" className={getDifficultyColor(pkg.difficulty)}>
-                    {pkg.difficulty}
-                  </Badge>
-                  <Badge variant="outline" size="sm">
-                    Best: {pkg.bestTime}
-                  </Badge>
+              <div className="rounded-2xl border-l-4 border-gold-400 bg-white p-6 shadow-sm">
+                <h2 className="mb-3 font-display text-2xl font-bold text-brand-900">Tour overview</h2>
+                <p className="leading-7 text-slate-700">{pkg.overview}</p>
+                <div className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
+                  <span className="rounded-lg bg-brand-900 px-3 py-2 text-white">{pkg.route.length} stops</span>
+                  <span className="rounded-lg bg-brand-100 px-3 py-2 text-brand-900">Difficulty: {pkg.difficulty}</span>
+                  <span className="rounded-lg bg-gold-100 px-3 py-2 text-brand-950">Best time: {pkg.bestTime}</span>
                 </div>
-                <h1 id="package-title" className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-brand-900 mb-4">
-                  {slug === 'sri-lanka-round-tour-7-days' ? '7-Day Sri Lanka Tour with a Private Driver' : pkg.title}
-                </h1>
-                <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mb-6">
-                  {pkg.overview}
-                </p>
-
-                <div className="grid md:grid-cols-3 gap-4 text-sm">
-                  <div className="flex items-center gap-2 p-3 bg-brand-50 rounded-xl">
-                    <Calendar className="h-5 w-5 text-gold-400" aria-hidden="true" />
-                    <span className="font-medium text-brand-900">{pkg.durationLabel || `${pkg.durationDays} Days / ${pkg.durationNights} Nights`}</span>
-                  </div>
-                  <div className="flex items-center gap-2 p-3 bg-brand-50 rounded-xl">
-                    <MapPinIcon className="h-5 w-5 text-gold-400" aria-hidden="true" />
-                    <span className="font-medium text-brand-900">{pkg.route.length} Destinations</span>
-                  </div>
-
-                </div>
-              </motion.div>
+              </div>
 
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -187,13 +172,13 @@ const PackageDetailPage = () => {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
                     >
-                      <div className="flex items-center gap-4 p-4 bg-brand-50 border-b border-brand-100">
-                        <div className="shrink-0 w-10 h-10 bg-gold-500 rounded-full flex items-center justify-center text-brand-950 font-bold text-sm">
+                      <div className="flex items-center gap-4 p-5 bg-brand-900 border-b-2 border-gold-400">
+                        <div className="shrink-0 w-10 h-10 bg-gold-400 rounded-full flex items-center justify-center text-brand-950 font-bold text-sm">
                           {pkg.flexibleItinerary ? '•' : `Day ${dayPlan.day || index + 1}`}
                         </div>
                         <div className="flex-1">
-                          <h3 className="font-semibold text-brand-900">{dayPlan.title}</h3>
-                          <p className="text-sm text-slate-500">{dayPlan.location}</p>
+                          <h3 className="font-bold text-white">{dayPlan.title}</h3>
+                          <p className="text-sm text-gold-300">{dayPlan.location}</p>
                         </div>
                         <div className="flex items-center gap-2 text-sm text-slate-600">
                           {dayPlan.meals && (
@@ -347,13 +332,13 @@ const PackageDetailPage = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               <div className="sticky top-24 space-y-6">
-                <Card className="p-6 bg-linear-to-br from-brand-100 to-brand-50 border-brand-200">
+                <aside className="rounded-3xl border-t-4 border-gold-400 bg-linear-to-br from-brand-800 to-brand-950 p-5 shadow-xl sm:p-6">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="p-3 bg-brand-400 rounded-xl">
+                    <div className="p-3 bg-gold-400 rounded-xl">
                       <Star className="h-6 w-6 text-brand-950 fill-current" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="font-semibold text-brand-900">Plan this tour</p>
+                      <p className="font-display text-xl font-bold text-white">Plan this tour</p>
 
                     </div>
                   </div>
@@ -404,15 +389,15 @@ const PackageDetailPage = () => {
                     </Button>
                     <a
                       href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
-                      className="w-full flex items-center justify-center gap-2 px-4 py-3 border-2 border-brand-200 text-brand-900 rounded-lg font-medium hover:border-brand-300 hover:text-brand-400 transition-colors min-h-13"
+                      className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-white/40 text-white rounded-lg font-medium hover:border-gold-400 hover:text-gold-300 transition-colors min-h-13"
                     >
                       <Phone className="h-5 w-5" aria-hidden="true" />
                       Call Us
                     </a>
                   </div>
-                </Card>
+                </aside>
 
-                <Card className="p-6">
+                <Card hover={false}>
                   <h3 className="text-lg font-semibold text-brand-900 mb-4">Best For</h3>
                   <div className="flex flex-wrap gap-2">
                     {pkg.bestFor.map((item) => (
@@ -423,7 +408,7 @@ const PackageDetailPage = () => {
                   </div>
                 </Card>
 
-                <Card className="p-6 bg-brand-50 border-brand-200">
+                <Card hover={false} className="border-brand-200">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="p-2 bg-emerald-500 rounded-lg">
                       <MessageSquare className="h-5 w-5 text-white" aria-hidden="true" />

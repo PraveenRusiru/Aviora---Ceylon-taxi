@@ -9,13 +9,6 @@ const categoryLabels = {
   Hire: 'Vehicle Hire',
 };
 
-const serviceTaglines = {
-  'Airport Transfers': 'Stress-free airport pickup & drop-off with flight tracking',
-  'Intercity Transfers': 'Comfortable door-to-door travel between any cities',
-  'Day Tours': 'Curated private tours to Sri Lanka\'s top attractions',
-  'Chauffeur Hire': 'Professional driver + vehicle for your schedule',
-};
-
 const serviceHighlights = {
   'Airport Transfers': [
     { icon: Shield, label: 'Flight Tracking' },
@@ -53,7 +46,6 @@ const getCategory = (title) => {
 const ServiceCard = ({ service, priority = false, horizontal = false, dark = false }) => {
   const category = getCategory(service.title);
   const categoryLabel = categoryLabels[category] || 'Service';
-  const tagline = serviceTaglines[service.title] || service.summary;
   const highlights = serviceHighlights[service.title] || [];
   const backgroundImage = service.images?.[0];
 
@@ -94,7 +86,7 @@ const ServiceCard = ({ service, priority = false, horizontal = false, dark = fal
             </h3>
             
             <p className={`text-base sm:text-sm leading-relaxed mb-5 flex-1 min-h-[40px] ${dark ? 'text-slate-200' : 'text-slate-700 sm:text-slate-600'}`}>
-              {tagline}
+              {service.summary}
             </p>
 
             {highlights.length > 0 && (

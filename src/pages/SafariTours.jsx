@@ -80,6 +80,7 @@ const SafariTours = () => {
             <img
               src={yalaImage}
               alt="Sri Lanka Leopard in Yala National Park"
+              fetchPriority="high"
               className="w-full h-full object-cover object-center blur-sm scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-950/55 to-brand-950/20" />
@@ -100,7 +101,7 @@ const SafariTours = () => {
                 Sri Lanka Safari Tours & Wildlife Expeditions
               </h1>
               <p className="text-lg sm:text-xl text-slate-200 leading-relaxed mb-8">
-                Spot world-famous leopards at <strong>Yala</strong>, explore secluded natural lake reserves at <strong>Wilpattu</strong>, and explore wild elephant habitats at <strong>Udawalawe</strong>. Private AC door-to-door hotel transfers, dedicated 4x4 open safari jeeps, and local trackers.
+                Choose a private jeep safari in <strong>Yala</strong>, <strong>Wilpattu</strong> or <strong>Udawalawe</strong>. Tell us where you’re staying and we’ll help plan your pickup. Wildlife sightings vary.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -136,7 +137,7 @@ const SafariTours = () => {
                 </div>
                 <div>
                   <div className="text-base sm:text-lg font-bold text-white">Leopard Habitat</div>
-                  <div className="text-xs text-slate-300">Yala Block 1 density</div>
+                  <div className="text-xs text-slate-300">Yala’s rocky outcrops</div>
                 </div>
               </div>
 
@@ -145,8 +146,8 @@ const SafariTours = () => {
                   <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-base sm:text-lg font-bold text-white">100% Sightings</div>
-                  <div className="text-xs text-slate-300">Udawalawe elephant herds</div>
+                  <div className="text-base sm:text-lg font-bold text-white">Elephant Habitat</div>
+                  <div className="text-xs text-slate-300">Udawalawe grasslands</div>
                 </div>
               </div>
 
@@ -155,8 +156,8 @@ const SafariTours = () => {
                   <Binoculars className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-base sm:text-lg font-bold text-white">60+ Willus</div>
-                  <div className="text-xs text-slate-300">Wilpattu tranquil wilderness</div>
+                  <div className="text-base sm:text-lg font-bold text-white">Natural Lakes</div>
+                  <div className="text-xs text-slate-300">Wilpattu forest trails</div>
                 </div>
               </div>
 
@@ -178,13 +179,13 @@ const SafariTours = () => {
           <Container>
             <div className="text-center max-w-3xl mx-auto mb-16">
               <span className="inline-block px-3.5 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-semibold uppercase tracking-wider mb-3">
-                Sri Lanka's Premier Wildlife Sanctuaries
+                Wildlife in Sri Lanka
               </span>
               <h2 id="parks-spotlight-heading" className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-brand-900 mb-4">
-                Explore The Big Three National Parks
+                Which park suits your trip?
               </h2>
               <p className="text-slate-600 text-base sm:text-lg">
-                Each park offers a distinct ecosystem, wildlife hierarchy, and safari adventure. Choose your favorite or combine them into a multi-day wildlife journey.
+                Compare the wildlife, terrain and drive times below, or combine two parks on an overnight trip.
               </p>
             </div>
 
@@ -309,10 +310,10 @@ const SafariTours = () => {
                 Safari & Transfer Packages
               </span>
               <h2 id="packages-title" className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-brand-900 mb-4">
-                Curated Safari Tour Packages
+                Plan your safari and pickup
               </h2>
               <p className="text-slate-600 text-base sm:text-lg">
-                Hassle-free wildlife experiences combining private round-trip transportation, park gate permits, and specialized 4x4 open safari jeeps.
+                Compare pickup locations and time in the jeep. Ask us to confirm transfer costs and park entrance fees for your group.
               </p>
 
               {/* Park Filter Pills */}

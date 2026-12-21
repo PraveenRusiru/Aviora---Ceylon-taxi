@@ -1,3 +1,4 @@
+import SocialLinks from '../components/SocialLinks';
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -191,6 +192,11 @@ const AboutUs = () => {
                   <p className="text-slate-300 text-sm leading-relaxed mb-6">
                     {siteConfig.company.tagline}
                   </p>
+
+                  <div className="mb-6">
+                    <p className="text-sm font-semibold text-gold-400">Follow Aviora Ceylon</p>
+                    <SocialLinks />
+                  </div>
 
                   <div className="space-y-3 pt-4 border-t border-brand-800 text-xs sm:text-sm text-slate-300">
                     <div className="flex items-center gap-3">

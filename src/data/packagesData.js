@@ -1,5 +1,5 @@
 import { additionalPackages } from './additionalPackages';
-import yalaImage from '../assets/yala national park.jpeg';
+import * as photos from './packageImages';
 
 export const packagesData = [
   // =========================================================================
@@ -24,8 +24,9 @@ export const packagesData = [
     pricingBasis: 'vehicle',
     priceUsd: 450,
     priceLkr: 135000,
-    thumbnail: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80',
-    overview: `Experience Sri Lanka's southern coastline and picturesque central highlands in 3 days. Explore UNESCO-listed Galle Dutch Fort, relax by Mirissa's palm-fringed coast, marvel at Ella's world-famous Nine Arch Bridge and Ravana Falls, before returning comfortably to Colombo or Bandaranaike International Airport. Fully customizable to your flight times.`,
+    thumbnail: photos.ellaNineArchBridge,
+    caption: `Walk the walls of Galle Fort, dip your toes in Mirissa Bay and see Ella’s Nine Arch Bridge on a 3-day Sri Lanka tour.`,
+    overview: `Walk the walls of Galle Fort, dip your toes in Mirissa Bay and see Ella’s Nine Arch Bridge on a 3-day Sri Lanka tour. Your private driver can fit a stop at Ravana Falls into the return journey to Colombo or the airport.`,
     inclusions: [
       'Private air-conditioned vehicle throughout the entire tour',
       'Professional English-speaking chauffeur-guide',
@@ -44,11 +45,7 @@ export const packagesData = [
     bestFor: ['Short stays', 'Transit travelers', 'Couples', 'Weekend getaways'],
     difficulty: 'Easy',
     bestTime: 'All Year (Best: November – April)',
-    gallery: [
-      'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=1200&q=80',
-      'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?w=1200&q=80',
-      'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80',
-    ],
+    gallery: [photos.galleLighthouse, photos.coconutTreeHill, photos.ellaGap],
     itinerary: [
       {
         day: 1,
@@ -132,8 +129,9 @@ export const packagesData = [
     pricingBasis: 'vehicle',
     priceUsd: 930,
     priceLkr: 280000,
-    thumbnail: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&q=80',
-    overview: `Our signature 5-day classic circuit covers Sri Lanka's greatest cultural and scenic wonders. Start at ancient Sigiriya Lion Rock and Dambulla Golden Cave Temple, travel through fragrant Matale spice groves into royal Kandy, explore the misty tea hills and cool climate of Nuwara Eliya ("Little England"), and finish with Colombo city sightseeing before your airport departure. Route and pacing are 100% customizable.`,
+    thumbnail: photos.sigiriyaAerial,
+    caption: `Climb Sigiriya Rock and follow the scent of spices through Matale on a 5-day Sri Lanka round tour.`,
+    overview: `Climb Sigiriya Rock and follow the scent of spices through Matale on a 5-day Sri Lanka round tour. After Dambulla Cave Temple and Kandy, trade the warm plains for the cool tea hills of Nuwara Eliya before heading back to Colombo.`,
     inclusions: [
       'Dedicated private air-conditioned vehicle for the entire 5 days',
       'Friendly English-speaking chauffeur-guide',
@@ -152,12 +150,7 @@ export const packagesData = [
     bestFor: ['First-time visitors', 'Families', 'Couples', 'Culture & Nature lovers'],
     difficulty: 'Moderate',
     bestTime: 'December – April (Pleasant island-wide)',
-    gallery: [
-      'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1200&q=80',
-      'https://images.unsplash.com/photo-1546708973-b339540b5162?w=1200&q=80',
-      'https://images.unsplash.com/photo-1588598198321-9735fd52455b?w=1200&q=80',
-      'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=1200&q=80',
-    ],
+    gallery: [photos.dambullaCave, photos.mataleSpiceGarden, photos.kandyTempleLake, photos.teaPlucking],
     itinerary: [
       {
         day: 1,
@@ -276,8 +269,9 @@ export const packagesData = [
     pricingBasis: 'vehicle',
     priceUsd: 1160,
     priceLkr: 350000,
-    thumbnail: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&q=80',
-    overview: `Our 7-day circular tour connects Sri Lanka's deepest historical roots with its most breathtaking landscapes. Journey from the ancient ruins and sacred stupas of Anuradhapura to Sigiriya Lion Rock, Dambulla Cave Temple, cultural Kandy, cool Nuwara Eliya tea hills, spiritual Kataragama, the coral reefs of Hikkaduwa, and UNESCO Galle Fort, ending in Colombo. Fully customizable to your preferences.`,
+    thumbnail: photos.ruwanwelisaya,
+    caption: `Spend a week in Sri Lanka tracing ancient paths in Anuradhapura and strolling beside the sea at Galle Fort.`,
+    overview: `Spend a week in Sri Lanka tracing ancient paths in Anuradhapura and strolling beside the sea at Galle Fort. This 7-day private tour takes you through Sigiriya, Dambulla and Kandy to the tea estates of Nuwara Eliya, then south via Kataragama and Hikkaduwa.`,
     inclusions: [
       'Dedicated private air-conditioned vehicle with fuel for the full 7 days',
       'Professional English-speaking chauffeur-guide',
@@ -296,12 +290,7 @@ export const packagesData = [
     bestFor: ['Couples', 'Families', 'Heritage explorers', 'Complete island experience'],
     difficulty: 'Moderate',
     bestTime: 'November – April (Optimal for both north central & south coast)',
-    gallery: [
-      'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1200&q=80',
-      'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1200&q=80',
-      'https://images.unsplash.com/photo-1588598198321-9735fd52455b?w=1200&q=80',
-      'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=1200&q=80',
-    ],
+    gallery: [photos.sigiriyaAerial, photos.kandyTempleLake, photos.hikkaduwaTurtle, photos.galleLighthouse],
     itinerary: [
       {
         day: 1,
@@ -451,8 +440,9 @@ export const packagesData = [
     pricingBasis: 'vehicle',
     priceUsd: 1530,
     priceLkr: 460000,
-    thumbnail: 'https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=800&q=80',
-    overview: `The ultimate 10-day grand journey across Sri Lanka. Experience coastal golden sands in Negombo, two ancient kingdoms (Anuradhapura & Polonnaruwa), Sigiriya Rock Citadel, Dambulla Cave Temples, Kandy\'s holy relics, cool tea hills in Nuwara Eliya, wild leopard safaris in Yala, sacred Kataragama, whale coast Mirissa, colonial Galle Fort, and the famous gem mines of Ratnapura before finishing in Colombo. Pacing and destinations are completely customizable.`,
+    thumbnail: photos.yalaLeopard,
+    caption: `Pair the ruins of Polonnaruwa with a Yala safari and time on Mirissa Beach on a 10-day Sri Lanka tour.`,
+    overview: `Pair the ruins of Polonnaruwa with a Yala safari and time on Mirissa Beach on a 10-day Sri Lanka tour. From Negombo, head inland to Anuradhapura and Sigiriya. After Kandy and the tea hills, look for wildlife in Yala and visit Galle Fort before returning via Ratnapura.`,
     inclusions: [
       'Dedicated private air-conditioned vehicle with fuel for the full 10 days',
       'Experienced English-speaking chauffeur-guide',
@@ -471,13 +461,7 @@ export const packagesData = [
     bestFor: ['Full island vacation', 'Honeymooners', 'Families', 'Wildlife & Culture enthusiasts'],
     difficulty: 'Moderate',
     bestTime: 'November – April (Optimal across beaches, highlands, and cultural sites)',
-    gallery: [
-      'https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=1200&q=80',
-      'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1200&q=80',
-      'https://images.unsplash.com/photo-1588598198321-9735fd52455b?w=1200&q=80',
-      'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=1200&q=80',
-      'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1200&q=80',
-    ],
+    gallery: [photos.galVihara, photos.mataleSpiceGarden, photos.coconutTreeHill, photos.galleFortAerial],
     itinerary: [
       {
         day: 1,
@@ -672,8 +656,9 @@ export const packagesData = [
     pricingBasis: 'person',
     priceUsd: 280,
     priceLkr: 85000,
-    thumbnail: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73c6e?w=800&q=80',
-    overview: `Explore Sri Lanka's Cultural Triangle in 4 days. Visit Dambulla Cave Temple with 150+ Buddha statues, climb Sigiriya Lion Rock at sunrise, cycle through Polonnaruwa's ancient ruins, and experience Kandy's Temple of the Tooth with a cultural dance show.`,
+    thumbnail: photos.polonnaruwaRuins,
+    caption: `See Sri Lanka’s Cultural Triangle on foot and by bike, from Sigiriya’s rock stairways to the ruins of Polonnaruwa.`,
+    overview: `See Sri Lanka’s Cultural Triangle on foot and by bike, from Sigiriya’s rock stairways to the ruins of Polonnaruwa. Allow four days for the cave paintings at Dambulla, the climb up Lion Rock and a visit to Kandy’s Temple of the Tooth.`,
     inclusions: [
       '3 nights accommodation (3★/4★ options)',
       'Daily breakfast & 2 dinners',
@@ -694,11 +679,7 @@ export const packagesData = [
     bestFor: ['Culture enthusiasts', 'History buffs', 'First-time visitors', 'Couples'],
     difficulty: 'Easy',
     bestTime: 'December – April',
-    gallery: [
-      'https://images.unsplash.com/photo-1539650116574-75c0c6d73c6e?w=1200&q=80',
-      'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1200&q=80',
-      'https://images.unsplash.com/photo-1585846871359-20991b5b1453?w=1200&q=80',
-    ],
+    gallery: [photos.dambullaCave, photos.sigiriyaAerial, photos.galVihara, photos.kandyTempleLake],
     itinerary: [
       {
         day: 1,
@@ -796,8 +777,9 @@ export const packagesData = [
     pricingBasis: 'person',
     priceUsd: 415,
     priceLkr: 125000,
-    thumbnail: yalaImage,
-    overview: `5-day adventure combining Galle Fort, Mirissa whale watching, Yala leopard safari, and Ella's Nine Arches Bridge. Experience Sri Lanka's south coast, wildlife, and hill country in one journey.`,
+    thumbnail: photos.mirissaCoast,
+    caption: `Watch for whales off Mirissa and leopard tracks in Yala on a 5-day south coast safari tour.`,
+    overview: `Watch for whales off Mirissa and leopard tracks in Yala on a 5-day south coast safari tour. Walk the ramparts of Galle Fort and finish in Ella at Nine Arch Bridge. Boat trips depend on sea conditions, and wildlife sightings vary.`,
     inclusions: [
       '4 nights accommodation (3★/4★ beach & safari lodges)',
       'Daily breakfast & 3 dinners',
@@ -818,11 +800,7 @@ export const packagesData = [
     bestFor: ['Wildlife lovers', 'Beach enthusiasts', 'Photographers', 'Adventure seekers'],
     difficulty: 'Moderate',
     bestTime: 'November – April (whale season), May – October (safari best)',
-    gallery: [
-      yalaImage,
-      'https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=1200&q=80',
-      'https://images.unsplash.com/photo-1557013113-0d99c16d813e?w=1200&q=80',
-    ],
+    gallery: [photos.galleLighthouse, photos.yalaSafariJeep, photos.ellaNineArchBridge],
     itinerary: [
       {
         day: 1,
@@ -933,8 +911,9 @@ export const packagesData = [
     pricingBasis: 'person',
     priceUsd: 315,
     priceLkr: 95000,
-    thumbnail: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=800&q=80',
-    overview: `4-day hill country journey featuring the scenic Kandy-Nanu Oya train, tea factory tours, Horton Plains World's End hike, and Ella's Little Adam's Peak & Nine Arches Bridge. Experience Ceylon tea culture and misty mountain landscapes.`,
+    thumbnail: photos.nuwaraEliyaTea,
+    caption: `Ride the Kandy to Nanu Oya train and walk through tea country on a 4-day Sri Lanka hill country tour.`,
+    overview: `Ride the Kandy to Nanu Oya train and walk through tea country on a 4-day Sri Lanka hill country tour. See how Ceylon tea is made, hike to World’s End in Horton Plains and follow the trail up Little Adam’s Peak in Ella.`,
     inclusions: [
       '3 nights accommodation (boutique hotels/colonial bungalows)',
       'Daily breakfast & 2 dinners',
@@ -955,11 +934,7 @@ export const packagesData = [
     bestFor: ['Nature lovers', 'Hikers', 'Tea enthusiasts', 'Couples', 'Solo travelers'],
     difficulty: 'Moderate (Horton Plains hike 9km)',
     bestTime: 'January – April, July – September',
-    gallery: [
-      'https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1200&q=80',
-      'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1200&q=80',
-      'https://images.unsplash.com/photo-1542103749-8ef59b94f47e?w=1200&q=80',
-    ],
+    gallery: [photos.kandyTempleLake, photos.teaPlucking, photos.littleAdamsPeak],
     itinerary: [
       {
         day: 1,
@@ -1057,8 +1032,9 @@ export const packagesData = [
     pricingBasis: 'person',
     priceUsd: 365,
     priceLkr: 110000,
-    thumbnail: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80',
-    overview: `5-day journey exploring Jaffna and northern islands. Visit ancient Anuradhapura, Jaffna Fort, Nallur Kovil, take ferries to Nainativu and remote Delft Island with wild ponies. Experience unique Tamil culture, cuisine, and untouched island landscapes.`,
+    thumbnail: photos.delftHorses,
+    caption: `Take the ferry from the Jaffna peninsula to Nainativu and Delft Island on a 5-day northern Sri Lanka tour.`,
+    overview: `Take the ferry from the Jaffna peninsula to Nainativu and Delft Island on a 5-day northern Sri Lanka tour. Stop in Anuradhapura on the way north. In Jaffna, leave time for Nallur Kovil, the fort and a taste of local Tamil cooking.`,
     inclusions: [
       '4 nights accommodation (3★/4★ heritage hotels)',
       'Daily breakfast & 2 dinners (incl. Jaffna crab curry dinner)',
@@ -1077,11 +1053,7 @@ export const packagesData = [
     bestFor: ['Adventurous travelers', 'History buffs', 'Offbeat explorers', 'Repeat visitors'],
     difficulty: 'Moderate (boat travel, island walking)',
     bestTime: 'January – September (dry & sunny)',
-    gallery: [
-      'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200&q=80',
-      'https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1200&q=80',
-      'https://images.unsplash.com/photo-1588598198321-9735fd52455b?w=1200&q=80',
-    ],
+    gallery: [photos.jayaSriMahaBodhi, photos.ruwanwelisaya, photos.jaffnaNallur],
     itinerary: [
       {
         day: 1,
