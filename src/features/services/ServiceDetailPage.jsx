@@ -2,7 +2,8 @@ import { useEffect, useState, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Check, Clock, Users, Car, Star, Shield, Phone, MessageSquare, Plane, Sunrise, UserCheck, MapPin as MapPinIcon, Bus, Truck } from 'lucide-react';
-import { Button, Badge, Container, Card, Select } from '../../components/ui';
+import { Button, Container, Card, Select } from '../../components/ui';
+import SocialLinks from '../../components/SocialLinks';
 import { Navbar, Footer, WhatsAppWidget } from '../../layout';
 import { servicesData } from '../../data/servicesData';
 import { siteConfig, vehicleTypes } from '../../data/siteConfig';
@@ -151,33 +152,6 @@ const ServiceDetailPage = () => {
     );
   }
 
-  const IconComponent = () => {
-    const icons = {
-      Plane: () => (
-        <svg className="h-8 w-8 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-        </svg>
-      ),
-      MapPin: () => (
-        <svg className="h-8 w-8 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-      ),
-      Sunrise: () => (
-        <svg className="h-8 w-8 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-        </svg>
-      ),
-      UserCheck: () => (
-        <svg className="h-8 w-8 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-      ),
-    };
-    return icons[service.icon] ? icons[service.icon]() : icons.Plane();
-  };
-
   const getCategory = () => {
     if (service.title.includes('Airport')) return { label: 'Transfers', icon: Plane, color: 'bg-gold-50 text-gold-700 border-gold-200' };
     if (service.title.includes('Intercity') || service.title.includes('City')) return { label: 'Transfers', icon: MapPinIcon, color: 'bg-gold-50 text-gold-700 border-gold-200' };
@@ -200,19 +174,38 @@ const ServiceDetailPage = () => {
   return (
     <>
       <Navbar />
-      <section className="bg-brand-50 py-8 lg:py-12" aria-label="Breadcrumb">
-        <Container>
-          <nav className="flex items-center gap-2 text-sm" aria-label="Breadcrumb">
-            <Link to="/" className="text-slate-500 hover:text-gold-600">Home</Link>
-            <span className="text-slate-400" aria-hidden="true">/</span>
-            <Link to="/services" className="text-slate-500 hover:text-gold-600">Services</Link>
-            <span className="text-slate-400" aria-hidden="true">/</span>
-            <span className="font-medium text-brand-900" aria-current="page">{service.title}</span>
-          </nav>
+      <main id="main-content" className="bg-brand-50/50">
+      <section className="relative overflow-hidden border-b-4 border-gold-400 bg-brand-950 text-white" aria-labelledby="service-title">
+        <div className="relative h-60 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[55%]">
+          <img src={service.images[0]} alt="" fetchPriority="high" className="size-full object-cover" />
+          <div className="absolute inset-0 bg-linear-to-t from-brand-950 via-transparent lg:bg-linear-to-r lg:from-brand-950 lg:via-brand-950/10 lg:to-transparent" />
+        </div>
+        <Container className="relative -mt-8 pb-10 lg:mt-0 lg:py-16">
+          <div className="lg:w-1/2 lg:pr-8">
+            <nav className="mb-7 flex flex-wrap gap-2 text-sm text-brand-100" aria-label="Breadcrumb">
+              <Link to="/" className="hover:text-gold-300">Home</Link>
+              <span aria-hidden="true">/</span>
+              <Link to="/services" className="hover:text-gold-300">Services</Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-gold-300" aria-current="page">{service.title}</span>
+            </nav>
+            <div className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-gold-300">
+              <CategoryIcon className="size-5" aria-hidden="true" />
+              {slug === 'airport-transfers' ? 'Colombo Airport · CMB' : category.label}
+            </div>
+            <h1 id="service-title" className="mt-3 font-display text-4xl font-bold tracking-tight text-gold-400 sm:text-5xl xl:text-6xl">
+              {slug === 'chauffeur-hire' ? 'Hire a Private Driver in Sri Lanka' : service.title}
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-brand-50">{service.summary}</p>
+            <div className="mt-7 flex flex-wrap gap-3 font-bold">
+              <Link to="/book-now" className="rounded-xl bg-gold-400 px-6 py-3 text-brand-950 hover:bg-gold-300">Book Now</Link>
+              <a href="#pricing" className="rounded-xl border border-gold-400/60 px-5 py-3 text-white hover:bg-white/10">Vehicles &amp; Pricing</a>
+            </div>
+          </div>
         </Container>
       </section>
 
-      <section className="py-16 lg:py-20" aria-labelledby="service-title">
+      <section className="py-10 lg:py-14" aria-label="Service details">
         <Container>
           <motion.div
             className="grid lg:grid-cols-3 gap-10 lg:gap-12"
@@ -226,59 +219,48 @@ const ServiceDetailPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 bg-gold-50 rounded-xl">
-                    {IconComponent()}
-                  </div>
-                  <div>
-                    <Badge variant="outline" size="sm" className={category.color}>
-                      <CategoryIcon className="h-3 w-3 mr-1.5" aria-hidden="true" />
-                      {category.label}
-                    </Badge>
-                  </div>
-                </div>
-                <h1 id="service-title" className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-brand-900 mb-4">
-                  {slug === 'chauffeur-hire' ? 'Hire a Private Driver in Sri Lanka' : service.title}
-                </h1>
+                <h2 className="mb-4 font-display text-3xl font-bold text-brand-900">
+                  {slug === 'airport-transfers' ? 'Meeting your driver' : 'What to expect'}
+                </h2>
                 <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mb-6">
                   {service.overview}
                 </p>
 
-                <div className="grid md:grid-cols-2 gap-4 mb-6 p-6 bg-white rounded-2xl border border-brand-100">
+                <div className="grid md:grid-cols-2 gap-4 mb-6 p-6 bg-brand-900 rounded-2xl shadow-lg">
                   <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 p-2 bg-gold-50 rounded-lg">
-                      <Clock className="h-5 w-5 text-gold-600" aria-hidden="true" />
+                    <div className="flex-shrink-0 p-2 bg-gold-400 rounded-lg">
+                      <Clock className="h-5 w-5 text-brand-950" aria-hidden="true" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-brand-900">Available</h4>
-                      <p className="text-sm text-slate-600">24/7, 365 days a year</p>
+                      <h4 className="font-semibold text-white">Available</h4>
+                      <p className="text-sm text-brand-100">24/7, 365 days a year</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 p-2 bg-gold-50 rounded-lg">
-                      <Users className="h-5 w-5 text-gold-600" aria-hidden="true" />
+                    <div className="flex-shrink-0 p-2 bg-gold-400 rounded-lg">
+                      <Users className="h-5 w-5 text-brand-950" aria-hidden="true" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-brand-900">Cancellation</h4>
-                      <p className="text-sm text-slate-600">Free up to 24 hours before</p>
+                      <h4 className="font-semibold text-white">Cancellation</h4>
+                      <p className="text-sm text-brand-100">Free up to 24 hours before</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 p-2 bg-gold-50 rounded-lg">
-                      <MapPinIcon className="h-5 w-5 text-gold-600" aria-hidden="true" />
+                    <div className="flex-shrink-0 p-2 bg-gold-400 rounded-lg">
+                      <MapPinIcon className="h-5 w-5 text-brand-950" aria-hidden="true" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-brand-900">Coverage</h4>
-                      <p className="text-sm text-slate-600">Island-wide service</p>
+                      <h4 className="font-semibold text-white">Coverage</h4>
+                      <p className="text-sm text-brand-100">Island-wide service</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 p-2 bg-gold-50 rounded-lg">
-                      <Shield className="h-5 w-5 text-gold-600" aria-hidden="true" />
+                    <div className="flex-shrink-0 p-2 bg-gold-400 rounded-lg">
+                      <Shield className="h-5 w-5 text-brand-950" aria-hidden="true" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-brand-900">Payment</h4>
-                      <p className="text-sm text-slate-600">Cash, Card, Online</p>
+                      <h4 className="font-semibold text-white">Payment</h4>
+                      <p className="text-sm text-brand-100">Cash, Card, Online</p>
                     </div>
                   </div>
                 </div>
@@ -294,7 +276,7 @@ const ServiceDetailPage = () => {
                   {service.features.map((feature, index) => (
                     <motion.div
                       key={index}
-                      className="flex items-start gap-3 p-4 bg-white rounded-xl border border-brand-100 hover:border-brand-200 transition-colors"
+                      className="flex items-start gap-3 p-4 bg-white rounded-xl border border-brand-100 hover:border-gold-400 transition-colors"
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
@@ -332,7 +314,7 @@ const ServiceDetailPage = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3, delay: 0.4 + index * 0.05 }}
                       >
-                        <details className="group">
+                        <details className="group open:bg-gold-50">
                           <summary className="flex items-center justify-between p-5 cursor-pointer list-none">
                             <h3 className="font-medium text-brand-900 pr-8">{faq.q}</h3>
                             <svg className="h-5 w-5 text-slate-400 group-open:rotate-180 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -350,7 +332,7 @@ const ServiceDetailPage = () => {
               )}
 
               <motion.div
-                id="pricing"
+                id="pricing" className="scroll-mt-28"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
@@ -366,10 +348,11 @@ const ServiceDetailPage = () => {
                     {vehicleTypes.map((vehicle) => (
                       <button
                         key={vehicle.id}
+                        aria-pressed={selectedVehicle === vehicle.id}
                         onClick={() => setSelectedVehicle(vehicle.id)}
                         className={`relative p-4 rounded-xl border-2 text-center transition-all duration-300 ${
                           selectedVehicle === vehicle.id
-                            ? 'border-brand-400 bg-brand-50 shadow-lg shadow-brand-100'
+                            ? 'border-gold-500 bg-gold-50 shadow-md'
                             : 'border-brand-200 hover:border-brand-300 hover:bg-brand-50'
                         }`}
                       >
@@ -517,11 +500,11 @@ const ServiceDetailPage = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               <div className="sticky top-24 space-y-6">
-                <Card className="p-6">
-                  <h3 className="text-xl font-display font-semibold text-brand-900 mb-6">Book This Service</h3>
+                <aside className="rounded-3xl border-t-4 border-gold-400 bg-linear-to-br from-brand-800 to-brand-950 p-6 shadow-xl">
+                  <h3 className="text-xl font-display font-semibold text-white mb-6">Book This Service</h3>
                   <div className="space-y-4">
                     <Button
-                      variant="primary"
+                      variant="gold"
                       fullWidth
                       size="lg"
                       leftIcon={<Car className="h-5 w-5" />}
@@ -543,15 +526,19 @@ const ServiceDetailPage = () => {
                     </Button>
                     <a
                       href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
-                      className="w-full flex items-center justify-center gap-2 px-4 py-3 border-2 border-brand-200 text-brand-900 rounded-lg font-medium hover:border-brand-300 hover:text-gold-600 transition-colors min-h-[52px]"
+                      className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-white/40 text-white rounded-lg font-medium hover:border-gold-400 hover:text-gold-300 transition-colors min-h-[52px]"
                     >
                       <Phone className="h-5 w-5" aria-hidden="true" />
                       Call Us
                     </a>
                   </div>
-                </Card>
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/20 pt-4">
+                    <span className="text-sm font-semibold text-gold-300">Follow Aviora Ceylon</span>
+                    <SocialLinks compact />
+                  </div>
+                </aside>
 
-                <Card className="p-6">
+                <Card hover={false}>
                   <h3 className="text-lg font-semibold text-brand-900 mb-4">Why Choose Us?</h3>
                   <ul className="space-y-3" role="list">
                     {[
@@ -568,7 +555,7 @@ const ServiceDetailPage = () => {
                   </ul>
                 </Card>
 
-                <Card className="p-6 bg-gold-50 border-brand-200">
+                <Card hover={false} className="border-gold-300">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="p-2 bg-brand-400 rounded-lg">
                       <MessageSquare className="h-5 w-5 text-brand-950" aria-hidden="true" />
@@ -593,6 +580,7 @@ const ServiceDetailPage = () => {
           </motion.div>
         </Container>
       </section>
+      </main>
 
       <Footer />
       <WhatsAppWidget />
